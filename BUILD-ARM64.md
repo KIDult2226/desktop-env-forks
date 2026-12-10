@@ -28,6 +28,8 @@ gh workflow run build-arm64.yml \
 
 建议安装顺序：`niri`、`dux-qt-base-git`、`quickshell-git`、`dux-shell`、`dux-files`。
 
+每个包单独上传 artifact；`bundle` job 会把本次矩阵的所有包汇总成 `desktop-env-arm64-bundle`（`desktop-env-arm64.tar.gz`）。
+
 ## 工作方式
 
 - runner：`ubuntu-24.04-arm`（4 vCPU / 16 GB / 14 GB，公开仓库免费）。

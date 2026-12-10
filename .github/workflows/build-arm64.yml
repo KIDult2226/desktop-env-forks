@@ -103,3 +103,26 @@ jobs:
           path: out/*.pkg.tar.zst
           if-no-files-found: error
           retention-days: 14
+
+  bundle:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all packages
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: '*-aarch64'
+          merge-multiple: true
+      - name: Bundle packages
+        run: |
+          set -euo pipefail
+          tar -czf desktop-env-arm64.tar.gz -C artifacts .
+          ls -lh desktop-env-arm64.tar.gz
+      - name: Upload bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-env-arm64-bundle
+          path: desktop-env-arm64.tar.gz
+          if-no-files-found: error
+          retention-days: 14
