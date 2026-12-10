@@ -293,8 +293,17 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 
 Fork：<https://github.com/KIDult2226/strata>
 
+### 目标
+
+让 Strata 在主题文件变更时自动重新应用，并修复右键菜单的释放竞态。
+
+### 已实现
+
 - #1620 `feat(themes): re-apply a custom theme when its file changes on disk`（已合并）。
 - #1621 `fix(context-menu): drop a button release that arrives before any press`（已合并）。
+
+### TODO
+
 - 无遗留本地分支；后续如继续改主题监听，直接在上游 `main` 开分支。
 
 ## PR 状态与回复
