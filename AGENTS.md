@@ -20,6 +20,8 @@ This repository is the index + arm64 build orchestration for the local desktop f
 
 ## Rules
 
+- Integration owner is the current `01a25b84` session. Component owners push their branch and report SHAs; only INTEG updates `stacks/desktop.json` and runs `build-all`.
+
 1. Work in a persistent clone: `~/projects/desktop-env-forks` (pull before editing).
 2. This repo owns README/BUILD docs and `build/`, `packages/`, `.github/workflows/`.
 3. Source changes go to the matching fork branch:

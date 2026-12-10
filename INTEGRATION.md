@@ -9,6 +9,23 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 - 集成 PR 只改 `stacks/desktop.json` 的 pin；不改组件源码。
 - 一次 `build-all` 请求按这个 stack 同时编 x86_64 和 aarch64。
 
+## Session ownership（2026-12-10）
+
+| 工作流 | Session | 职责 | 不做什么 |
+| --- | --- | --- | --- |
+| INTEG | `01a25b84`（当前） | stack/`main`、build-all x86/arm64、pin、PR 统合、合并决策 | 不再让组件 session 改 stack |
+| HDR | `01a25dd8` | niri HDR/Smithay；推 niri `integration/desktop`；报告 SHA | 不碰 stack/build-all/Dux |
+| LAUNCH | `01a25893` | niri/Dux 开窗动画 + Dux tray；bump Dux submodule；推 Dux `integration/desktop` | 不碰 HDR；不跑 build |
+| DFILES | `01a244af` | dfiles 触控；PR #81/#150 | 不碰 niri/Dux build |
+| PLUGIN | `01a1801e` | networkIndicator 插件 | 不碰 stack |
+| ARCHIVE | `01a25a6a` | 开窗动画已并入 LAUNCH | 待命 |
+| ARCHIVE | `01a25e38` | HDR 早期分支已并入 HDR | 待命 |
+| ARCHIVE | `01a25d8f` | Dux tray 已并入 LAUNCH | 待命 |
+| ARCHIVE | `01a25e3a` | niri exit 已处理完 | 待命 |
+| ARCHIVE | `01a25d84-fc08` | PR 维护已并入 INTEG | 待命 |
+
+“合并”是职责/分支层面的合并，不是 transcript 合并。组件 owner 只推自己的分支并报告 SHA；只有 INTEG 更新 stack/pin、实现 build-all、触发构建。
+
 ## 目标
 
 把所有本地改动合成一个可复现的 stack：
