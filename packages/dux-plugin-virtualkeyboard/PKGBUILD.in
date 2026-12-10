@@ -1,5 +1,4 @@
-# Draft package for the virtual keyboard DMS plugin.
-# NOT in stacks/desktop.json yet: wait until the standalone repo is pushed.
+# Maintainer: KIDult2226
 pkgname=dux-plugin-virtualkeyboard
 pkgver=0.0.0
 pkgrel=1
@@ -7,7 +6,7 @@ pkgdesc='Virtual keyboard overlay plugin for Dux Shell (DMS)'
 arch=(x86_64 aarch64)
 url='https://github.com/KIDult2226/dux-virtualkeyboard'
 license=(GPL-3.0-only)
-depends=(quickshell ydotool)
+depends=(quickshell ydotool fcitx5)
 makedepends=(git)
 source=("dux-plugin-virtualkeyboard::git+@SRC_URL@#@SRC_KIND@=@SRC_REF@")
 sha256sums=('SKIP')

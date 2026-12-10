@@ -43,6 +43,18 @@
       "ref": "master",
       "commit": "9b0f339b19057f4731bf3b48293307d7ef241671",
       "package": "quickshell"
+    },
+    "dux-plugin-zones": {
+      "repo": "KIDult2226/dux-zones",
+      "ref": "integration/desktop",
+      "commit": "7d02bacdd2268b3511bec2810fe8218ff89f046a",
+      "package": "dux-plugin-zones"
+    },
+    "dux-plugin-virtualkeyboard": {
+      "repo": "KIDult2226/dux-virtualkeyboard",
+      "ref": "integration/desktop",
+      "commit": "5fc38da064c88c1227e42b9d722a2b21481ceeea",
+      "package": "dux-plugin-virtualkeyboard"
     }
   }
 }
