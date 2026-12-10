@@ -20,3 +20,4 @@ libpipewire
 pam
 polkit
 glib2
+cpptrace

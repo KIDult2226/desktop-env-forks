@@ -68,9 +68,11 @@ jobs:
         run: |
           set -euo pipefail
           rootfs=/tmp/ArchLinuxARM-aarch64-latest.tar.gz
+          # os.archlinuxarm.org's TLS cert does not match the host; use the
+          # official HTTP entry, which redirects to an Arch Linux ARM mirror.
           if [ ! -f "$rootfs" ]; then
             curl -fL --retry 3 --retry-delay 5 -o "$rootfs" \
-              https://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz
+              http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz
           fi
           docker import "$rootfs" archlinuxarm:latest
           docker run --rm archlinuxarm:latest uname -m

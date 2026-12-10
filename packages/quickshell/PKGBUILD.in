@@ -7,8 +7,8 @@ pkgdesc='Qt Quick shell for Wayland compositors (aarch64 build)'
 arch=(x86_64 aarch64)
 url='https://github.com/quickshell-mirror/quickshell'
 license=(GPL-3.0-or-later)
-depends=(qt6-base qt6-declarative qt6-wayland qt6-svg libdrm libxkbcommon wayland libpipewire libxcb pam polkit glib2)
-makedepends=(cmake ninja pkgconf qt6-base qt6-declarative qt6-wayland qt6-shadertools qt6-svg spirv-tools cli11 libdrm libxkbcommon wayland wayland-protocols mesa vulkan-headers libxcb libpipewire pam polkit glib2 qt6-tools)
+depends=(qt6-base qt6-declarative qt6-wayland qt6-svg libdrm libxkbcommon wayland libpipewire libxcb pam polkit glib2 cpptrace)
+makedepends=(cmake ninja pkgconf qt6-base qt6-declarative qt6-wayland qt6-shadertools qt6-svg spirv-tools cli11 libdrm libxkbcommon wayland wayland-protocols mesa vulkan-headers libxcb libpipewire pam polkit glib2 qt6-tools cpptrace)
 provides=(quickshell)
 conflicts=(quickshell)
 source=("quickshell::git+@SRC_URL@#@SRC_KIND@=@SRC_REF@")
