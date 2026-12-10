@@ -1,0 +1,31 @@
+# Draft package for the virtual keyboard DMS plugin.
+# NOT in stacks/desktop.json yet: wait until the standalone repo is pushed.
+pkgname=dux-plugin-virtualkeyboard
+pkgver=0.0.0
+pkgrel=1
+pkgdesc='Virtual keyboard overlay plugin for Dux Shell (DMS)'
+arch=(x86_64 aarch64)
+url='https://github.com/KIDult2226/dux-virtualkeyboard'
+license=(GPL-3.0-only)
+depends=(quickshell ydotool)
+makedepends=(git)
+source=("dux-plugin-virtualkeyboard::git+@SRC_URL@#@SRC_KIND@=@SRC_REF@")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd "$srcdir/dux-plugin-virtualkeyboard"
+    local v
+    v="$(git describe --long --tags --abbrev=8 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')" || true
+    if [ -n "$v" ]; then
+        printf '%s' "$v"
+    else
+        printf '0.0.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+    fi
+}
+
+package() {
+    install -d "$pkgdir/etc/xdg/quickshell/dms-plugins/virtualKeyboard"
+    cp -a "$srcdir/dux-plugin-virtualkeyboard/." \
+        "$pkgdir/etc/xdg/quickshell/dms-plugins/virtualKeyboard/"
+    rm -rf "$pkgdir/etc/xdg/quickshell/dms-plugins/virtualKeyboard/.git"
+}

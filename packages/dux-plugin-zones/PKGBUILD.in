@@ -1,0 +1,32 @@
+# Draft package for the duxZones DMS plugin.
+# Real source repo is not created yet; do NOT add to stacks/desktop.json until
+# KIDult2226/dux-zones exists and has a pushed commit.
+pkgname=dux-plugin-zones
+pkgver=0.0.0
+pkgrel=1
+pkgdesc='Zone/layout plugin for Dux Shell (DMS)'
+arch=(x86_64 aarch64)
+url='https://github.com/KIDult2226/dux-zones'
+license=(GPL-3.0-only)
+depends=(quickshell)
+makedepends=(git)
+source=("dux-plugin-zones::git+@SRC_URL@#@SRC_KIND@=@SRC_REF@")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd "$srcdir/dux-plugin-zones"
+    local v
+    v="$(git describe --long --tags --abbrev=8 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')" || true
+    if [ -n "$v" ]; then
+        printf '%s' "$v"
+    else
+        printf '0.0.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+    fi
+}
+
+package() {
+    install -d "$pkgdir/etc/xdg/quickshell/dms-plugins/duxZones"
+    cp -a "$srcdir/dux-plugin-zones/." \
+        "$pkgdir/etc/xdg/quickshell/dms-plugins/duxZones/"
+    rm -rf "$pkgdir/etc/xdg/quickshell/dms-plugins/duxZones/.git"
+}
