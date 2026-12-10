@@ -32,11 +32,13 @@
 | `KIDult2226/dux-qml-common` | `pr/touch-scroll` | `2d14b9c` |
 | `KIDult2226/quickshell` | `dms-preview-local` | `d74f6a5` |
 | `KIDult2226/DankMaterialShell` | `icc-per-output` | `a1919760` |
-| `KIDult2226/Network-Indicator` | `main` | `7885112` |
+| `KIDult2226/Network-Indicator` | `main` | `bb15912b`（代码 `7885112` + 文档） |
 
 ## niri
 
 Fork：<https://github.com/KIDult2226/niri>
+
+本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/niri/blob/main/LOCAL_CHANGES.md)
 
 ### 目标
 
@@ -84,6 +86,8 @@ Fork：<https://github.com/KIDult2226/niri>
 
 分支：<https://github.com/KIDult2226/DankMaterialShell/tree/dux-local>
 
+本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/DankMaterialShell/blob/master/LOCAL_CHANGES.md)
+
 分支位于 `KIDult2226/DankMaterialShell`（`dux-shell` 的 fork，见上方 fork 说明）。
 
 ### 目标
@@ -129,6 +133,8 @@ Fork：<https://github.com/KIDult2226/niri>
 Fork：<https://github.com/KIDult2226/dux-files/tree/pr/touch-scroll>  
 PR：<https://github.com/duxlabs-dev/dux-files/pull/150>
 
+本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/dux-files/blob/master/LOCAL_CHANGES.md)
+
 ### 目标
 
 让文件浏览器在触摸屏上正确选中/打开/多选/滚动，并让 QML 测试在 CI 里真正跑起来。
@@ -168,6 +174,8 @@ PR #150（9 个提交，head `deb063a`）：
 Fork：<https://github.com/KIDult2226/dux-qml-common/tree/pr/touch-scroll>  
 PR：<https://github.com/duxlabs-dev/dux-qml-common/pull/81>
 
+本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/dux-qml-common/blob/master/LOCAL_CHANGES.md)
+
 ### 目标
 
 给共享 FileBrowser 一套触摸与鼠标/键盘一致的选择模型。
@@ -204,6 +212,8 @@ PR #81（6 个提交，head `2d14b9c`）：
 
 Fork：<https://github.com/KIDult2226/quickshell/tree/dms-preview-local>
 
+本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/quickshell/blob/main/LOCAL_CHANGES.md)
+
 ### 目标
 
 降低 DMS 窗口预览的开销：缩放和纹理渲染不要阻塞主线程，也不要在每次预览时重新分配。
@@ -233,6 +243,8 @@ Fork：<https://github.com/KIDult2226/quickshell/tree/dms-preview-local>
 
 Fork：<https://github.com/KIDult2226/DankMaterialShell/tree/icc-per-output>  
 PR：<https://github.com/duxlabs-dev/dux-shell/pull/3388>（已合并，2026-09-15；squash `e809733`，head `a1919760`）
+
+本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/DankMaterialShell/blob/master/LOCAL_CHANGES.md)（同时覆盖 `dux-local`）
 
 ### 目标
 
@@ -264,13 +276,15 @@ PR：<https://github.com/duxlabs-dev/dux-shell/pull/3388>（已合并，2026-09-
 
 Fork：<https://github.com/KIDult2226/Network-Indicator>
 
+本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/Network-Indicator/blob/main/LOCAL_CHANGES.md)
+
 ### 目标
 
 在 DMS 顶栏网络弹层里显示逐进程网速，并补中文化和更宽的弹层。
 
 ### 已实现
 
-`main`（`7885112`，1 个提交）：
+`main`（代码 `7885112`，1 个功能提交；其后是 `LOCAL_CHANGES.md` 文档提交 `bb15912b`）：
 
 - 下载/上传卡片后新增“进程”卡，数据来自 `NetUsageService` 的 per-socket 统计，取前 8 行。
 - 总计/下载/上传按钮切换 `NetUsageService.sortBy`，点击与方向键共用 `selectItem`。
@@ -292,6 +306,8 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 ## Strata
 
 Fork：<https://github.com/KIDult2226/strata>
+
+本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/strata/blob/main/LOCAL_CHANGES.md)
 
 ### 目标
 
