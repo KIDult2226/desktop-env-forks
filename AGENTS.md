@@ -1,22 +1,25 @@
 # Working rules for this repo
 
-This repository is the index + arm64 build orchestration for the local desktop forks.
+This repository is the index + x86_64/aarch64 build orchestration for the local desktop forks.
 
 ## Status (2026-12-10)
 
-- Forks and their `LOCAL_CHANGES.md` are published.
-- `dux-qml-common#81` head `2d14b9c` fixes the review findings (grid `touchSelection`, single-owner touch, long-press release); `dux-files#150` head `deb063a` bumps the submodule.
-- `build-arm64.yml` is manual-only (`workflow_dispatch`). It has not been run.
-- Fork GitHub Actions are disabled. The summary repo workflow is manual-only.
+- Stack baseline: niri `a2b29367` (Smithay `a77b181c`), Dux `a3609ac6`, qml-common `087bf5b0`, dux-files `7151a69c`, dux-qt-base `5045e5a8`, Quickshell upstream `9b0f339b`.
+- `stacks/desktop.json` is the source of truth; `build-all.yml` is manual-only (`workflow_dispatch`) and has not been run.
+- `dux-qml-common#81` head `2d14b9c` fixes the review findings; `dux-files#150` head `deb063a` bumps the submodule. They are ancestors of the integration branches.
+- Quickshell stack is `quickshell-mirror/quickshell`; `KIDult2226/quickshell` `dms-preview-local` is legacy ClavisShell 1.x and must not be built.
+- Fork GitHub Actions are disabled. The summary repo workflow is manual-only. Do not trigger any run without explicit user approval.
 - `strata` is out of scope.
 
 ## Local clones
 
 - Summary / build repo: `~/projects/desktop-env-forks`
-- niri: `~/projects/niri` (`touch-rebase` / `niri-local`)
-- dux-files: `~/projects/dux-files` (`pr/touch-scroll`)
-- dux-qml-common: `~/projects/dux-qml-common` (`pr/touch-scroll`)
-- Dux Shell / DMS: `~/.config/aur-local/dux-shell-local/dux-work` (`dux-local`)
+- Smithay: `~/projects/smithay` (`integration/desktop`)
+- niri: `~/projects/niri` (`integration/desktop` / `hdr-rebase`)
+- dux-files: `~/projects/dux-files` (`integration/desktop`)
+- dux-qml-common: `~/projects/dux-qml-common` (`integration/desktop`)
+- Dux Shell / DMS: `~/.config/aur-local/dux-shell-local/dux-work` (`integration/desktop` / `dux-local`)
+- Quickshell: `/usr/share/quickshell`/upstream source; legacy Clavis clone is only historical.
 
 ## Rules
 
@@ -24,13 +27,14 @@ This repository is the index + arm64 build orchestration for the local desktop f
 
 1. Work in a persistent clone: `~/projects/desktop-env-forks` (pull before editing).
 2. This repo owns README/BUILD docs and `build/`, `packages/`, `.github/workflows/`.
-3. Source changes go to the matching fork branch:
-   - niri: `KIDult2226/niri` `touch-rebase` / `niri-local`
-   - Dux: `KIDult2226/DankMaterialShell` `dux-local` / `icc-per-output`
-   - dux-files: `KIDult2226/dux-files` `pr/touch-scroll`
-   - dux-qml-common: `KIDult2226/dux-qml-common` `pr/touch-scroll`
-   - Quickshell: `KIDult2226/quickshell` `dms-preview-local`
-4. Do not trigger GitHub Actions on every commit. Local x86 build must pass first; arm64 runs only when the user explicitly says run.
+3. Source changes go to the matching integration branch:
+   - Smithay: `KIDult2226/smithay` `integration/desktop`
+   - niri: `KIDult2226/niri` `integration/desktop` / `hdr-rebase` (legacy `touch-rebase` is history)
+   - Dux: `KIDult2226/DankMaterialShell` `integration/desktop` / `dux-local`
+   - dux-files: `KIDult2226/dux-files` `integration/desktop` (PR original `pr/touch-scroll` is `deb063a`)
+   - dux-qml-common: `KIDult2226/dux-qml-common` `integration/desktop` (PR original `pr/touch-scroll` is `2d14b9c`)
+   - Quickshell: `quickshell-mirror/quickshell` `master`; do NOT build legacy `KIDult2226/quickshell` ClavisShell 1.x.
+4. Do not trigger GitHub Actions on every commit. Local x86 build must pass first; arm64 runs only when the user explicitly says run. Never trigger CI during docs/stack alignment.
 5. Commit and push docs/build changes here. For upstream changes, create a topic branch and open a PR; do not push to a default branch that triggers CI.
 6. Keep each fork's `LOCAL_CHANGES.md` and this repo's README/BUILD-ARM64 in sync.
 7. Never force-push or rewrite history on published PR branches unless the user asks.
@@ -38,6 +42,7 @@ This repository is the index + arm64 build orchestration for the local desktop f
 ## Useful commands
 
 ```bash
-gh workflow run build-arm64.yml -f source=upstream -f project=all   # only on request
+gh workflow run build-all.yml -f stack=desktop -f arch=both   # only on request
+python3 build/matrix.py --stack desktop --arch both | jq .
 python3 build/matrix.py --source local --project all | jq .
 ```

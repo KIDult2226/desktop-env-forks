@@ -2,7 +2,7 @@
   "niri": {
     "kind": "pkgbuild",
     "upstream": { "repo": "niri-wm/niri", "ref": "main" },
-    "local": { "repo": "KIDult2226/niri", "ref": "touch-rebase" },
+    "local": { "repo": "KIDult2226/niri", "ref": "integration/desktop" },
     "qml_url": {}
   },
   "dux-qt-base": {
@@ -14,7 +14,7 @@
   "dux-shell": {
     "kind": "pkgbuild",
     "upstream": { "repo": "duxlabs-dev/dux-shell", "ref": "master" },
-    "local": { "repo": "KIDult2226/DankMaterialShell", "ref": "dux-local" },
+    "local": { "repo": "KIDult2226/DankMaterialShell", "ref": "integration/desktop" },
     "qml_url": {
       "upstream": "https://github.com/duxlabs-dev/dux-qml-common.git",
       "local": "https://github.com/KIDult2226/dux-qml-common.git"
@@ -23,7 +23,7 @@
   "dux-files": {
     "kind": "pkgbuild",
     "upstream": { "repo": "duxlabs-dev/dux-files", "ref": "master" },
-    "local": { "repo": "KIDult2226/dux-files", "ref": "pr/touch-scroll" },
+    "local": { "repo": "KIDult2226/dux-files", "ref": "integration/desktop" },
     "qml_url": {
       "upstream": "https://github.com/duxlabs-dev/dux-qml-common.git",
       "local": "https://github.com/KIDult2226/dux-qml-common.git"
@@ -32,7 +32,12 @@
   "quickshell": {
     "kind": "pkgbuild",
     "upstream": { "repo": "quickshell-mirror/quickshell", "ref": "master" },
-    "local": { "repo": "KIDult2226/quickshell", "ref": "dms-preview-local" },
+    "local": { "repo": "quickshell-mirror/quickshell", "ref": "master" },
+    "legacy": {
+      "repo": "KIDult2226/quickshell",
+      "ref": "dms-preview-local",
+      "note": "ClavisShell 1.x fork (project(ClavisShell), Clavis.WindowPreview); not used by Dux Shell 2.0 and must not be built by packages/quickshell/PKGBUILD.in"
+    },
     "qml_url": {}
   }
 }

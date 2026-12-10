@@ -10,11 +10,11 @@
 
 | 项目 | 上游 | Fork / 分支 | 主题 | 状态 |
 | --- | --- | --- | --- | --- |
-| niri（触摸 + 动画） | `niri-wm/niri`（原 `YaLTeR/niri`） | `KIDult2226/niri`：`niri-local`、`touch-rebase` | 原生最小化 + Genie、触摸手势、AOSP 开窗/关窗动画 | 已推送；本机安装并运行 |
-| Dux Shell | `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell`：`dux-local` | AOSP 启动占位、Dock、触控、手势设置、托盘与网络弹层 | 已推送；本机安装并运行 |
-| dux-files | `duxlabs-dev/dux-files` | `KIDult2226/dux-files`：`pr/touch-scroll` | 触控文件浏览器、QML CI | PR #150 open |
-| dux-qml-common | `duxlabs-dev/dux-qml-common` | `KIDult2226/dux-qml-common`：`pr/touch-scroll` | 共享 FileBrowser 的触控/鼠标一致性与多选 | PR #81 open |
-| Quickshell | `StatIndet/quickshell`（本机基线） | `KIDult2226/quickshell`：`dms-preview-local` | 窗口预览异步缩放与自有纹理 | 已推送；待运行验证 |
+| niri（触摸 + 动画） | `niri-wm/niri`（原 `YaLTeR/niri`） | `KIDult2226/niri`：`integration/desktop`、`hdr-rebase`、`touch-rebase` | HDR + 触摸手势 + AOSP 开窗/关窗动画 | 已对齐；本机安装并运行 |
+| Dux Shell | `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell`：`integration/desktop`、`dux-local` | AOSP 启动占位、Dock、触控、手势设置、托盘与网络弹层 | 已对齐；本机安装并运行 |
+| dux-files | `duxlabs-dev/dux-files` | `KIDult2226/dux-files`：`integration/desktop`（PR #150 原分支 `pr/touch-scroll`） | 触控文件浏览器、QML CI | 已对齐；PR #150 open |
+| dux-qml-common | `duxlabs-dev/dux-qml-common` | `KIDult2226/dux-qml-common`：`integration/desktop`（PR #81 原分支 `pr/touch-scroll`） | 共享 FileBrowser 的触控/鼠标一致性与多选 | 已对齐；PR #81 open |
+| Quickshell | `quickshell-mirror/quickshell` | `quickshell-mirror/quickshell:master`（stack）；`KIDult2226/quickshell:dms-preview-local` 为 legacy Clavis 1.x | Dux Shell 2.0 使用 upstream Quickshell；Clavis 仅留档 | 已对齐；legacy 不参与构建 |
 | Dux Shell / ICC（DankMaterialShell） | `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell`：`icc-per-output` | 每输出 ICC 色彩配置 + 色温 | PR #3388 已合并 |
 | Network-Indicator | `gemb0-0/Network-Indicator` | `KIDult2226/Network-Indicator`：`main` | 进程网速卡片、排序、汉化 | 已推送；本机 DMS 验证 |
 
@@ -22,22 +22,32 @@
 
 ## 远端分支校验
 
-| 仓库 | 分支 | 远端 HEAD |
-| --- | --- | --- |
-| `KIDult2226/niri` | `niri-local` | `fc306534` |
-| `KIDult2226/niri` | `touch-rebase` | `33077419` |
-| `KIDult2226/DankMaterialShell` | `dux-local` | `c4c27b236` |
-| `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` |
-| `KIDult2226/dux-qml-common` | `pr/touch-scroll` | `2d14b9c` |
-| `KIDult2226/quickshell` | `dms-preview-local` | `d74f6a5` |
-| `KIDult2226/DankMaterialShell` | `icc-per-output` | `a1919760` |
-| `KIDult2226/Network-Indicator` | `main` | `bb15912b`（代码 `7885112` + 文档） |
+| 仓库 | 分支 | 远端 HEAD | 说明 |
+| --- | --- | --- | --- |
+| `KIDult2226/smithay` | `integration/desktop` | `a77b181c` | niri HDR 依赖，已同步 Smithay `18f064c3` |
+| `KIDult2226/niri` | `integration/desktop` / `hdr-rebase` | `a2b29367` | HDR + touch + launch；合并 `niri-wm/niri:main 7aa0d0ea` |
+| `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
+| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `a3609ac6` | 合并 `upstream/master 283fad488` |
+| `KIDult2226/dux-files` | `integration/desktop` | `7151a69c` | 合并 `upstream/master 7668f1d` |
+| `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
+| `KIDult2226/dux-qml-common` | `integration/desktop` | `087bf5b0` | 合并 `upstream/master 91d45a6` |
+| `KIDult2226/dux-qml-common` | `pr/touch-scroll` | `2d14b9c` | PR #81 原分支 |
+| `quickshell-mirror/quickshell` | `master` | `9b0f339b` | stack 实际使用 |
+| `KIDult2226/quickshell` | `dms-preview-local` | `d74f6a5` | legacy ClavisShell 1.x，不参与构建 |
+| `KIDult2226/DankMaterialShell` | `icc-per-output` | `a1919760` | ICC PR |
+| `KIDult2226/Network-Indicator` | `main` | `bb15912b` | 含 `7885112` + `LOCAL_CHANGES.md` |
+
+当前 stack 以 [`stacks/desktop.json`](stacks/desktop.json) 为准；上游对齐记录见 [INTEGRATION.md](INTEGRATION.md)。
+
+> **CI 约束**：`.github/workflows/` 只有 `workflow_dispatch`；禁止未授权触发 GitHub Actions。推送文档/stack 不应产生 run，推送后用 `gh run list` 复核。
 
 ## niri
 
 Fork：<https://github.com/KIDult2226/niri>
 
 本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/niri/blob/main/LOCAL_CHANGES.md)
+
+当前集成分支：`integration/desktop` `a2b29367`（已合并 `niri-wm/niri:main 7aa0d0ea`；HDR + touch + OpenMorph；Smithay `a77b181c`）。下面保留历史分支说明。
 
 ### 目标
 
@@ -95,7 +105,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
-`dux-local`（`c4c27b236`，相对 `upstream/master` 64 个提交）：
+`integration/desktop` / `dux-local`（`a3609ac6`，已合并 `upstream/master 283fad488`）：
 
 - AOSP 启动占位与 niri 交接：
   - 壳层启动卡片、Dock/抽屉图标起点、多输出目标矩形、Genie QSB：`1b6d6de55`、`879587b06`、`52d5ede75`、`0122130b`、`7400dd30`、`cc892db1`。
@@ -116,7 +126,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 验证
 
-- 已安装 `dux-shell-local 2.1.0.r448.g208c0042-1`（PKGBUILD 的 `pkgver` 固定为 r448；2026-12-10 用 `c4c27b236` 重建安装并重启 DMS），DMS 已重启且无新的 QML 错误。
+- 当前 stack pin `a3609ac6`；本机旧包仍可能显示 `dux-shell-local 2.1.0.r448.g208c0042-1`（PKGBUILD `pkgver` 固定），需要时按 stack 重建安装。
 - 启动动画的 QML 曲线有独立测试（`quickshell/tests/aosp-curves.test.mjs`、`compositor-animations.test.mjs`）。
 - 真实多 output 点击启动仍未目视验证，见 TODO。
 
@@ -209,34 +219,22 @@ PR #81（6 个提交，head `2d14b9c`）：
 
 ## Quickshell
 
-Fork：<https://github.com/KIDult2226/quickshell/tree/dms-preview-local>
+### 当前 stack
 
-本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/quickshell/blob/main/LOCAL_CHANGES.md)
+- 使用 `quickshell-mirror/quickshell:master` `9b0f339b19057f4731bf3b48293307d7ef241671`。
+- 本机安装 `quickshell-git 0.3.2.r11.g9b0f339-1`，与 stack 一致。
+- Dux Shell 2.0 使用原生 Quickshell；`packages/quickshell/PKGBUILD.in` 只应对这个上游源码构建。
 
-### 目标
+### Legacy ClavisShell 1.x
 
-降低 DMS 窗口预览的开销：缩放和纹理渲染不要阻塞主线程，也不要在每次预览时重新分配。
-
-### 已实现
-
-`dms-preview-local`（`d74f6a5`，1 个提交，7 个文件，+220/-57）：
-
-- `windowpreview` 异步缩放并渲染自有纹理。
-- `capture_image`、`window_capture_probe`、`window_preview_cache` 相应调整。
-- 新增 `dms-build/CMakeLists.txt` 与 `dms-build/build.sh`，便于单独构建该分支。
-
-基线是 `StatIndet/quickshell`（本机 `clavis-src` 的 origin），不是 `quickshell-mirror/quickshell`；两者提交历史不同。
-
-### 验证
-
-- 未在本机运行验证；当前安装的 `quickshell-git 0.3.2.r11.g9b0f339` 不是该分支。
-- 需要 DMS/Quickshell 实际打开窗口预览、多显示器、频繁开关窗口来验证。
+- `KIDult2226/quickshell:dms-preview-local` `d74f6a5` 是旧版 **ClavisShell 1.x** fork（CMake `project(ClavisShell)`、`Clavis.WindowPreview`）。
+- 它不是 Dux Shell 2.0 的 Quickshell runtime，**不参与 stack，也不得再用 `packages/quickshell/PKGBUILD.in` 编译**。
+- 仅保留为历史记录；若窗口预览补丁仍有价值，应在 upstream Quickshell 上重做并走独立 topic branch/PR。
 
 ### TODO
 
-- 在 DMS 中实测预览缩放、纹理释放和帧率。
-- 判断哪些改动可上游到 `quickshell-mirror/quickshell`；`dms-build/` 是本机辅助，不应上游。
-- 与上游 `main` 的 17 个提交差异需要 rebase。
+- 在 DMS 中实测 upstream Quickshell 的窗口预览/多显示器行为。
+- 清理 `KIDult2226/quickshell` 的 legacy Clavis 分支，避免误用。
 
 ## Dux Shell / ICC 与色温（DankMaterialShell fork）
 
@@ -283,7 +281,7 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 
 ### 已实现
 
-`main`（代码 `7885112`，1 个功能提交；其后是 `LOCAL_CHANGES.md` 文档提交 `bb15912b`）：
+`main`（`bb15912b`，包含 `7885112` 功能 + `LOCAL_CHANGES.md`）：
 
 - 下载/上传卡片后新增“进程”卡，数据来自 `NetUsageService` 的 per-socket 统计，取前 8 行。
 - 总计/下载/上传按钮切换 `NetUsageService.sortBy`，点击与方向键共用 `selectItem`。
@@ -327,14 +325,17 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 ## 复现
 
 ```bash
-git clone -b niri-local     https://github.com/KIDult2226/niri.git
-git clone -b touch-rebase   https://github.com/KIDult2226/niri.git
-git clone -b dux-local      https://github.com/KIDult2226/DankMaterialShell.git
-git clone -b pr/touch-scroll https://github.com/KIDult2226/dux-files.git
-git clone -b pr/touch-scroll https://github.com/KIDult2226/dux-qml-common.git
-git clone -b dms-preview-local https://github.com/KIDult2226/quickshell.git
-git clone -b icc-per-output https://github.com/KIDult2226/DankMaterialShell.git
+# integration stack
+git clone -b integration/desktop https://github.com/KIDult2226/smithay.git
+git clone -b integration/desktop https://github.com/KIDult2226/niri.git
+git clone -b integration/desktop https://github.com/KIDult2226/DankMaterialShell.git
+git clone -b integration/desktop https://github.com/KIDult2226/dux-files.git
+git clone -b integration/desktop https://github.com/KIDult2226/dux-qml-common.git
+git clone -b master              https://github.com/quickshell-mirror/quickshell.git
 git clone https://github.com/KIDult2226/Network-Indicator.git
+
+# legacy: ClavisShell 1.x, not used by Dux 2.0
+git clone -b dms-preview-local https://github.com/KIDult2226/quickshell.git
 ```
 
 ## 说明
@@ -342,3 +343,4 @@ git clone https://github.com/KIDult2226/Network-Indicator.git
 - 这些 fork 是本地开发/测试分支，不保证与上游当前 `master`/`main` 可直接合并；上游合并前请先 rebase。
 - niri/Dux 的启动动画是成对改动：Dux 负责画占位，niri 负责按 launch hint 跳过 open 动画并淡入真实窗口；只更新其中一侧会出现空白或跳变。
 - 本仓库只记录改动，不包含构建产物；安装包和 AUR 目录仍在各项目本机目录中。
+- **禁止未授权触发 GitHub Actions CI**：workflow 只有 `workflow_dispatch`；推送后必须用 `gh run list` 确认没有新增 run。
