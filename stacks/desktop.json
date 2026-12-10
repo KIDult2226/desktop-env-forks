@@ -1,0 +1,42 @@
+{
+  "name": "desktop",
+  "description": "niri HDR/touch/launch + Dux ICC/tray/launch + dfiles touch + quickshell preview",
+  "components": {
+    "niri": {
+      "repo": "KIDult2226/niri",
+      "ref": "integration/desktop",
+      "commit": "dc019c6b93f0afa78fa413e20f150643abb808f5",
+      "package": "niri"
+    },
+    "dux-shell": {
+      "repo": "KIDult2226/DankMaterialShell",
+      "ref": "integration/desktop",
+      "commit": "b498281ba9b592624eb66f1e2e7ef0b15c882ca3",
+      "package": "dux-shell"
+    },
+    "dux-qml-common": {
+      "repo": "KIDult2226/dux-qml-common",
+      "ref": "integration/desktop",
+      "commit": "2d14b9cc499ee004f4e53d6d711c839e824443bf",
+      "package": null
+    },
+    "dux-files": {
+      "repo": "KIDult2226/dux-files",
+      "ref": "integration/desktop",
+      "commit": "deb063a252e61cab92199a22332861670c4d40ba",
+      "package": "dux-files"
+    },
+    "dux-qt-base": {
+      "repo": "duxlabs-dev/dux-qt-base",
+      "ref": "master",
+      "commit": "5045e5a8ee53384369b27058ae8e10f7836376bd",
+      "package": "dux-qt-base"
+    },
+    "quickshell": {
+      "repo": "KIDult2226/quickshell",
+      "ref": "integration/desktop",
+      "commit": "d74f6a503fe6a26982bc785378e26b77f181db52",
+      "package": "quickshell"
+    }
+  }
+}

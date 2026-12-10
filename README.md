@@ -316,6 +316,10 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 
 非桌面范围（未列入）：`bnu-Shichuan/SociMata`、`bottlebrushes/antigravity-masking-sidecar`。
 
+## 集成主线
+
+所有本地分支通过 `stacks/desktop.json` 汇总到 `desktop-env-forks:main`；组件源码仍在各自仓库的 `integration/desktop` 分支。一次 `build-all` 请求按 stack 同时编 x86_64 和 aarch64。说明见 [INTEGRATION.md](INTEGRATION.md)。
+
 ## arm64 构建
 
 已提供手动 `build-arm64.yml`（仅 `workflow_dispatch`，push 不触发）：`ubuntu-24.04-arm` + Arch Linux ARM rootfs + `makepkg`，产出 `niri`、`dux-qt-base-git`、`dux-shell`、`dux-files`、`quickshell-git` 的 `.pkg.tar.zst`。`source=upstream` 从各项目 main/master 获取，`source=local` 使用 fork 分支。**尚未运行**，用法与限制见 [BUILD-ARM64.md](BUILD-ARM64.md)。
