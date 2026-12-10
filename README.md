@@ -10,7 +10,7 @@
 
 | 项目 | 上游 | Fork / 分支 | 主题 | 状态 |
 | --- | --- | --- | --- | --- |
-| niri（触摸 + 动画） | `YaLTeR/niri` | `KIDult2226/niri`：`niri-local`、`touch-rebase` | 原生最小化 + Genie、触摸手势、AOSP 开窗/关窗动画 | 已推送；本机安装并运行 |
+| niri（触摸 + 动画） | `niri-wm/niri`（原 `YaLTeR/niri`） | `KIDult2226/niri`：`niri-local`、`touch-rebase` | 原生最小化 + Genie、触摸手势、AOSP 开窗/关窗动画 | 已推送；本机安装并运行 |
 | Dux Shell | `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell`：`dux-local` | AOSP 启动占位、Dock、触控、手势设置、托盘与网络弹层 | 已推送；本机安装并运行 |
 | dux-files | `duxlabs-dev/dux-files` | `KIDult2226/dux-files`：`pr/touch-scroll` | 触控文件浏览器、QML CI | PR #150 open |
 | dux-qml-common | `duxlabs-dev/dux-qml-common` | `KIDult2226/dux-qml-common`：`pr/touch-scroll` | 共享 FileBrowser 的触控/鼠标一致性与多选 | PR #81 open |
@@ -31,7 +31,7 @@
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` |
 | `KIDult2226/dux-qml-common` | `pr/touch-scroll` | `2d14b9c` |
 | `KIDult2226/quickshell` | `dms-preview-local` | `d74f6a5` |
-| `KIDult2226/DankMaterialShell` | `icc-per-output` | `d45ea294` |
+| `KIDult2226/DankMaterialShell` | `icc-per-output` | `a1919760` |
 | `KIDult2226/Network-Indicator` | `main` | `7885112` |
 
 ## niri
@@ -152,7 +152,8 @@ PR #150（9 个提交，head `deb063a`）：
 
 ### 验证
 
-- PR 描述记录：`quickshell/tests/run-qml.py` 全量通过，包括 `interactions` fixture；鼠标/触摸选中、拖拽滚动均有 fixture。
+- 本机运行 `python3 quickshell/tests/run-qml.py`：logic + 18 个 shell fixture 全 PASS，包括 `interactions`；鼠标/触摸选中、拖拽滚动均有 fixture。
+- PR 描述记录同一套 `run-qml.py` 全量通过。
 - 本机安装的是 `dux-files-git 2.1.0.r109.gf8998ba-1`（PR 早期提交）；最终 head `deb063a` 尚未重装，以 PR CI 为准。
 - PR 的 gate/label 检查通过；`test-qml` 工作流在 fork PR 上等待维护者批准/触发（此前的 QML 全量运行通过）。
 
@@ -190,7 +191,8 @@ PR #81（6 个提交，head `2d14b9c`）：
 - `node tests/run.mjs`：4/4。
 - `node --test tests/*.test.mjs`：60/60。
 - `qmllint` 6.12.1 检查两个改动文件：无新增诊断；`qs.DCommon.*` 在 shell dist 外无法解析属既有告警。
-- PR `gate` 通过；完整的 `run-qml.py` fixture 在 dux-files #150 的 CI 中跑。
+- dux-files QML fixture 套件在本机运行：`python3 quickshell/tests/run-qml.py`，logic + 18 个 shell fixture 全 PASS（含 `interactions`）。
+- PR `gate` 通过；完整的 `run-qml.py` fixture 会在 dux-files #150 的 CI 中跑。
 
 ### TODO
 
@@ -230,7 +232,7 @@ Fork：<https://github.com/KIDult2226/quickshell/tree/dms-preview-local>
 ## DankMaterialShell / ICC 与色温
 
 Fork：<https://github.com/KIDult2226/DankMaterialShell/tree/icc-per-output>  
-PR：<https://github.com/duxlabs-dev/dux-shell/pull/3388>（已合并，2026-09-15）
+PR：<https://github.com/duxlabs-dev/dux-shell/pull/3388>（已合并，2026-09-15；squash `e809733`，head `a1919760`）
 
 ### 目标
 
@@ -238,13 +240,14 @@ PR：<https://github.com/duxlabs-dev/dux-shell/pull/3388>（已合并，2026-09-
 
 ### 已实现
 
-`icc-per-output`（`d45ea294`，7 个 ICC 提交）：
+`icc-per-output`（`a1919760`，19 个 ICC 提交，squash 合并为 `e809733`）：
 
 - 新增 `core/internal/icc`：ICC v2/v4 解析（TRC 曲线、LUT8/LUT16、parametric、`vcgt`、描述/版本/色彩空间元数据）与单元测试。
 - wayland manager 按当前合成器读取 `iccProfiles`/`outputTemps`，为每个输出构建 gamma ramp，失败时回退到色温路径。
 - 每输出色温范围扩展到 10000K；默认高温与 `DefaultConfig` 的 6500K 同步。
 - CLI：`dms icc set-temp <output> <kelvin>`（别名 `setTemp`）、`dms icc status`，不依赖设置 UI 也能设置/检查。
 - 三轮 review 中修复：ICC tag 表 `uint32` 溢出与越界、gamma control 失败后的恢复、`lastTemp` 重置、monitor identify overlay 被误删、设置页 label 绑定被命令式赋值破坏、night-light 调度与 compositor 目录硬编码等。
+- 后续补丁（同分支）：配置目录同名 profile 不覆盖、按有效目标去重 ramp、释放空闲 gamma control、单通道 `vcgt` 复制、失败 control 重建、CLI/IPC 参数校验、只在 ICC 变化时推送状态、Display Config 展示 profile 详情。
 
 ### 验证
 
