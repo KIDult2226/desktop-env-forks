@@ -322,7 +322,7 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 
 ## arm64 构建
 
-已提供手动 `build-arm64.yml`（仅 `workflow_dispatch`，push 不触发）：`ubuntu-24.04-arm` + Arch Linux ARM rootfs + `makepkg`，产出 `niri`、`dux-qt-base-git`、`dux-shell`、`dux-files`、`quickshell-git` 的 `.pkg.tar.zst`。`source=upstream` 从各项目 main/master 获取，`source=local` 使用 fork 分支。**尚未运行**，用法与限制见 [BUILD-ARM64.md](BUILD-ARM64.md)。
+已提供手动 `build-all.yml`（仅 `workflow_dispatch`，push 不触发）：按 `stacks/desktop.json` 的 pin，一次产出 `niri`、`dux-qt-base-git`、`dux-shell`、`dux-files`、`quickshell-git` 在 `x86_64` 和 `aarch64` 的 `.pkg.tar.zst`。x86 用 `archlinux:base`，arm64 用 Arch Linux ARM rootfs。旧的 `build-arm64.yml` 保留为单架构/upstream 构建。**尚未运行**，用法与限制见 [BUILD-ARM64.md](BUILD-ARM64.md)。
 
 ## 复现
 

@@ -1,0 +1,138 @@
+name: build-all
+
+# Manual only. Builds every package in one stack for x86_64 and/or aarch64.
+# Do not run until the local x86 build passes and the user explicitly asks.
+on:
+  workflow_dispatch:
+    inputs:
+      stack:
+        description: "Stack name (stacks/<name>.json)"
+        required: true
+        default: desktop
+        type: string
+      arch:
+        description: "Architecture to build"
+        required: true
+        default: both
+        type: choice
+        options:
+          - both
+          - x86_64
+          - arm64
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: matrix
+        name: Build matrix
+        run: |
+          set -euo pipefail
+          echo "matrix=$(python3 build/matrix.py --stack '${{ inputs.stack }}' --arch '${{ inputs.arch }}')" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: prepare
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache month
+        id: month
+        run: echo "value=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Arch Linux ARM rootfs
+        if: matrix.arch == 'aarch64'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/ArchLinuxARM-aarch64-latest.tar.gz
+          key: archlinuxarm-aarch64-${{ steps.month.outputs.value }}
+          restore-keys: |
+            archlinuxarm-aarch64-
+
+      - name: Prepare Arch Linux ARM rootfs
+        if: matrix.arch == 'aarch64'
+        run: |
+          set -euo pipefail
+          rootfs=/tmp/ArchLinuxARM-aarch64-latest.tar.gz
+          if [ ! -f "$rootfs" ]; then
+            curl -fL --retry 3 --retry-delay 5 -o "$rootfs" \
+              https://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz
+          fi
+          docker import "$rootfs" archlinuxarm:latest
+          docker run --rm archlinuxarm:latest uname -m
+
+      - name: Pull Arch Linux x86_64 image
+        if: matrix.arch == 'x86_64'
+        run: docker pull archlinux:base
+
+      - name: Build ${{ matrix.package }} on ${{ matrix.arch }}
+        env:
+          PROJECT: ${{ matrix.project }}
+          SRC_REPO: ${{ matrix.repo }}
+          SRC_REF: ${{ matrix.ref }}
+          SRC_KIND: ${{ matrix.src_kind }}
+          QML_URL: ${{ matrix.qml_url }}
+          QML_COMMIT: ${{ matrix.qml_commit }}
+          KEYRING: ${{ matrix.keyring }}
+        run: |
+          set -euo pipefail
+          image=archlinux:base
+          if [ "${{ matrix.arch }}" = "aarch64" ]; then
+            image=archlinuxarm:latest
+          fi
+          mkdir -p out
+          docker run --rm \
+            -e HOST_UID="$(id -u)" \
+            -e HOST_GID="$(id -g)" \
+            -e PROJECT="$PROJECT" \
+            -e SRC_REPO="$SRC_REPO" \
+            -e SRC_REF="$SRC_REF" \
+            -e SRC_KIND="$SRC_KIND" \
+            -e QML_URL="$QML_URL" \
+            -e QML_COMMIT="$QML_COMMIT" \
+            -e KEYRING="$KEYRING" \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -w /work \
+            "$image" \
+            bash /work/build/makepkg-in-arch.sh
+
+      - name: Upload ${{ matrix.package }} ${{ matrix.arch }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ matrix.package }}-${{ matrix.arch }}
+          path: out/*.pkg.tar.zst
+          if-no-files-found: error
+          retention-days: 14
+
+  bundle:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all packages
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: package-*
+          merge-multiple: true
+      - name: Bundle packages
+        run: |
+          set -euo pipefail
+          tar -czf desktop-stack-${{ inputs.arch }}.tar.gz -C artifacts .
+          ls -lh desktop-stack-${{ inputs.arch }}.tar.gz
+      - name: Upload bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-stack-bundle
+          path: desktop-stack-${{ inputs.arch }}.tar.gz
+          if-no-files-found: error
+          retention-days: 14

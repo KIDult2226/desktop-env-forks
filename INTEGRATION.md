@@ -40,22 +40,22 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 
 | 组件 | 仓库 | 分支 | commit | 状态 |
 | --- | --- | --- | --- | --- |
-| niri | `KIDult2226/niri` | `integration/desktop` | `dc019c6b93f0afa78fa413e20f150643abb808f5` | 待推送；`hdr-rebase` 已包含 `touch-rebase 33077419` |
-| dux-shell | `KIDult2226/DankMaterialShell` | `integration/desktop` | `b498281ba9b592624eb66f1e2e7ef0b15c882ca3` | 待推送；GitHub `dux-local` 还停在 `c4c27b236` |
-| dux-files | `KIDult2226/dux-files` | `integration/desktop` | `deb063a252e61cab92199a22332861670c4d40ba` | 可由 `pr/touch-scroll` 创建 |
-| dux-qml-common | `KIDult2226/dux-qml-common` | `integration/desktop` | `2d14b9cc499ee004f4e53d6d711c839e824443bf` | 可由 `pr/touch-scroll` 创建 |
+| niri | `KIDult2226/niri` | `integration/desktop` | `dc019c6b93f0afa78fa413e20f150643abb808f5` | 已推送；`hdr-rebase` 已包含 `touch-rebase 33077419` |
+| dux-shell | `KIDult2226/DankMaterialShell` | `integration/desktop` | `9d472eb1c1e810d62092c6dba2a497248d191840` | 已推送；已 bump qml `2d14b9c` / qtbase `5045e5a8` |
+| dux-files | `KIDult2226/dux-files` | `integration/desktop` | `deb063a252e61cab92199a22332861670c4d40ba` | 已推送 |
+| dux-qml-common | `KIDult2226/dux-qml-common` | `integration/desktop` | `2d14b9cc499ee004f4e53d6d711c839e824443bf` | 已推送 |
 | dux-qt-base | `duxlabs-dev/dux-qt-base` | `master` | `5045e5a8ee53384369b27058ae8e10f7836376bd` | 无本地改动 |
-| quickshell | `KIDult2226/quickshell` | `integration/desktop` | `d74f6a503fe6a26982bc785378e26b77f181db52` | 可由 `dms-preview-local` 创建 |
+| quickshell | `KIDult2226/quickshell` | `integration/desktop` | `d74f6a503fe6a26982bc785378e26b77f181db52` | 已推送（ref 指向 d74f6a5） |
 
-## 必须先做的集成修正
+## 已完成的集成修正
 
-1. **niri**：`hdr-rebase` 已包含 `touch-rebase`，不要再单独 rebase touch。直接把 `hdr-rebase` 推成 `integration/desktop`。
-2. **Dux**：`dux-local` 的 `dux-qml-common` 指针还是 `6eef681`，必须 bump 到 `2d14b9c`；`dux-qt-base` 指针 `053a45d` bump 到 `5045e5a8`。提交后再更新 stack pin。ICC 已在 `dux-local` 历史里（`e809733`）。
-3. **dux-files / dux-qml-common / quickshell**：从现有 PR/工作分支各建一个 `integration/desktop` 分支，指向当前 pin；不复制代码。
-4. **stack**：所有 commit 必须是 public fork 上实际存在的 SHA；push 后再填。
-5. **构建**：`build-all.yml` 增加 `arch=both|x86_64|arm64`；x86 用 `archlinux:base`，arm64 用 Arch Linux ARM rootfs；两者共用 `build/makepkg-in-arch.sh`。
-6. **PKGBUILD**：`arch=(x86_64 aarch64)`；stack 模式 `source=git+...#commit=<sha>`，不要用会漂移的 branch。
-7. **本机验证**：先在本机 x86 把 5 个包全部 `makepkg` 通过，再允许 GitHub run。
+1. **niri**：`hdr-rebase` 已包含 `touch-rebase`，已推成 `integration/desktop`。
+2. **Dux**：`dux-qml-common` 指针已 bump 到 `2d14b9c`；`dux-qt-base` 指针已 bump 到 `5045e5a8`；已推成 `integration/desktop`（`9d472eb1`）。ICC 已在 `dux-local` 历史里（`e809733`）。
+3. **dux-files / dux-qml-common / quickshell**：`integration/desktop` 已创建并推送。
+4. **stack**：所有 commit 都是 public fork 上实际存在的 SHA。
+5. **构建**：`build-all.yml` 已加 `arch=both|x86_64|arm64`；x86 用 `archlinux:base`，arm64 用 Arch Linux ARM rootfs；两者共用 `build/makepkg-in-arch.sh`。
+6. **PKGBUILD**：`arch=(x86_64 aarch64)`；stack 模式 `source=git+...#commit=<sha>`，不漂移 branch。
+7. **本机验证**：待做；先在本机 x86 把 5 个包全部 `makepkg` 通过，再允许 GitHub run。
 
 ## 一次编译
 

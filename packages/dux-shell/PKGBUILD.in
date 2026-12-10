@@ -4,7 +4,7 @@ pkgname=dux-shell
 pkgver=0.0.0
 pkgrel=1
 pkgdesc='Dux Shell for Wayland compositors (aarch64 build)'
-arch=(aarch64)
+arch=(x86_64 aarch64)
 url='https://github.com/duxlabs-dev/dux-shell'
 license=(MIT)
 provides=(dms-shell)
@@ -18,7 +18,7 @@ optdepends=('cava: Audio visualizer'
             'qt6ct: Qt6 application theming'
             'cups-pk-helper: Printer Management'
             'fcitx5: Input method support')
-source=("dux-shell::git+@SRC_URL@#branch=@SRC_REF@")
+source=("dux-shell::git+@SRC_URL@#@SRC_KIND@=@SRC_REF@")
 sha256sums=('SKIP')
 
 pkgver() {
@@ -40,6 +40,10 @@ prepare() {
   git config submodule.dux-qml-common.url "@QML_URL@"
   git config submodule.dux-qt-base.url "https://github.com/duxlabs-dev/dux-qt-base.git"
   git -c protocol.file.allow=always submodule update --init dux-qml-common
+  if [ -n "@QML_COMMIT@" ]; then
+    git -C dux-qml-common fetch --quiet origin "@QML_COMMIT@"
+    git -C dux-qml-common checkout --quiet "@QML_COMMIT@"
+  fi
 }
 
 build() {

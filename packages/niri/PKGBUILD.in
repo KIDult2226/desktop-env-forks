@@ -4,7 +4,7 @@ pkgname=niri
 pkgver=0.0.0
 pkgrel=1
 pkgdesc='Niri compositor (aarch64 build)'
-arch=(aarch64)
+arch=(x86_64 aarch64)
 url='https://github.com/niri-wm/niri'
 license=(GPL-3.0-or-later)
 depends=(cairo glib2 libdisplay-info libinput libpipewire libxkbcommon mesa pango pixman seatd wayland xdg-desktop-portal)
@@ -18,7 +18,7 @@ optdepends=('pipewire: screen casting'
 provides=(niri)
 conflicts=(niri-git niri-bin niri-shorin-fork-git)
 options=(!debug !lto !strip)
-source=("niri::git+@SRC_URL@#branch=@SRC_REF@")
+source=("niri::git+@SRC_URL@#@SRC_KIND@=@SRC_REF@")
 sha256sums=('SKIP')
 
 pkgver() {

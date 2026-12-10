@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
-# Run inside an Arch Linux ARM (aarch64) container with /work mounted.
+# Run inside an Arch container with /work mounted.
 # Builds one package with makepkg and leaves the package in /work/out.
 set -euo pipefail
 
 : "${PROJECT:?PROJECT is required}"
 : "${SRC_REPO:?SRC_REPO is required (owner/repo)}"
-: "${SRC_REF:?SRC_REF is required (branch/tag)}"
+: "${SRC_REF:?SRC_REF is required (branch/tag/commit)}"
+SRC_KIND="${SRC_KIND:-branch}"
 QML_URL="${QML_URL:-https://github.com/duxlabs-dev/dux-qml-common.git}"
+QML_COMMIT="${QML_COMMIT:-}"
+KEYRING="${KEYRING:-archlinuxarm}"
 HOST_UID="${HOST_UID:-1000}"
 HOST_GID="${HOST_GID:-1000}"
 
@@ -22,7 +25,9 @@ test -f "$DEPS_FILE" || { echo "missing $DEPS_FILE" >&2; exit 1; }
 sed \
   -e "s|@SRC_URL@|https://github.com/${SRC_REPO}.git|g" \
   -e "s|@SRC_REF@|${SRC_REF}|g" \
+  -e "s|@SRC_KIND@|${SRC_KIND}|g" \
   -e "s|@QML_URL@|${QML_URL}|g" \
+  -e "s|@QML_COMMIT@|${QML_COMMIT}|g" \
   "$PKGBUILD_IN" > "$BUILD_DIR/PKGBUILD"
 
 # Keep the container and the host workspace writable by the build user.
@@ -34,7 +39,7 @@ trap 'chown -R "$HOST_UID:$HOST_GID" "$WORK" 2>/dev/null || true' EXIT
 
 # The rootfs is fresh; initialize the keyring and install build deps.
 pacman-key --init
-pacman-key --populate archlinuxarm
+pacman-key --populate "$KEYRING"
 # shellcheck disable=SC2086
 pacman -Syu --noconfirm --needed --disable-download-timeout base-devel git $(tr '\n' ' ' < "$DEPS_FILE")
 

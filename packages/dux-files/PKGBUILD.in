@@ -7,7 +7,7 @@ _portalservice=org.freedesktop.impl.portal.desktop.dfiles.service
 pkgver=0.0.0
 pkgrel=1
 pkgdesc='File manager for Wayland from Dux Labs (aarch64 build)'
-arch=(aarch64)
+arch=(x86_64 aarch64)
 url='https://github.com/duxlabs-dev/dux-files'
 license=(MIT)
 depends=(dux-qt-base-git qt6-declarative)
@@ -22,7 +22,7 @@ optdepends=('bubblewrap: run external thumbnailers in a sandbox'
             'xdg-desktop-portal: use dfiles as the file chooser')
 provides=("$_binname" "dux-files")
 conflicts=("$_binname" "dux-files-bin" "dux-files-git")
-source=("dux-files::git+@SRC_URL@#branch=@SRC_REF@")
+source=("dux-files::git+@SRC_URL@#@SRC_KIND@=@SRC_REF@")
 sha256sums=('SKIP')
 
 pkgver() {
@@ -42,6 +42,10 @@ prepare() {
   git config submodule.dank-qml-common.url "@QML_URL@"
   git config submodule.dux-qml-common.url "@QML_URL@"
   git -c protocol.file.allow=always submodule update --init dux-qml-common
+  if [ -n "@QML_COMMIT@" ]; then
+    git -C dux-qml-common fetch --quiet origin "@QML_COMMIT@"
+    git -C dux-qml-common checkout --quiet "@QML_COMMIT@"
+  fi
 }
 
 build() {

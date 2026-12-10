@@ -4,14 +4,14 @@ pkgname=dux-qt-base-git
 pkgver=0.0.0
 pkgrel=1
 pkgdesc='Quickshell runtime as a shared library (Dux Qt base, aarch64 build)'
-arch=(aarch64)
+arch=(x86_64 aarch64)
 url='https://github.com/duxlabs-dev/dux-qt-base'
 license=(MIT)
 depends=(qt6-base qt6-declarative qt6-wayland qt6-svg libdrm libxkbcommon wayland libpipewire libxcb pam polkit glib2)
 makedepends=(cmake ninja pkgconf qt6-base qt6-declarative qt6-wayland qt6-shadertools qt6-svg spirv-tools cli11 libdrm libxkbcommon wayland wayland-protocols mesa vulkan-headers libxcb libpipewire pam polkit glib2)
 provides=(libdux-qt-base.so)
 conflicts=(dux-qt-base)
-source=("dux-qt-base::git+@SRC_URL@#branch=@SRC_REF@")
+source=("dux-qt-base::git+@SRC_URL@#@SRC_KIND@=@SRC_REF@")
 sha256sums=('SKIP')
 
 pkgver() {

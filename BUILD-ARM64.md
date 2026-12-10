@@ -14,6 +14,16 @@ gh workflow run build-arm64.yml \
 
 `source=upstream` 使用各项目公开的 main/master；`source=local` 使用 fork 里带本地改动的分支。`project` 可选 `all`、`niri`、`dux-qt-base`、`dux-shell`、`dux-files`、`quickshell`。
 
+## 集成 stack 一次构建
+
+`stacks/desktop.json` 固定 niri/Dux/dfiles/qml-common/dux-qt-base/quickshell 的 commit。一次手动 run：
+
+```bash
+gh workflow run build-all.yml -f stack=desktop -f arch=both
+```
+
+`arch=both` 会为 5 个包各编 `x86_64` + `aarch64`，独立 artifact，另有 `desktop-stack-bundle`。x86 使用 `archlinux:base`，arm64 使用 Arch Linux ARM rootfs；仍然只在你明确说 run 时触发。
+
 ## 产物
 
 每个 matrix 项产出 Arch Linux ARM 包（`*.pkg.tar.zst`），作为独立 artifact 上传：
