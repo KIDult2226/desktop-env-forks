@@ -4,7 +4,7 @@
 
 - 账号：`KIDult2226`
 - 整理日期：2026-12-10
-- 范围：niri、Dux Shell、dux-files、dux-qml-common、Quickshell、DankMaterialShell/ICC、Network-Indicator、Strata
+- 范围：niri、Dux Shell、dux-files、dux-qml-common、Quickshell、DankMaterialShell/ICC、Network-Indicator
 
 ## 索引
 
@@ -17,7 +17,6 @@
 | Quickshell | `StatIndet/quickshell`（本机基线） | `KIDult2226/quickshell`：`dms-preview-local` | 窗口预览异步缩放与自有纹理 | 已推送；待运行验证 |
 | Dux Shell / ICC（DankMaterialShell） | `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell`：`icc-per-output` | 每输出 ICC 色彩配置 + 色温 | PR #3388 已合并 |
 | Network-Indicator | `gemb0-0/Network-Indicator` | `KIDult2226/Network-Indicator`：`main` | 进程网速卡片、排序、汉化 | 已推送；本机 DMS 验证 |
-| Strata | `lgse/strata` | `KIDult2226/strata` | 主题文件监听、右键菜单释放 | PR #1620/#1621 已合并 |
 
 > `KIDult2226/DankMaterialShell` 的 GitHub parent 现在是 `duxlabs-dev/dux-shell`（仓库名保留了历史名称）。账号下已有这个 fork，GitHub 不允许在同一 fork network 再建一个 `dux-shell` fork，因此 `dux-local` 和 `icc-per-output` 都放在这里。
 
@@ -303,25 +302,6 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 - 增加“进程统计口径”说明，避免用户把网卡总量与 per-socket 总量对比。
 - DMS 插件 API 变更后重新验证 `popout` 生命周期。
 
-## Strata
-
-Fork：<https://github.com/KIDult2226/strata>
-
-本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/strata/blob/main/LOCAL_CHANGES.md)
-
-### 目标
-
-让 Strata 在主题文件变更时自动重新应用，并修复右键菜单的释放竞态。
-
-### 已实现
-
-- #1620 `feat(themes): re-apply a custom theme when its file changes on disk`（已合并）。
-- #1621 `fix(context-menu): drop a button release that arrives before any press`（已合并）。
-
-### TODO
-
-- 无遗留本地分支；后续如继续改主题监听，直接在上游 `main` 开分支。
-
 ## PR 状态与回复
 
 | PR | 状态 | 处理 |
@@ -333,8 +313,6 @@ Fork：<https://github.com/KIDult2226/strata>
 | `duxlabs-dev/dux-files#107` | merged | 接受从 Ark 拖入 |
 | `duxlabs-dev/dux-shell#3388` | merged | per-output ICC + 色温；三轮 review（解析器越界/溢出、gamma 恢复、设置 UI 绑定等）后合并 |
 | `duxlabs-dev/dux-docs#145` | merged | ICC/色温文档 |
-| `lgse/strata#1620` | merged | 主题文件变化后重新应用 |
-| `lgse/strata#1621` | merged | 右键菜单提前 release |
 
 非桌面范围（未列入）：`bnu-Shichuan/SociMata`、`bottlebrushes/antigravity-masking-sidecar`。
 

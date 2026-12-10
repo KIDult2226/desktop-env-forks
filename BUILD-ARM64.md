@@ -16,8 +16,7 @@ desktop-env-build/
 │  ├─ dux-qml-common/package.sh
 │  ├─ quickshell/build.sh
 │  ├─ dms-icc/build.sh
-│  ├─ network-indicator/package.sh
-│  └─ strata/package.sh
+│  └─ network-indicator/package.sh
 └─ sources/                  # submodule 或 workflow checkout 的固定 ref
 ```
 
@@ -43,7 +42,7 @@ desktop-env-build/
    - quickshell：C++/CMake/Ninja + Qt 6（Quick、Qml、Wayland 等）。
    - dux-shell / dux-files：Go + QML/Qt；dux-shell 还依赖 quickshell/dux-qt-base。
    - DMS/ICC：Go，入口 `core/cmd/dms`。
-   - dux-qml-common、Network-Indicator、Strata：主要是 QML/配置，通常只需打包，不需要编译二进制。
+   - dux-qml-common、Network-Indicator：主要是 QML/配置，通常只需打包，不需要编译二进制。
 
 3. **14 GB 磁盘偏紧。**
    Qt6 + Rust + Go 全量构建可能超盘；需要清理缓存、分 job，或使用更大的 runner。
@@ -87,7 +86,7 @@ jobs:
           path: packages/${{ matrix.name }}/out/*
 ```
 
-QML-only 项目（dux-qml-common、Network-Indicator、Strata）可以放在单独的 `package` job 里打 tar.gz/zip，不需要进编译矩阵。
+QML-only 项目（dux-qml-common、Network-Indicator）可以放在单独的 `package` job 里打 tar.gz/zip，不需要进编译矩阵。
 
 ## 还需要补齐的东西
 
