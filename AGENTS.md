@@ -10,6 +10,13 @@ This repository is the index + arm64 build orchestration for the local desktop f
 - Fork GitHub Actions are disabled. The summary repo workflow is manual-only.
 - `strata` is out of scope.
 
+## Local clones
+
+- Summary / build repo: `~/projects/desktop-env-forks`
+- dux-files: `~/projects/dux-files` (`pr/touch-scroll`)
+- dux-qml-common: `~/projects/dux-qml-common` (`pr/touch-scroll`)
+- Dux Shell / DMS: `~/.config/aur-local/dux-shell-local/dux-work` (`dux-local`)
+
 ## Rules
 
 1. Work in a persistent clone: `~/projects/desktop-env-forks` (pull before editing).
