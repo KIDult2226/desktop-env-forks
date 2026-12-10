@@ -40,7 +40,7 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 
 | 组件 | 仓库 | 分支 | commit | 状态 |
 | --- | --- | --- | --- | --- |
-| niri | `KIDult2226/niri` | `integration/desktop` | `dc019c6b93f0afa78fa413e20f150643abb808f5` | 已推送；`hdr-rebase` 已包含 `touch-rebase 33077419` |
+| niri | `KIDult2226/niri` | `integration/desktop` | `5d1a9341cc7d4da77bfaab9c978faf1dbf047168` | 已推送；HDR + touch；Smithay 依赖已改为 `KIDult2226/smithay` `9c8190a2` |
 | dux-shell | `KIDult2226/DankMaterialShell` | `integration/desktop` | `9d472eb1c1e810d62092c6dba2a497248d191840` | 已推送；已 bump qml `2d14b9c` / qtbase `5045e5a8` |
 | dux-files | `KIDult2226/dux-files` | `integration/desktop` | `deb063a252e61cab92199a22332861670c4d40ba` | 已推送 |
 | dux-qml-common | `KIDult2226/dux-qml-common` | `integration/desktop` | `2d14b9cc499ee004f4e53d6d711c839e824443bf` | 已推送 |
