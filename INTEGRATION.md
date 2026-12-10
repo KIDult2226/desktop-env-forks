@@ -27,8 +27,8 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 | 组件 | 仓库 | 分支 | commit | 说明 |
 | --- | --- | --- | --- | --- |
 | Smithay HDR | `KIDult2226/smithay` | `integration/desktop` | `a77b181c6f855bf9503488ea7647e82ab196a265` | 已同步 Smithay `18f064c3`；`cargo test` 95 passed |
-| niri | `KIDult2226/niri` | `integration/desktop` / `hdr-rebase` | `a2b29367782cf661b262badb65783877ed1201d3` | 合并 `niri-wm/niri:main 7aa0d0ea`；锁 Smithay `a77b181`；`cargo test -p niri --lib` 378 passed, 4 ignored |
-| Dux Shell | `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `c0204db7db6895a23ccde7322a652df626404c06` | 合并 `upstream/master 283fad488`；子模块 qml `087bf5b`、qtbase `5045e5a8`；QML/go 测试通过 |
+| niri | `KIDult2226/niri` | `integration/desktop` / `hdr-rebase` | `d5d59667088c5126b11aa2cac325c9de7e38283b` | 融合 `hdr-rebase 7a1f4564` + `feat/tablet-ux 4870a183`；合并 `niri-wm/niri:main 7aa0d0ea`；锁 Smithay `a77b181`；`cargo test -p niri --lib` 402 passed / 0 failed / 4 ignored |
+| Dux Shell | `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `15995e7013ebffabc763483a0ea10456245fc02d` | 合并 `upstream/master 283fad488`；连续 Dock peek 拉出、Dux SSD Matugen、IPC 事件信号、`duplicate-handlers` + 附加处理器防回归；子模块 qml `087bf5b`、qtbase `5045e5a8`；QML/go/node 测试通过 |
 | dux-qml-common | `KIDult2226/dux-qml-common` | `integration/desktop` | `087bf5b00826df5968654bf8ba25ac36c73b93aa` | 合并 `duxlabs-dev/dux-qml-common:master 91d45a6`；保留 `2d14b9c` 为祖先；59 passed |
 | dux-files | `KIDult2226/dux-files` | `integration/desktop` | `7151a69c922da12fa3967c1640f6f9ea674cfa38` | 合并 `upstream/master 7668f1d`；`pr/touch-scroll` 仍为 `deb063a`；70 node + 19 QML + go 全过 |
 | dux-qt-base | `duxlabs-dev/dux-qt-base` | `master` | `5045e5a8ee53384369b27058ae8e10f7836376bd` | 上游当前 HEAD |
@@ -45,6 +45,12 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 - 保留 `OpenMorph` 开窗/关窗动画和 HDR 支持。
 - 移除旧的 `TouchResizeGrab` 路径，避免与上游手势仲裁重复。
 - 修复 `minimize_capture`、`hdr.frag`、`niri-ipc::Output`；Smithay 改为公开 git rev `a77b181c`，不再使用 `path="../smithay"`。
+
+## 最新融合（HDR Phase 3 + Tablet UX 2A/2B）
+
+- niri：`integration/desktop d5d59667` 融合 `hdr-rebase 7a1f4564` + `feat/tablet-ux 4870a183`；HDR Phase 3、Tablet UX 2A/2B 已过测，`cargo test -p niri --lib` 402 passed / 0 failed / 4 ignored。
+- Dux Shell：`integration/desktop / dux-local 15995e70`；连续 Dock peek 拉出、Dux SSD Matugen 样式生成、IPC 事件信号、`duplicate-handlers` + 附加处理器防回归；`run-qml.py`、`go test` 70 ok、`node --test` 全过。
+- Smithay 仍为 `a77b181c`；`dux-qml-common`、`dux-files`、`dux-qt-base`、`quickshell` 基线不变。
 
 ## 一次编译
 

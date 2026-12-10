@@ -25,9 +25,9 @@
 | 仓库 | 分支 | 远端 HEAD | 说明 |
 | --- | --- | --- | --- |
 | `KIDult2226/smithay` | `integration/desktop` | `a77b181c` | niri HDR 依赖，已同步 Smithay `18f064c3` |
-| `KIDult2226/niri` | `integration/desktop` / `hdr-rebase` | `a2b29367` | HDR + touch + launch；合并 `niri-wm/niri:main 7aa0d0ea` |
+| `KIDult2226/niri` | `integration/desktop` / `hdr-rebase` | `d5d59667` | HDR Phase 3 + Tablet UX 2A/2B + touch + launch；合并 `niri-wm/niri:main 7aa0d0ea` |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
-| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `c0204db7` | 合并 `upstream/master 283fad488` |
+| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `15995e70` | 合并 `upstream/master 283fad488` |
 | `KIDult2226/dux-files` | `integration/desktop` | `7151a69c` | 合并 `upstream/master 7668f1d` |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
 | `KIDult2226/dux-qml-common` | `integration/desktop` | `087bf5b0` | 合并 `upstream/master 91d45a6` |
@@ -47,7 +47,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/niri/blob/main/LOCAL_CHANGES.md)
 
-当前集成分支：`integration/desktop` `a2b29367`（已合并 `niri-wm/niri:main 7aa0d0ea`；HDR + touch + OpenMorph；Smithay `a77b181c`）。下面保留历史分支说明。
+当前集成分支：`integration/desktop` `d5d59667`（已融合 `hdr-rebase 7a1f4564` + `feat/tablet-ux 4870a183`；HDR Phase 3 + Tablet UX 2A/2B + touch + OpenMorph；Smithay `a77b181c`；`cargo test -p niri --lib` 402 passed）。下面保留历史分支说明。
 
 ### 目标
 
@@ -105,7 +105,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
-`integration/desktop` / `dux-local`（`c0204db7`，已合并 `upstream/master 283fad488`）：
+`integration/desktop` / `dux-local`（`15995e70`，已合并 `upstream/master 283fad488`；含连续 Dock peek 拉出、Dux SSD Matugen 样式、IPC 事件信号、`duplicate-handlers` + 附加处理器防回归）：
 
 - AOSP 启动占位与 niri 交接：
   - 壳层启动卡片、Dock/抽屉图标起点、多输出目标矩形、Genie QSB：`1b6d6de55`、`879587b06`、`52d5ede75`、`0122130b`、`7400dd30`、`cc892db1`。
@@ -126,7 +126,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 验证
 
-- 当前 stack pin `c0204db7`；本机旧包仍可能显示 `dux-shell-local 2.1.0.r448.g208c0042-1`（PKGBUILD `pkgver` 固定），需要时按 stack 重建安装。
+- 当前 stack pin `15995e70`；本机旧包仍可能显示 `dux-shell-local 2.1.0.r448.g208c0042-1`（PKGBUILD `pkgver` 固定），需要时按 stack 重建安装。
 - 启动动画的 QML 曲线有独立测试（`quickshell/tests/aosp-curves.test.mjs`、`compositor-animations.test.mjs`）。
 - 真实多 output 点击启动仍未目视验证，见 TODO。
 
