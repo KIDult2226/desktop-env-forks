@@ -48,7 +48,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 - 原生窗口最小化：`b61ac603`，测试与文档 `164707c2`、`f8a0413c`。
 - 可配置 Genie 最小化效果：`30f3d947`、`5c222b99`、`47212ed5`，以及针对上游 API 的适配 `99bf0d8f`、`67660c1b`、`fc306534`。
-- 跟随上游同步（此分支包含 193 个相对旧 `main` 的提交，含上游同步；本地改动集中在最小化/Genie）。
+- 分支包含上游同步（相对旧 `main` 共 193 个提交），本地改动集中在最小化/Genie 系列。
 
 `touch-rebase`（`33077419`，31 个提交，基于 `niri-local`）：
 
@@ -84,7 +84,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 分支：<https://github.com/KIDult2226/DankMaterialShell/tree/dux-local>
 
-说明：`KIDult2226/DankMaterialShell` 是 `duxlabs-dev/dux-shell` 的 fork（parent 已指向 dux-shell，仓库名保留历史名称）；GitHub 不允许同一 fork network 下再建一个 `dux-shell` fork，因此 `dux-local` 位于这里。
+分支位于 `KIDult2226/DankMaterialShell`（`dux-shell` 的 fork，见上方 fork 说明）。
 
 ### 目标
 
