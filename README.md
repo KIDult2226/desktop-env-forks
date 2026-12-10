@@ -116,7 +116,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 验证
 
-- 已安装 `dux-shell-local 2.1.0.r448.g208c0042-1`，包内提交即 `208c00425`，DMS 已重启且无新的 QML 错误。
+- 已安装 `dux-shell-local 2.1.0.r448.g208c0042-1`（PKGBUILD 的 `pkgver` 固定为 r448；2026-12-10 用 `c4c27b236` 重建安装并重启 DMS），DMS 已重启且无新的 QML 错误。
 - 启动动画的 QML 曲线有独立测试（`quickshell/tests/aosp-curves.test.mjs`、`compositor-animations.test.mjs`）。
 - 真实多 output 点击启动仍未目视验证，见 TODO。
 
