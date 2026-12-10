@@ -338,6 +338,10 @@ Fork：<https://github.com/KIDult2226/strata>
 
 非桌面范围（未列入）：`bnu-Shichuan/SociMata`、`bottlebrushes/antigravity-masking-sidecar`。
 
+## arm64 构建
+
+当前仓库只有文档和外链，**不能编译任何包**。GitHub 公开仓库可以用 `ubuntu-24.04-arm`（4 vCPU/16 GB，公开仓库免费），但要做“一次 workflow 编译全部”，还需要源码 pin、每个项目的 build 脚本/PKGBUILD 和矩阵 workflow。设计与限制见 [BUILD-ARM64.md](BUILD-ARM64.md)。
+
 ## 复现
 
 ```bash
