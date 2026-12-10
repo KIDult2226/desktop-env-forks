@@ -4,7 +4,7 @@
 
 构建脚本和 matrix workflow 已搭好，**尚未在 GitHub 上运行过**。workflow 只有 `workflow_dispatch`，push 不会触发。
 
-当前 baseline 由 `stacks/desktop.json` 固定（niri `d5d59667` / Smithay `a77b181c`、Dux `15995e70`、dfiles `7151a69c`、qml-common `087bf5b0`、qtbase `5045e5a8`、Quickshell `9b0f339b`）。本地 x86 版本编译通过、确认要跑 arm64 后，再手动触发：
+当前 baseline 由 `stacks/desktop.json` 固定（niri `0d39d0ee` / Smithay `a77b181c`、Dux `c14ed5ad`、dfiles `16656dc8`、qml-common `1dbab09f`、qtbase `5045e5a8`、Quickshell `9b0f339b`）。本地 x86 版本编译通过、确认要跑 arm64 后，再手动触发：
 
 ```bash
 gh workflow run build-all.yml -f stack=desktop -f arch=both
@@ -18,7 +18,7 @@ gh workflow run build-all.yml -f stack=desktop -f arch=both
 gh workflow run build-all.yml -f stack=desktop -f arch=both
 ```
 
-`arch=both` 会为 5 个包各编 `x86_64` + `aarch64`，独立 artifact，另有 `desktop-stack-bundle`。x86 使用 `archlinux:base`，arm64 使用 Arch Linux ARM rootfs；仍然只在你明确说 run 时触发。
+`arch=both` 会为 7 个包各编 `x86_64` + `aarch64`，独立 artifact，另有 `desktop-stack-bundle`。x86 使用 `archlinux:base`，arm64 使用 Arch Linux ARM rootfs；仍然只在你明确说 run 时触发。
 
 ## 产物
 
