@@ -13,6 +13,7 @@ This repository is the index + arm64 build orchestration for the local desktop f
 ## Local clones
 
 - Summary / build repo: `~/projects/desktop-env-forks`
+- niri: `~/projects/niri` (`touch-rebase` / `niri-local`)
 - dux-files: `~/projects/dux-files` (`pr/touch-scroll`)
 - dux-qml-common: `~/projects/dux-qml-common` (`pr/touch-scroll`)
 - Dux Shell / DMS: `~/.config/aur-local/dux-shell-local/dux-work` (`dux-local`)
