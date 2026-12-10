@@ -1,0 +1,77 @@
+# Maintainer: KIDult2226
+# Built by desktop-env-forks/build-arm64.yml
+pkgname=dux-shell
+pkgver=0.0.0
+pkgrel=1
+pkgdesc='Dux Shell for Wayland compositors (aarch64 build)'
+arch=(aarch64)
+url='https://github.com/duxlabs-dev/dux-shell'
+license=(MIT)
+provides=(dms-shell)
+conflicts=(dms-shell dms-shell-git dms-shell-niri dms-shell-custom-git)
+depends=(quickshell accountsservice)
+makedepends=(git go make gcc)
+optdepends=('cava: Audio visualizer'
+            'matugen: Dynamic wallpaper-based theming'
+            'qt6-multimedia: Sound effect support'
+            'power-profiles-daemon: Set power profile'
+            'qt6ct: Qt6 application theming'
+            'cups-pk-helper: Printer Management'
+            'fcitx5: Input method support')
+source=("dux-shell::git+@SRC_URL@#branch=@SRC_REF@")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$srcdir/dux-shell"
+  local v
+  v="$(git describe --long --tags --abbrev=8 --match='v*' 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')" || true
+  if [ -n "$v" ]; then
+    printf '%s' "$v"
+  else
+    printf '0.0.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+  fi
+}
+
+prepare() {
+  cd "$srcdir/dux-shell"
+  # Local fork branches may carry a file:// submodule URL; force public URLs.
+  git submodule sync --recursive || true
+  git config submodule.dank-qml-common.url "@QML_URL@"
+  git config submodule.dux-qml-common.url "@QML_URL@"
+  git config submodule.dux-qt-base.url "https://github.com/duxlabs-dev/dux-qt-base.git"
+  git -c protocol.file.allow=always submodule update --init dux-qml-common
+}
+
+build() {
+  cd "$srcdir/dux-shell/core"
+
+  local VERSION BUILD_TIME COMMIT
+  VERSION="$(git -C "$srcdir/dux-shell" describe --tags --always 2>/dev/null || echo dev)"
+  BUILD_TIME="$(date -u '+%Y-%m-%d_%H:%M:%S')"
+  COMMIT="$(git -C "$srcdir/dux-shell" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+
+  make sync-shell
+
+  CGO_ENABLED=1 GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw" \
+    go build -tags 'distro_binary withshell' \
+      -ldflags "-s -w -X main.Version=${VERSION} -X main.buildTime=${BUILD_TIME} -X main.commit=${COMMIT} -linkmode=external" \
+      -o dms ./cmd/dms
+}
+
+package() {
+  cd "$srcdir/dux-shell"
+  install -Dm0755 -t "$pkgdir/usr/bin/" core/dms
+  install -Dm0644 -t "$pkgdir/usr/share/doc/$pkgname/" README.md
+  install -Dm0644 assets/systemd/dms.service "$pkgdir/usr/lib/systemd/user/dms.service"
+  install -Dm0644 assets/dms-open.desktop "$pkgdir/usr/share/applications/dms-open.desktop"
+  install -Dm0644 assets/dev.duxlabs.shell.desktop "$pkgdir/usr/share/applications/dev.duxlabs.shell.desktop"
+  install -Dm0644 assets/dev.duxlabs.shell.notepad.desktop "$pkgdir/usr/share/applications/dev.duxlabs.shell.notepad.desktop"
+  install -Dm0644 assets/dev.duxlabs.shell.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/dev.duxlabs.shell.svg"
+
+  install -d "$pkgdir/usr/share/bash-completion/completions" \
+             "$pkgdir/usr/share/zsh/site-functions" \
+             "$pkgdir/usr/share/fish/vendor_completions.d"
+  core/dms completion bash > "$pkgdir/usr/share/bash-completion/completions/dms"
+  core/dms completion zsh > "$pkgdir/usr/share/zsh/site-functions/_dms"
+  core/dms completion fish > "$pkgdir/usr/share/fish/vendor_completions.d/dms.fish"
+}

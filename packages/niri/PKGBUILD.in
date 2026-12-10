@@ -1,0 +1,53 @@
+# Maintainer: KIDult2226
+# Built by desktop-env-forks/build-arm64.yml
+pkgname=niri
+pkgver=0.0.0
+pkgrel=1
+pkgdesc='Niri compositor (aarch64 build)'
+arch=(aarch64)
+url='https://github.com/niri-wm/niri'
+license=(GPL-3.0-or-later)
+depends=(cairo glib2 libdisplay-info libinput libpipewire libxkbcommon mesa pango pixman seatd wayland xdg-desktop-portal)
+makedepends=(clang rust git pkgconf)
+optdepends=('pipewire: screen casting'
+            'xdg-desktop-portal-gnome: screen sharing and remote desktop'
+            'xdg-desktop-portal-gtk: file chooser and screenshot access'
+            'xwayland-satellite: X11 application support'
+            'gnome-keyring: secret portal'
+            'polkit-gnome: graphical privilege prompts')
+provides=(niri)
+conflicts=(niri-git niri-bin niri-shorin-fork-git)
+options=(!debug !lto !strip)
+source=("niri::git+@SRC_URL@#branch=@SRC_REF@")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$srcdir/niri"
+  local v
+  v="$(git describe --long --tags --abbrev=8 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')" || true
+  if [ -n "$v" ]; then
+    printf '%s' "$v"
+  else
+    printf '0.0.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+  fi
+}
+
+prepare() {
+  cd "$srcdir/niri"
+  cargo fetch --locked
+}
+
+build() {
+  cd "$srcdir/niri"
+  cargo build --frozen --release
+}
+
+package() {
+  cd "$srcdir/niri"
+  install -Dm755 "target/release/niri" -t "$pkgdir/usr/bin/"
+  install -Dm755 "resources/niri-session" -t "$pkgdir/usr/bin/"
+  install -Dm644 resources/default-config.kdl -t "$pkgdir/usr/share/doc/niri/"
+  install -Dm644 resources/niri.desktop -t "$pkgdir/usr/share/wayland-sessions/"
+  install -Dm644 resources/niri-portals.conf -t "$pkgdir/usr/share/xdg-desktop-portal/"
+  install -Dm644 resources/niri.service resources/niri-shutdown.target -t "$pkgdir/usr/lib/systemd/user/"
+}

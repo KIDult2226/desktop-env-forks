@@ -318,7 +318,7 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 
 ## arm64 构建
 
-当前仓库只有文档和外链，**不能编译任何包**。GitHub 公开仓库可以用 `ubuntu-24.04-arm`（4 vCPU/16 GB，公开仓库免费），但要做“一次 workflow 编译全部”，还需要源码 pin、每个项目的 build 脚本/PKGBUILD 和矩阵 workflow。设计与限制见 [BUILD-ARM64.md](BUILD-ARM64.md)。
+已提供手动 `build-arm64.yml`（仅 `workflow_dispatch`，push 不触发）：`ubuntu-24.04-arm` + Arch Linux ARM rootfs + `makepkg`，产出 `niri`、`dux-qt-base-git`、`dux-shell`、`dux-files`、`quickshell-git` 的 `.pkg.tar.zst`。`source=upstream` 从各项目 main/master 获取，`source=local` 使用 fork 分支。**尚未运行**，用法与限制见 [BUILD-ARM64.md](BUILD-ARM64.md)。
 
 ## 复现
 

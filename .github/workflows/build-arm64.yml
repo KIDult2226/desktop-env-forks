@@ -1,0 +1,105 @@
+name: build-arm64
+
+# Manual only: do not build on push. Run this after the x86 build passes and
+# someone explicitly starts the workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "upstream = project main/master; local = fork branches with local changes"
+        required: true
+        default: upstream
+        type: choice
+        options:
+          - upstream
+          - local
+      project:
+        description: "Project to build"
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - niri
+          - dux-qt-base
+          - dux-shell
+          - dux-files
+          - quickshell
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: matrix
+        name: Build matrix
+        run: |
+          set -euo pipefail
+          echo "matrix=$(python3 build/matrix.py --source '${{ inputs.source }}' --project '${{ inputs.project }}')" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: prepare
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache month
+        id: month
+        run: echo "value=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Arch Linux ARM rootfs
+        uses: actions/cache@v4
+        with:
+          path: /tmp/ArchLinuxARM-aarch64-latest.tar.gz
+          key: archlinuxarm-aarch64-${{ steps.month.outputs.value }}
+          restore-keys: |
+            archlinuxarm-aarch64-
+
+      - name: Prepare Arch Linux ARM rootfs
+        run: |
+          set -euo pipefail
+          rootfs=/tmp/ArchLinuxARM-aarch64-latest.tar.gz
+          if [ ! -f "$rootfs" ]; then
+            curl -fL --retry 3 --retry-delay 5 -o "$rootfs" \
+              https://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz
+          fi
+          docker import "$rootfs" archlinuxarm:latest
+          docker run --rm archlinuxarm:latest uname -m
+
+      - name: Build ${{ matrix.name }}
+        env:
+          PROJECT: ${{ matrix.name }}
+          SRC_REPO: ${{ matrix.repo }}
+          SRC_REF: ${{ matrix.ref }}
+          QML_URL: ${{ matrix.qml_url }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          docker run --rm \
+            -e HOST_UID="$(id -u)" \
+            -e HOST_GID="$(id -g)" \
+            -e PROJECT="$PROJECT" \
+            -e SRC_REPO="$SRC_REPO" \
+            -e SRC_REF="$SRC_REF" \
+            -e QML_URL="$QML_URL" \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -w /work \
+            archlinuxarm:latest \
+            bash /work/build/makepkg-in-arch.sh
+
+      - name: Upload ${{ matrix.name }} package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}-aarch64
+          path: out/*.pkg.tar.zst
+          if-no-files-found: error
+          retention-days: 14

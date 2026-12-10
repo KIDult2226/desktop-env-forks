@@ -1,0 +1,14 @@
+rust
+clang
+pkgconf
+cairo
+glib2
+libdisplay-info
+libinput
+libpipewire
+libxkbcommon
+mesa
+pango
+pixman
+seatd
+wayland
