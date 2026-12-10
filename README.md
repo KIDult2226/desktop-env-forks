@@ -26,7 +26,7 @@
 | --- | --- | --- |
 | `KIDult2226/niri` | `niri-local` | `fc306534` |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` |
-| `KIDult2226/DankMaterialShell` | `dux-local` | `208c00425` |
+| `KIDult2226/DankMaterialShell` | `dux-local` | `c4c27b236` |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` |
 | `KIDult2226/dux-qml-common` | `pr/touch-scroll` | `2d14b9c` |
 | `KIDult2226/quickshell` | `dms-preview-local` | `d74f6a5` |
@@ -95,7 +95,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
-`dux-local`（`208c00425`，相对 `upstream/master` 63 个提交）：
+`dux-local`（`c4c27b236`，相对 `upstream/master` 64 个提交）：
 
 - AOSP 启动占位与 niri 交接：
   - 壳层启动卡片、Dock/抽屉图标起点、多输出目标矩形、Genie QSB：`1b6d6de55`、`879587b06`、`52d5ede75`、`0122130b`、`7400dd30`、`cc892db1`。
@@ -123,7 +123,7 @@ Fork：<https://github.com/KIDult2226/niri>
 ### TODO
 
 - 多 output 下用真实点击验证启动占位与 niri 交接；合成指针在 niri 多 output 下不可靠。
-- 63 个提交目前集中在 `dux-local`，尚未拆成上游可评审的 PR；启动动画需要和 niri 侧 patch 成对提交。
+- 64 个提交目前集中在 `dux-local`，尚未拆成上游可评审的 PR；启动动画需要和 niri 侧 patch 成对提交。
 - 手势设置页与托盘滑动的边界情况（快速连续滑动、弹出层销毁时的手势）继续补测试。
 - `dux-local` 依赖本地 `dux-qml-common`/niri 分支；上游合并后需要改回上游 submodule。
 
