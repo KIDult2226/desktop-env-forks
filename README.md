@@ -15,11 +15,11 @@
 | dux-files | `duxlabs-dev/dux-files` | `KIDult2226/dux-files`：`pr/touch-scroll` | 触控文件浏览器、QML CI | PR #150 open |
 | dux-qml-common | `duxlabs-dev/dux-qml-common` | `KIDult2226/dux-qml-common`：`pr/touch-scroll` | 共享 FileBrowser 的触控/鼠标一致性与多选 | PR #81 open |
 | Quickshell | `StatIndet/quickshell`（本机基线） | `KIDult2226/quickshell`：`dms-preview-local` | 窗口预览异步缩放与自有纹理 | 已推送；待运行验证 |
-| DankMaterialShell / ICC | `AvengeMedia/DankMaterialShell`；PR 提到 `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell`：`icc-per-output` | 每输出 ICC 色彩配置 + 色温 | PR #3388 已合并 |
+| Dux Shell / ICC（DankMaterialShell） | `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell`：`icc-per-output` | 每输出 ICC 色彩配置 + 色温 | PR #3388 已合并 |
 | Network-Indicator | `gemb0-0/Network-Indicator` | `KIDult2226/Network-Indicator`：`main` | 进程网速卡片、排序、汉化 | 已推送；本机 DMS 验证 |
 | Strata | `lgse/strata` | `KIDult2226/strata` | 主题文件监听、右键菜单释放 | PR #1620/#1621 已合并 |
 
-> dux-shell 与 DankMaterialShell 在 GitHub 上属于同一 fork network，账号下已有 `DankMaterialShell` fork，因此无法再创建独立的 `dux-shell` fork。`dux-local` 分支放在 `KIDult2226/DankMaterialShell`。
+> `KIDult2226/DankMaterialShell` 的 GitHub parent 现在是 `duxlabs-dev/dux-shell`（仓库名保留了历史名称）。账号下已有这个 fork，GitHub 不允许在同一 fork network 再建一个 `dux-shell` fork，因此 `dux-local` 和 `icc-per-output` 都放在这里。
 
 ## 远端分支校验
 
@@ -84,7 +84,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 分支：<https://github.com/KIDult2226/DankMaterialShell/tree/dux-local>
 
-说明：GitHub 不允许同一 fork network 下再建 `dux-shell` fork，因此 `dux-local` 位于 DankMaterialShell fork。
+说明：`KIDult2226/DankMaterialShell` 是 `duxlabs-dev/dux-shell` 的 fork（parent 已指向 dux-shell，仓库名保留历史名称）；GitHub 不允许同一 fork network 下再建一个 `dux-shell` fork，因此 `dux-local` 位于这里。
 
 ### 目标
 
@@ -229,7 +229,7 @@ Fork：<https://github.com/KIDult2226/quickshell/tree/dms-preview-local>
 - 判断哪些改动可上游到 `quickshell-mirror/quickshell`；`dms-build/` 是本机辅助，不应上游。
 - 与上游 `main` 的 17 个提交差异需要 rebase。
 
-## DankMaterialShell / ICC 与色温
+## Dux Shell / ICC 与色温（DankMaterialShell fork）
 
 Fork：<https://github.com/KIDult2226/DankMaterialShell/tree/icc-per-output>  
 PR：<https://github.com/duxlabs-dev/dux-shell/pull/3388>（已合并，2026-09-15；squash `e809733`，head `a1919760`）
