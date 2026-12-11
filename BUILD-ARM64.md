@@ -4,7 +4,7 @@
 
 构建脚本和 matrix workflow 已搭好，**尚未在 GitHub 上运行过**。workflow 只有 `workflow_dispatch`，push 不会触发。
 
-当前 baseline 由 `stacks/desktop.json` 固定（niri `10caaa28` / Smithay `a77b181c`、Dux `84ed1ba0`、dfiles `16656dc8`、qml-common `1dbab09f`、qtbase `5045e5a8`、Quickshell `9b0f339b`）。本地 x86 版本编译通过、确认要跑 arm64 后，再手动触发：
+当前 baseline 由 `stacks/desktop.json` 固定（niri `9c75aef3` / Smithay `a77b181c`、Dux `84ed1ba0`、dfiles `16656dc8`、qml-common `1dbab09f`、qtbase `5045e5a8`、Quickshell `9b0f339b`）。本地 x86 版本编译通过、确认要跑 arm64 后，再手动触发：
 
 ```bash
 gh workflow run build-all.yml -f stack=desktop -f arch=both

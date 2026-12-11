@@ -25,7 +25,7 @@
 | 仓库 | 分支 | 远端 HEAD | 说明 |
 | --- | --- | --- | --- |
 | `KIDult2226/smithay` | `integration/desktop` | `a77b181c` | niri HDR 依赖，已同步 Smithay `18f064c3` |
-| `KIDult2226/niri` | `integration/desktop` / `hdr-rebase` | `10caaa28` | HDR Phase 3 + Tablet UX 2A/2B + touch + launch；合并 `niri-wm/niri:main 7aa0d0ea` |
+| `KIDult2226/niri` | `integration/desktop` / `hdr-rebase` | `9c75aef3` | HDR Phase 3 + Tablet UX 2A/2B + touch + launch；合并 `niri-wm/niri:main 7aa0d0ea` |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
 | `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `84ed1ba0` | 合并 `upstream/master 283fad488` |
 | `KIDult2226/dux-files` | `integration/desktop` | `16656dc8` | 合并 `upstream/master 7668f1d` |
@@ -49,7 +49,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/niri/blob/main/LOCAL_CHANGES.md)
 
-当前集成分支：`integration/desktop` `10caaa28`（已融合 `hdr-rebase 7a1f4564` + `feat/tablet-ux 4870a183`；HDR Phase 3 + Tablet UX 2A/2B + touch + OpenMorph；Smithay `a77b181c`；`cargo test -p niri --lib` 402 passed）。下面保留历史分支说明。
+当前集成分支：`integration/desktop` `9c75aef3`（已融合 `hdr-rebase 7a1f4564` + `feat/tablet-ux 4870a183`；HDR Phase 3 + Tablet UX 2A/2B + touch + OpenMorph；Smithay `a77b181c`；`cargo test -p niri --lib` 402 passed）。下面保留历史分支说明。
 
 ### 目标
 
