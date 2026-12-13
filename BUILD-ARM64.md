@@ -40,6 +40,10 @@ gh workflow run build-all.yml -f stack=desktop -f arch=both
 
 转屏动画由配套的 niri 绘制，默认 380 ms。Dux 的“减少动态效果”只取消过渡，不锁定方向；单独配置 niri 时可用 `animations { screen-rotation { off; }; }`。使用旧版 niri 时不要手工添加该节点。Y900 需先确认 `monitor-sensor --accel` 能在四个方向稳定输出正确读数，不能直接套用其他设备的偏移量。
 
+### 实时模糊
+
+从 niri `4e8da863` 起，在合成器启动前设置 `NIRI_HALF_RES_LIVE_BLUR=1` 可减少高分屏的实时模糊开销。仅作用于 `xray false`、至少 3 次采样、`offset` 不低于 1、宽高均不少于 8 物理像素的模糊区域。窗口和文字保持原分辨率，背景细纹可能略有差异。取消这个环境变量，在下次启动时恢复原效果。上面的历史构建 `49079612934` 不含该功能。
+
 ## 工作方式
 
 - runner：x86_64 用 `ubuntu-24.04` + `archlinux:base`；aarch64 用 `ubuntu-24.04-arm` + Arch Linux ARM rootfs。

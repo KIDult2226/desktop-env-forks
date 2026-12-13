@@ -28,8 +28,8 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 
 | 组件 | 仓库 | 分支 | commit | 说明 |
 | --- | --- | --- | --- | --- |
-| Smithay HDR | `KIDult2226/smithay` | `integration/desktop` | `a77b181c6f855bf9503488ea7647e82ab196a265` | 已同步 Smithay `18f064c3`；`cargo test` 95 passed |
-| niri | `KIDult2226/niri` | `integration/desktop` | `545cd9ecadb86671289ba373cd1a52baf118dfba` | HDR、触摸、拖动取消、编辑状态与按输出旋转动画 |
+| Smithay HDR | `KIDult2226/smithay` | `integration/desktop` | `4d8e9d9a1228d9932c9c419d7018ca853635e0cd` | 对齐 `18f064c3`；修复截图后读源与离屏纹理边界；21 项 GLES 测试通过 |
+| niri | `KIDult2226/niri` | `integration/desktop` | `4e8da863ff329993dfedfd7c9a9be5c095d86d54` | HDR、触摸、拖动取消、编辑状态、整屏旋转及可选半分辨率实时模糊 |
 | Dux Shell | `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `881ee46bf8c496d466ea31514e2ac26ac4b3efd3` | 基于 `upstream/master 283fad488`；编辑状态转发、手势、转屏防抖与减少动态效果；qml `1dbab09f`、qtbase `5045e5a8` |
 | dux-qml-common | `KIDult2226/dux-qml-common` | `integration/desktop` | `1dbab09f810bad1db9d861a79e205aaf0fb1ca28` | 合并 `duxlabs-dev/dux-qml-common:master 91d45a6`；保留 `2d14b9c` 为祖先；59 passed |
 | dux-files | `KIDult2226/dux-files` | `integration/desktop` | `dfbdb002cfa3c9c24318cc0e1da4679049d893d0` | 基于 `upstream/master 7668f1d`；混用与取消回归，`pr/touch-scroll` 仍为 `deb063a` |
@@ -48,7 +48,8 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 - 采用 `niri-wm/niri:main 7aa0d0ea` 的触屏手势实现。
 - 保留 `OpenMorph` 开窗/关窗动画和 HDR 支持。
 - 移除旧的 `TouchResizeGrab` 路径，避免与上游手势仲裁重复。
-- 修复 `minimize_capture`、`hdr.frag`、`niri-ipc::Output`；Smithay 改为公开 git rev `a77b181c`，不再使用 `path="../smithay"`。
+- 修复 `minimize_capture`、`hdr.frag`、`niri-ipc::Output`；Smithay 和 `smithay-drm-extras` 均使用公开 git rev `4d8e9d9a`，不使用本地路径。
+- `NIRI_HALF_RES_LIVE_BLUR=0` 和 `1` 分别通过 45 项渲染、转屏和动画测试，各 3 项忽略。新增用例在 2.5 倍缩放的奇数尺寸画面连续截图，检查移动色块、模糊边界及两侧颜色。
 
 ## 一套桌面，两类输入随时交替
 
@@ -61,8 +62,8 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 ### 转屏验收
 
 - Dux 只在用户开启自动旋转后监听方向。niri 在输出变换时绘制过渡，不依赖平板模式；手动改变方向也走同一路径。打开“减少动态效果”不关闭方向检测。
-- 隔离会话验证了 `reduceMotion` 开关、生成的 KDL 和横竖屏实际画面。EGL 回读覆盖 90°、180°、270°、反转、外屏输入不干扰、锁屏与录屏遮挡。未验证 Y900 真机刷新率、HDR 面板和旋转中的笔触落点。
-- Y900 启动后先核验传感器服务、安装矩阵和四个方向，再开启自动转屏。检查旋转前后触摸和笔坐标、虚拟键盘避让及外接显示器保持原方向。没有稳定方向读数时保持关闭。
+- 隔离会话验证了 `reduceMotion` 开关、生成的 KDL 和横竖屏实际画面。EGL 回读覆盖 90°、180°、270°、反转、分数缩放、锁屏与录屏遮挡。
+- Y900 实机内屏为 3840×2560、120 Hz，VRR 关闭。冷启动后能读到 ICM4X6XA 加速度；注入方向事件和测试触点时，Qt 在四个方向都收到正确位置。仍需实测物理转动中的触笔、软键盘、HDR 和外接屏。面板刷新率不代表每帧内容都更新。
 
 ### 参考实现与取舍
 

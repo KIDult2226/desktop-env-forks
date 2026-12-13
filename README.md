@@ -27,8 +27,8 @@
 
 | 仓库 | 分支 | 提交 | 说明 |
 | --- | --- | --- | --- |
-| `KIDult2226/smithay` | `integration/desktop` | `a77b181c` | niri HDR 依赖，已同步 Smithay `18f064c3` |
-| `KIDult2226/niri` | `integration/desktop` | `545cd9ec` | 整屏旋转可中途转向，截图和录屏不复用转屏快照 |
+| `KIDult2226/smithay` | `integration/desktop` | `4d8e9d9a` | HDR；修复截图后的旧帧与放大时的边缘串色 |
+| `KIDult2226/niri` | `integration/desktop` | `4e8da863` | 整屏旋转、捕获隔离与可选的低开销实时模糊 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
 | `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `881ee46b` | 编辑状态转发、内屏方向防抖、减少动态效果 |
 | `KIDult2226/dux-files` | `integration/desktop` | `dfbdb002` | 加入同视图输入混用和拖动接管回归 |
@@ -53,7 +53,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/niri/blob/main/LOCAL_CHANGES.md)
 
-`integration/desktop` 已融合 HDR、触摸和 OpenMorph，使用 Smithay `a77b181c`。在此基础上，`ad7cb09e` 明确区分拖动取消与松手，`5b1d316c` 仅在 text-input-v3 编辑状态变化时发出布尔事件。不会在订阅时重放焦点，也不会暴露应用输入内容。下面保留历史分支说明。
+`integration/desktop` 已融合 HDR、触摸和 OpenMorph，使用 Smithay `4d8e9d9a`。`ad7cb09e` 明确区分拖动取消与松手，`5b1d316c` 仅在 text-input-v3 编辑状态变化时发出布尔事件。不会在订阅时重放焦点，也不会暴露应用输入内容。下面保留历史分支说明。
 
 ### 目标
 
@@ -61,7 +61,9 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
-`integration/desktop`（`545cd9ec`）：方向改变时，窗口、顶栏和软键盘沿同一个矩形旋转，默认 380 ms。回转从当前画面接续，不再缩进第二层画框。鼠标按下、触摸或落笔会立即结束所在屏的过渡。其余屏不跟着转。
+`4e8da863`：高分屏可选用[半分辨率实时模糊](BUILD-ARM64.md#实时模糊)。只降低模糊中间图的分辨率，不降低应用分辨率，也不把窗口下的内容替换成壁纸。Smithay `07f9b19d` 防止截图后读取旧帧，`4d8e9d9a` 避免线性放大时从另一侧取色。
+
+`545cd9ec`：方向改变时，窗口、顶栏和软键盘沿同一个矩形旋转，默认 380 ms。回转从当前画面接续，不再缩进第二层画框。鼠标按下、触摸或落笔会立即结束所在屏的过渡。其余屏不跟着转。
 
 `niri-local`（`fc306534`，2026-11-06）：
 
