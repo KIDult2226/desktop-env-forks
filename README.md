@@ -341,7 +341,7 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 
 ## arm64 构建
 
-`build-all.yml` 仅手动触发，使用 [desktop stack](stacks/desktop.json) 构建 7 个包 × 两种架构。定制包 `niri-dux-touch`、`dux-shell-touch`、`dux-files-touch` 与发行版包分名。见[构建、签名仓库与 AUR 分发](BUILD-ARM64.md#验收分发与更新)。[双架构运行 49077636604](https://github.com/KIDult2226/desktop-env-forks/actions/runs/49077636604) 与发布分开，运行本身不会创建 Release。
+`build-all.yml` 仅手动触发，按 [desktop stack](stacks/desktop.json) 构建 7 个包 × 两种架构。[双架构运行 49079612934](https://github.com/KIDult2226/desktop-env-forks/actions/runs/49079612934) 已通过 14/14 项并生成总包，未自动发布。定制包 `niri-dux-touch`、`dux-shell-touch`、`dux-files-touch` 与发行版包分名。见[构建、验收、签名仓库与 AUR 分发](BUILD-ARM64.md)。
 
 ## 复现
 

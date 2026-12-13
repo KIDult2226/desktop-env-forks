@@ -2,7 +2,11 @@
 
 ## 状态
 
-仅允许 `workflow_dispatch`，推送不启动构建。[首次五包运行 48535128190](https://github.com/KIDult2226/desktop-env-forks/actions/runs/48535128190) 暴露了 Qt 项目缺 `cpptrace`、ARM 镜像下载 TLS 失败。[七包双架构运行 49077636604](https://github.com/KIDult2226/desktop-env-forks/actions/runs/49077636604)（`669efa4e`）的 x86_64 六包成功，Quickshell 缺 `jemalloc`；ARM 七项都通过了 rootfs 验签和导入，在 pacman 下载沙箱启用 Landlock 时失败。该次没有 ARM 包或总包。修正后需要从新提交手动构建，不能重试旧运行来验证新代码。
+仅允许 `workflow_dispatch`，推送不启动构建。[双架构运行 49079612934](https://github.com/KIDult2226/desktop-env-forks/actions/runs/49079612934)（`8c0686b997`）已完成 14/14 项原生构建和打包。[对应的总包](https://github.com/KIDult2226/desktop-env-forks/actions/runs/49079612934/artifacts/16662001888) 是临时 Actions artifact，不是 Release。校验下载的原始 artifact ZIP 时，SHA-256 为 `f0beba62bd3522cef72bd3693f9f1a5f135db3ddc1f5e61c94255e0aaf4d154f`，不是解压后 `.tar.gz` 的摘要。
+
+该次运行的 `dux-shell-touch` 包版本是 `2.1.0.r6145.g881ee46b-1`。由于 fork 缺少上游 2.x tag，两个架构的 `dms version` 均误报 `v1.5.0-2049-g881ee46bf`；`go version -m /usr/bin/dms` 中的 `vcs.revision` 均为 `881ee46bf8c496d466ea31514e2ac26ac4b3efd3`，`vcs.modified=false`。后续集成包从包版本生成 Dux 的 Git 版本号，不再依赖 fork 的 tag。
+
+历史故障：[48535128190](https://github.com/KIDult2226/desktop-env-forks/actions/runs/48535128190) 缺 `cpptrace`、ARM rootfs 下载 TLS 失败；[49077636604](https://github.com/KIDult2226/desktop-env-forks/actions/runs/49077636604) 缺 `jemalloc`、ARM pacman 下载沙箱无法启用 Landlock。这两次都没有完整的双架构总包。
 
 ## 集成 stack 一次构建
 
@@ -79,7 +83,7 @@ PKGBUILD 里的 `@SRC_URL@`、`@SRC_REF@`、`@SRC_KIND@`、`@QML_URL@`、`@QML_C
 
 ## 已知限制
 
-- ARM 构建容器的完整依赖安装、编译、打包上传及目标板运行仍需验证。桌面包不提供 Y900 内核、固件、设备树或 Android 容器。
+- 原生构建通过不等于目标板图形会话可用。桌面包不提供 Y900 内核、固件、设备树或 Android 容器。
 - Quickshell 和 dux-qt-base 必须针对目标架构的 Qt 版本构建；Dux、Files 与插件也需在该运行时实测。
 - 14 GB 磁盘对 Qt6 + Rust 全量构建偏紧；workflow 已清理 pacman 缓存，仍需观察。
 - GitHub Actions 不自动发布 Release；下载、签名和 AUR 提交是分开的操作。
@@ -99,7 +103,7 @@ python3 build/stage-release.py bundle first-install --version "$VERSION" --arch 
 
 首次串口传 `first-install/assets/` 的全部文件到平板上的空目录；两端核对清单摘要，板端进入该目录执行 `sha256sum -c SHA256SUMS`，然后 `pacman -Up ./*-aarch64.pkg.tar.zst` 先预览事务。桌面包不含发行版依赖，不能用 `--nodeps` 安装；先解决网络、时钟、签名和依赖，避免混合新旧 ABI。确认内核、固件及其他软件不会被意外替换后才执行 `sudo pacman -U ./*-aarch64.pkg.tar.zst`。从本地非 root 图形用户会话使用 `niri-session` 和 `dms.service`，不要从串口 root shell 启动桌面。不要把其他电脑的输出名称、用户配置或硬件固件打进公开包。
 
-Y900 的旧 rootfs 与滚动源可能跨越 OpenSSL、systemd 主版本。`-Up` 成功只说明元数据可解析，不能证明动态库兼容。先在可回滚的 rootfs 副本中验证完整升级方案，复核 `linux-aarch64`、`linux-firmware-*`、`mkinitcpio` 及板级文件的归属，不要在唯一可启动系统上混装新旧库或直接执行全量更新。
+Y900 的旧 rootfs 与滚动源可能跨越 OpenSSL、systemd 主版本。`-Up` 成功只说明元数据可解析，不能证明动态库兼容。例如 Qt 6.12.1 的 Core、Network 需要 `libcrypto.so.4`，Qt TLS 插件还需要 `libssl.so.4`；只有 OpenSSL 3 的旧镜像即使满足包名 `openssl` 也无法载入。不要跨主版本做软链接。先在可回滚的 rootfs 副本中验证完整升级方案，复核 `linux-aarch64`、`linux-firmware-*`、`mkinitcpio` 及板级文件的归属，不要在唯一可启动系统上混装新旧库或直接执行全量更新。
 
 ### 实机通过后，签名并准备发布
 

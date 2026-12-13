@@ -63,7 +63,13 @@ build() {
   cd "$srcdir/dux-shell/core"
 
   local VERSION BUILD_TIME COMMIT
-  VERSION="$(git -C "$srcdir/dux-shell" describe --tags --always 2>/dev/null || echo dev)"
+  if [[ $pkgname == dux-shell-touch ]]; then
+    # The fork lacks upstream release tags. Use Dux's BASE+gitCOUNT.HASH format.
+    local revision=${pkgver#*.r}
+    VERSION="${pkgver%%.r*}+git${revision/.g/.}"
+  else
+    VERSION="$(git -C "$srcdir/dux-shell" describe --tags --always 2>/dev/null || echo dev)"
+  fi
   BUILD_TIME="$(date -u '+%Y-%m-%d_%H:%M:%S')"
   COMMIT="$(git -C "$srcdir/dux-shell" rev-parse --short HEAD 2>/dev/null || echo unknown)"
 
