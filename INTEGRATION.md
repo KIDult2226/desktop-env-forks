@@ -37,7 +37,7 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 | Quickshell | `quickshell-mirror/quickshell` | `master` | `9b0f339b19057f4731bf3b48293307d7ef241671` | Dux Shell 2.0 实际使用；本机已装 `0.3.2.r11.g9b0f339` |
 | Network-Indicator | `KIDult2226/Network-Indicator` | `main` | `874f572f49ae7c81ecab9f3a18bfc995b39ba153` | 上下行独立宽度，另行安装，不是矩阵包 |
 | dux-plugin-zones | `KIDult2226/dux-zones` | `integration/desktop` | `ef1a594ac52563af3337007ccca407123b03cfd2` | `duxZones`：跨屏预览跟随目标屏，取消不吸附 |
-| dux-plugin-virtualkeyboard | `KIDult2226/dux-virtualkeyboard` | `integration/desktop` | `3e0976b4d42c415e1766e891c766702cf201fce5` | `virtualKeyboard`：首次聚焦、实体键盘检测、停靠与悬浮拖动 |
+| dux-plugin-virtualkeyboard | `KIDult2226/dux-virtualkeyboard` | `integration/desktop` | `1718317f8b32d1630f0831c0bc7dc24bde07378f` | `virtualKeyboard`：首次聚焦、实体键盘检测、磁吸键盘插拔、停靠与悬浮拖动 |
 
 ### Quickshell 修正
 
@@ -57,6 +57,7 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 - 使用 Fcitx5 的 Wayland 输入法服务。应用通过 text-input-v3 激活编辑时，niri 的 `TextInputActiveChanged` 只带 `active`，没有文本、坐标或窗口 ID。Dux 断流或锁屏会清空编辑状态，不重放旧输入。无需先打开键盘接管 Fcitx5 的候选面板。
 - 物理键盘只影响自动弹出，不切换桌面布局，不禁用触摸或手动呼出。普通窗口聚焦不算编辑。未使用该协议的应用不能保证自动唤起。
 - 在隔离的 x86_64 Wayland 会话中，用 GTK 4 输入框、Fcitx5、niri 和 Dux 验证首次弹出与失焦收起。悬浮键盘由独立输入区域接收拖动，拖动后按键仍写入 GTK，区域外的按钮仍可点击；不是 Y900 实机验收。
+- 在 Y900 的隔离 Wayland 会话中，用原生 niri、Dux、Fcitx5 和 GTK 输入框复验。磁吸键盘保持注册时，回放断开、接回与同名第二键盘，自动弹出、收起、手动保留和失焦通过。只回放连接状态，不代表实物插拔验收。`virtualKeyboard rescanKeyboards` 在启动完成后调用；开机探测不需要这个调用。
 - Files 的五个 QML fixture 覆盖列表、网格、分栏切换以及 Flickable 接管；硬件触控取消、多屏拖放与触笔仍要在设备上复核。
 
 ### 转屏验收

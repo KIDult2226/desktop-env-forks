@@ -41,7 +41,7 @@
 | `KIDult2226/DankMaterialShell` | `icc-per-output` | `a1919760` | ICC PR |
 | `KIDult2226/Network-Indicator` | `main` | `874f572f` | 上传、下载分别预留宽度；独立安装 |
 | `KIDult2226/dux-zones` | `master` / `integration/desktop` | `ef1a594a` | DMS 插件 `duxZones` |
-| `KIDult2226/dux-virtualkeyboard` | `main` / `integration/desktop` | `3e0976b4` | DMS 插件 `virtualKeyboard` |
+| `KIDult2226/dux-virtualkeyboard` | `main` / `integration/desktop` | `1718317f` | DMS 插件 `virtualKeyboard`，支持常驻设备节点的磁吸键盘 |
 
 当前 stack 以 [`stacks/desktop.json`](stacks/desktop.json) 为准；上游对齐记录见 [INTEGRATION.md](INTEGRATION.md)。
 
@@ -157,6 +157,7 @@ Fork：<https://github.com/KIDult2226/niri>
 ## 软键盘与分区
 
 - [virtualKeyboard](https://github.com/KIDult2226/dux-virtualkeyboard/tree/integration/desktop)：首次进入支持 text-input-v3 的编辑框才自动弹出。自动弹出需要可用的输入法和已完成的设备探测。接入实体键盘收起自动弹出的面板；拔出不会立即弹出。手动呼出始终可用，同一次编辑中手动收起后不会因重复请求再弹。停靠时保留底部空间；悬浮时可拖边缘留白或调整框内部，键盘外的点击仍交给应用。
+- Y900 的磁吸键盘拔掉后仍有输入节点。[配置 niri 开关事件](https://github.com/KIDult2226/dux-virtualkeyboard/tree/integration/desktop#notes)后按连接状态重新检测，不改变桌面布局。USB 或蓝牙键盘仍独立计数。
 - [duxZones](https://github.com/KIDult2226/dux-zones/tree/integration/desktop)：拖动预览随所在屏更新；仅正常松手提交吸附，取消或窗口消失时清理。旧拖动的结束事件不会清掉新拖动。
 - 两个包只安装插件，不修改用户的启用列表。Y900 上仍需实测触摸、笔、外接键盘热插拔、候选栏、震动和转屏方向。
 
