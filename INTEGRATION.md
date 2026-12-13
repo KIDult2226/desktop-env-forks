@@ -24,13 +24,13 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 
 “合并”是职责/分支层面的合并，不是 transcript 合并。组件 owner 只推自己的分支并报告 SHA；只有 INTEG 更新 stack/pin、实现 build-all、触发构建。
 
-## 当前基线（2026-12-13）
+## 当前基线（2026-12-14）
 
 | 组件 | 仓库 | 分支 | commit | 说明 |
 | --- | --- | --- | --- | --- |
 | Smithay HDR | `KIDult2226/smithay` | `integration/desktop` | `4d8e9d9a1228d9932c9c419d7018ca853635e0cd` | 对齐 `18f064c3`；修复截图后读源与离屏纹理边界；21 项 GLES 测试通过 |
 | niri | `KIDult2226/niri` | `integration/desktop` | `4e8da863ff329993dfedfd7c9a9be5c095d86d54` | HDR、触摸、拖动取消、编辑状态、整屏旋转及可选半分辨率实时模糊 |
-| Dux Shell | `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `881ee46bf8c496d466ea31514e2ac26ac4b3efd3` | 基于 `upstream/master 283fad488`；编辑状态转发、手势、转屏防抖与减少动态效果；qml `1dbab09f`、qtbase `5045e5a8` |
+| Dux Shell | `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `761aa97e8d9e60e6f00a83538e23f6de0d2fb7f6` | 基于 `upstream/master 283fad488`；编辑状态转发、Dock 触摸与键鼠、启动卡片交接、转屏防抖与减少动态效果；qml `1dbab09f`、qtbase `5045e5a8` |
 | dux-qml-common | `KIDult2226/dux-qml-common` | `integration/desktop` | `1dbab09f810bad1db9d861a79e205aaf0fb1ca28` | 合并 `duxlabs-dev/dux-qml-common:master 91d45a6`；保留 `2d14b9c` 为祖先；59 passed |
 | dux-files | `KIDult2226/dux-files` | `integration/desktop` | `dfbdb002cfa3c9c24318cc0e1da4679049d893d0` | 基于 `upstream/master 7668f1d`；混用与取消回归，`pr/touch-scroll` 仍为 `deb063a` |
 | dux-qt-base | `duxlabs-dev/dux-qt-base` | `master` | `5045e5a8ee53384369b27058ae8e10f7836376bd` | Dux 与 Files 的 `libdux-qt-base.so` 提供者 |

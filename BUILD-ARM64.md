@@ -6,6 +6,8 @@
 
 该次运行的 `dux-shell-touch` 包版本是 `2.1.0.r6145.g881ee46b-1`。由于 fork 缺少上游 2.x tag，两个架构的 `dms version` 均误报 `v1.5.0-2049-g881ee46bf`；`go version -m /usr/bin/dms` 中的 `vcs.revision` 均为 `881ee46bf8c496d466ea31514e2ac26ac4b3efd3`，`vcs.modified=false`。后续集成包从包版本生成 Dux 的 Git 版本号，不再依赖 fork 的 tag。
 
+`761aa97e` 起，Dux 包包含 Dock 轻触与长按分流、连续启动时的卡片交接。请与同一 stack 的 niri 配套使用；历史产物不包含这些改动。
+
 历史故障：[48535128190](https://github.com/KIDult2226/desktop-env-forks/actions/runs/48535128190) 缺 `cpptrace`、ARM rootfs 下载 TLS 失败；[49077636604](https://github.com/KIDult2226/desktop-env-forks/actions/runs/49077636604) 缺 `jemalloc`、ARM pacman 下载沙箱无法启用 Landlock。这两次都没有完整的双架构总包。
 
 ## 集成 stack 一次构建

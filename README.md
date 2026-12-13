@@ -30,7 +30,7 @@
 | `KIDult2226/smithay` | `integration/desktop` | `4d8e9d9a` | HDR；修复截图后的旧帧与放大时的边缘串色 |
 | `KIDult2226/niri` | `integration/desktop` | `4e8da863` | 整屏旋转、捕获隔离与可选的低开销实时模糊 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
-| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `881ee46b` | 编辑状态转发、内屏方向防抖、减少动态效果 |
+| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `761aa97e` | Dock 触摸与鼠标切换、连续启动交接、方向防抖、减少动态效果 |
 | `KIDult2226/dux-files` | `integration/desktop` | `dfbdb002` | 加入同视图输入混用和拖动接管回归 |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
 | `KIDult2226/dux-qml-common` | `integration/desktop` | `1dbab09f` | 合并 `upstream/master 91d45a6` |
@@ -116,10 +116,13 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
-`integration/desktop` / `dux-local`（`881ee46b`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD）：
+`integration/desktop` / `dux-local`（`761aa97e`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD）：
 
 - `8a15b083` 提供 `niri-gesture`、内屏自动旋转脚本与可选用户服务；`e12843f9` 从 niri 转发编辑状态，锁屏或连接中断时清除。公共 QML 子模块改为公开 URL。
 - `881ee46b` 合并 100 ms 内的连续方向变化，忽略未变化的方向。开启“减少动态效果”时，支持 `screen-rotation` 的 niri 直接切换方向，旧版不写未知配置。启用条件见 [构建与安装](BUILD-ARM64.md#产物)。
+- `11842923` 避免切换主题时短暂改变桌面的“减少动态效果”设置。
+- `e627ad6b`、`761aa97e`：Dock 短点激活，划开取消，长按松手打开菜单，按住后拖动可排序。应用和回收站菜单均可用 Esc 关闭。
+- `8f31282b`：连点不同应用时启动卡片切换到后一个图标；未出窗口时自动淡出，慢启动的窗口出现后单独放行。
 
 - AOSP 启动占位与 niri 交接：
   - 壳层启动卡片、Dock/抽屉图标起点、多输出目标矩形、Genie QSB：`1b6d6de55`、`879587b06`、`52d5ede75`、`0122130b`、`7400dd30`、`cc892db1`。
