@@ -2,7 +2,7 @@
 
 ## 状态
 
-仅允许 `workflow_dispatch`，推送不启动构建。[首次五包运行 48535128190](https://github.com/KIDult2226/desktop-env-forks/actions/runs/48535128190) 中，x86_64 的 niri、Dux、Files 成功；两个 Qt 项目缺 `cpptrace`，ARM 镜像下载在 TLS 阶段失败。已补依赖并改用签名校验的 HTTPS 镜像。修复后的七包矩阵未在 GitHub 重跑。
+仅允许 `workflow_dispatch`，推送不启动构建。[首次五包运行 48535128190](https://github.com/KIDult2226/desktop-env-forks/actions/runs/48535128190) 暴露了 Qt 项目缺 `cpptrace`、ARM 镜像下载 TLS 失败。[七包双架构运行 49077636604](https://github.com/KIDult2226/desktop-env-forks/actions/runs/49077636604)（`669efa4e`）的 x86_64 六包成功，Quickshell 缺 `jemalloc`；ARM 七项都通过了 rootfs 验签和导入，在 pacman 下载沙箱启用 Landlock 时失败。该次没有 ARM 包或总包。修正后需要从新提交手动构建，不能重试旧运行来验证新代码。
 
 ## 集成 stack 一次构建
 
@@ -24,7 +24,7 @@ gh workflow run build-all.yml -f stack=desktop -f arch=both
 | dux-qt-base | `dux-qt-base-git` | Qt6、Wayland |
 | dux-shell | `dux-shell-touch` | `libdux-qt-base.so`、`qt6-declarative`、`accountsservice`、`dgop`，提供 `dux-shell` 和 `dms-shell` |
 | dux-files | `dux-files-touch` | `libdux-qt-base.so`、`qt6-declarative`，提供 `dux-files` 和 `dfiles` |
-| quickshell | `quickshell-git` | Qt6、Wayland |
+| quickshell | `quickshell-git` | Qt6、Wayland、`jemalloc`、`cpptrace`、Mesa、libglvnd |
 | dux-plugin-zones | `dux-plugin-zones` | `dms-shell`、`niri`、`bash` |
 | dux-plugin-virtualkeyboard | `dux-plugin-virtualkeyboard` | `dms-shell`、`systemd`、`fcitx5`；`ydotool` 仅作旧版后备 |
 
@@ -41,6 +41,7 @@ gh workflow run build-all.yml -f stack=desktop -f arch=both
 - runner：x86_64 用 `ubuntu-24.04` + `archlinux:base`；aarch64 用 `ubuntu-24.04-arm` + Arch Linux ARM rootfs。
 - 两者都在 Arch 容器内用 `makepkg` 构建，产物链接 Arch 的库，而不是 Ubuntu 的库。
 - ARM 构建先获取官方分离签名，按签名哈希缓存 rootfs，每次都用固定版本、校验 SHA-256 的 Arch Linux ARM 密钥验签。验签成功后才导入 Docker。两个架构统一输出 `.pkg.tar.zst`。
+- 仅 ARM 构建容器的依赖安装使用 pacman `--disable-sandbox-filesystem`，保留 `alpm` 下载用户、系统调用过滤和软件包验签。不改宿主机或目标板的沙箱配置。
 - `makepkg --nodeps --cleanbuild --nocheck` 不在构建容器安装其他矩阵包；构建依赖由 `packages/<name>/deps` 显式安装，运行时依赖写到包元数据。
 
 ## 目录
@@ -52,7 +53,9 @@ gh workflow run build-all.yml -f stack=desktop -f arch=both
 stacks/desktop.json                 集成基线 commit pins
 build/manifest.json                 upstream/local 的 repo+ref 映射
 build/matrix.py                     生成 matrix JSON
-build/makepkg-in-arch.sh            Arch ARM 容器内构建入口
+build/makepkg-in-arch.sh            两个架构的容器内构建入口
+build/stage-release.py              校验产物、准备离线包及可选签名仓库
+build/aur/                          AUR 二进制配方模板及配方许可证
 packages/niri/PKGBUILD.in
 packages/dux-qt-base/PKGBUILD.in
 packages/dux-shell/PKGBUILD.in
@@ -76,7 +79,44 @@ PKGBUILD 里的 `@SRC_URL@`、`@SRC_REF@`、`@SRC_KIND@`、`@QML_URL@`、`@QML_C
 
 ## 已知限制
 
-- ARM 的 Docker 导入、镜像内完整编译、打包上传及目标板运行仍需验证。桌面包不提供 Y900 内核、固件、设备树或 Android 容器。
+- ARM 构建容器的完整依赖安装、编译、打包上传及目标板运行仍需验证。桌面包不提供 Y900 内核、固件、设备树或 Android 容器。
 - Quickshell 和 dux-qt-base 必须针对目标架构的 Qt 版本构建；Dux、Files 与插件也需在该运行时实测。
 - 14 GB 磁盘对 Qt6 + Rust 全量构建偏紧；workflow 已清理 pacman 缓存，仍需观察。
-- 没有自动发布 Release；需要时在 workflow 里加 `gh release upload`，或手动下载 artifact。
+- GitHub Actions 不自动发布 Release；下载、签名和 AUR 提交是分开的操作。
+
+## 验收、分发与更新
+
+只使用已核对 `headSha`、`workflow_dispatch`、工作流和 `conclusion=success` 的运行。切到与该次运行相同的 stack。校验值随压缩包传输，只能检错，不能代替对运行来源的核对。主机使用 Arch 的 `pacman`、`makepkg`、`repo-add`、`bsdtar`、Python ≥ 3.11 及 GnuPG；不以 root 运行。
+
+```bash
+gh run download "$RUN_ID" -R KIDult2226/desktop-env-forks -n desktop-stack-bundle -D download
+mkdir bundle
+bsdtar -xf download/desktop-stack-both.tar.gz -C bundle
+python3 build/stage-release.py bundle first-install --version "$VERSION" --arch aarch64
+```
+
+`VERSION` 使用递增的数字版本，例如 `2026.12.13.1`。脚本比对 `stack.json`、每个包的 SHA-256、文件名和内部包名、目标架构、版本里的源码提交；默认要求两个架构的版本一致。输出必须是新目录。单独指定 `aarch64` 只准备板端文件，不生成 ARM-only AUR 配方。
+
+首次串口传 `first-install/assets/` 的全部文件到平板上的空目录；两端核对清单摘要，板端进入该目录执行 `sha256sum -c SHA256SUMS`，然后 `pacman -Up ./*-aarch64.pkg.tar.zst` 先预览事务。桌面包不含发行版依赖，不能用 `--nodeps` 安装；先解决网络、时钟、签名和依赖，避免混合新旧 ABI。确认内核、固件及其他软件不会被意外替换后才执行 `sudo pacman -U ./*-aarch64.pkg.tar.zst`。从本地非 root 图形用户会话使用 `niri-session` 和 `dms.service`，不要从串口 root shell 启动桌面。不要把其他电脑的输出名称、用户配置或硬件固件打进公开包。
+
+Y900 的旧 rootfs 与滚动源可能跨越 OpenSSL、systemd 主版本。`-Up` 成功只说明元数据可解析，不能证明动态库兼容。先在可回滚的 rootfs 副本中验证完整升级方案，复核 `linux-aarch64`、`linux-firmware-*`、`mkinitcpio` 及板级文件的归属，不要在唯一可启动系统上混装新旧库或直接执行全量更新。
+
+### 实机通过后，签名并准备发布
+
+```bash
+python3 build/stage-release.py bundle release --version "$VERSION" --key "$SIGNING_FINGERPRINT"
+```
+
+只在发布主机上使用受保护的包签名私钥。`--key` 传完整指纹，省略它不会生成 pacman 数据库。脚本只生成本地文件，不创建 tag、不推送、不发布。确认批准发布后才把 `release/assets/` 里的普通文件作为同一个稳定 GitHub Release 的附件，tag 必须为 `desktop-$VERSION`。保留旧版，禁止覆盖同版本；重编并替换同一提交的二进制时还应递增 Arch 包版本或 pkgrel。正式发布需保留对应源码及许可声明。
+
+**pacman 渠道（推荐）**：先从独立可信渠道核对 `desktop-signing-key.asc` 完整指纹，确认后用 `pacman-key --add` 和 `pacman-key --lsign-key` 本地信任。发布并确认数据库可下载后，在 `/etc/pacman.conf` 追加下列段落。x86 机器把节名改成 `[dux-desktop-x86_64]`。不要关闭验签。
+
+```ini
+[dux-desktop-aarch64]
+SigLevel = Required TrustedOnly
+Server = https://github.com/KIDult2226/desktop-env-forks/releases/latest/download
+```
+
+`sudo pacman -Syu` 会按包版本更新已安装的同名定制包，不需要在平板上重新编译。首次从仓库安装时显式指定 `niri-dux-touch dux-shell-touch dux-files-touch dux-qt-base-git quickshell-git dux-plugin-zones dux-plugin-virtualkeyboard`。这只管理桌面，不提供平板内核、刷机或固件更新功能。
+
+**AUR 渠道（二选一）**：`release/aur/` 含 `niri-dux-desktop-bin` 的 `PKGBUILD`、`.SRCINFO` 与配方许可证。它按架构下载固定版本的六个定制组件，校验后合并为一个包；独立 Quickshell 直接依赖发行版提供者，避免重复提交上游包。不要与七包仓库混装。先实测两个架构和所有公开下载链接，再按 [AUR 提交准则](https://wiki.archlinux.org/title/AUR_submission_guidelines) 用 AUR 账户提交这三个文本文件；不得上传二进制、密钥或私人配置。更新 AUR 需要随新 Release 一起更新配方版本和哈希，不能仅推送 GitHub 附件。

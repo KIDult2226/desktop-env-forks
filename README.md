@@ -341,7 +341,7 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 
 ## arm64 构建
 
-`build-all.yml` 仅手动触发，使用 [desktop stack](stacks/desktop.json) 构建 7 个包 × 两种架构。首次五包构建 [48535128190](https://github.com/KIDult2226/desktop-env-forks/actions/runs/48535128190) 未全部通过。新版 ARM 镜像验签、包格式和依赖已调整，尚未重跑；见 [BUILD-ARM64.md](BUILD-ARM64.md)。
+`build-all.yml` 仅手动触发，使用 [desktop stack](stacks/desktop.json) 构建 7 个包 × 两种架构。定制包 `niri-dux-touch`、`dux-shell-touch`、`dux-files-touch` 与发行版包分名。见[构建、签名仓库与 AUR 分发](BUILD-ARM64.md#验收分发与更新)。[双架构运行 49077636604](https://github.com/KIDult2226/desktop-env-forks/actions/runs/49077636604) 与发布分开，运行本身不会创建 Release。
 
 ## 复现
 
@@ -366,5 +366,5 @@ git clone -b dms-preview-local https://github.com/KIDult2226/quickshell.git
 
 - 这些 fork 是本地开发/测试分支，不保证与上游当前 `master`/`main` 可直接合并；上游合并前请先 rebase。
 - niri/Dux 的启动动画是成对改动：Dux 负责画占位，niri 负责按 launch hint 跳过 open 动画并淡入真实窗口；只更新其中一侧会出现空白或跳变。
-- 本仓库只记录改动，不包含构建产物；安装包和 AUR 目录仍在各项目本机目录中。
+- 本仓库存放改动索引与打包工具，不提交二进制。GitHub Release 用于分发已验收的包；AUR 只接收安装配方。
 - **禁止未授权触发 GitHub Actions CI**：workflow 只有 `workflow_dispatch`；推送后必须用 `gh run list` 确认没有新增 run。

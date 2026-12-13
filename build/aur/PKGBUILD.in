@@ -1,0 +1,16 @@
+# Maintainer: KIDult2226 <KIDult2226 at users dot noreply dot github dot com>
+pkgname=niri-dux-desktop-bin
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc='Niri and Dux desktop with touch gestures, rotation, Files, Zones and a virtual keyboard'
+url='https://github.com/KIDult2226/desktop-env-forks'
+_release="$url/releases/download/desktop-$pkgver"
+options=(!strip !debug)
+
+package() {
+    local archive
+    local -n files="source_$CARCH"
+    for archive in "${files[@]}"; do
+        bsdtar -xf "$srcdir/${archive##*/}" -C "$pkgdir" --exclude=.BUILDINFO --exclude=.MTREE --exclude=.PKGINFO
+    done
+}

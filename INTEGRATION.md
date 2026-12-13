@@ -83,7 +83,7 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 gh workflow run build-all.yml -f stack=desktop -f arch=both
 ```
 
-目标为 7 个包 × `x86_64`/`aarch64`，独立 artifact 和 `desktop-stack-bundle`（分架构目录、`stack.json`、`SHA256SUMS`）。[首轮五包构建](https://github.com/KIDult2226/desktop-env-forks/actions/runs/48535128190) 未全部通过，尚未重跑。**仅在用户明确授权时触发。**
+目标为 7 个包 × `x86_64`/`aarch64`，独立 artifact 和 `desktop-stack-bundle`（分架构目录、`stack.json`、`SHA256SUMS`）。[双架构构建 49077636604](https://github.com/KIDult2226/desktop-env-forks/actions/runs/49077636604) 使用定制包名，见 [分发流程](BUILD-ARM64.md#验收分发与更新)。**构建、重跑和对外发布均需各自授权。**
 
 ## PR / CI 规则
 
