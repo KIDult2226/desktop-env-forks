@@ -21,3 +21,5 @@ pam
 polkit
 glib2
 cpptrace
+jemalloc
+libglvnd

@@ -38,15 +38,19 @@ chown -R builder:builder "$WORK"
 trap 'chown -R "$HOST_UID:$HOST_GID" "$WORK" 2>/dev/null || true' EXIT
 
 # The rootfs is fresh; initialize the keyring and install build deps.
+pacman_args=()
 if [[ $KEYRING == archlinuxarm ]]; then
   # The default redirector is plain HTTP. Keep package signature checks enabled.
   printf '%s\n' 'Server = https://mirrors.ustc.edu.cn/archlinuxarm/$arch/$repo' \
     'Server = https://mirrors.tuna.tsinghua.edu.cn/archlinuxarm/$arch/$repo' > /etc/pacman.d/mirrorlist
+  # The ARM runner's Docker policy denies Landlock. Keep the alpm download
+  # user, syscall filter and signature verification for this transaction.
+  pacman_args+=(--disable-sandbox-filesystem)
 fi
 pacman-key --init
 pacman-key --populate "$KEYRING"
-# shellcheck disable=SC2086
-pacman -Syu --noconfirm --needed --disable-download-timeout base-devel git $(tr '\n' ' ' < "$DEPS_FILE")
+mapfile -t deps < "$DEPS_FILE"
+pacman -Syu --noconfirm --needed --disable-download-timeout "${pacman_args[@]}" base-devel git "${deps[@]}"
 
 # makepkg refuses root; run as builder. --nodeps is intentional: runtime
 # dependencies are recorded in the package, but this CI cannot install AUR
