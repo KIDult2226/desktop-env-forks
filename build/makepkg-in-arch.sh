@@ -50,6 +50,8 @@ su builder -s /bin/bash -c "
   set -euo pipefail
   cd '$BUILD_DIR'
   export PKGDEST='$WORK/out'
+  # Arch Linux ARM defaults to .pkg.tar.xz; both workflows collect zstd packages.
+  export PKGEXT='.pkg.tar.zst'
   export SRCDEST='$WORK/cache/src'
   export BUILDDIR='$WORK/cache/build/$PROJECT'
   makepkg --nodeps --noconfirm --cleanbuild --nocheck

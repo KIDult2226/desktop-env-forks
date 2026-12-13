@@ -2,17 +2,19 @@
 # Built by desktop-env-forks/build-arm64.yml
 pkgname=dux-shell
 pkgver=0.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Dux Shell for Wayland compositors (aarch64 build)'
 arch=(x86_64 aarch64)
 url='https://github.com/duxlabs-dev/dux-shell'
 license=(MIT)
 provides=(dms-shell)
 conflicts=(dms-shell dms-shell-git dms-shell-niri dms-shell-custom-git)
-depends=(quickshell accountsservice)
+depends=(libdux-qt-base.so qt6-declarative accountsservice)
 makedepends=(git go make gcc)
 optdepends=('cava: Audio visualizer'
             'matugen: Dynamic wallpaper-based theming'
+            'iio-sensor-proxy: Accelerometer events for niri auto-rotation'
+            'jq: Select the built-in display for niri auto-rotation'
             'qt6-multimedia: Sound effect support'
             'power-profiles-daemon: Set power profile'
             'qt6ct: Qt6 application theming'
@@ -65,6 +67,14 @@ build() {
 package() {
   cd "$srcdir/dux-shell"
   install -Dm0755 -t "$pkgdir/usr/bin/" core/dms
+  # These niri integrations are provided by the desktop fork, not upstream.
+  if [[ -f scripts/niri-gesture ]]; then
+    install -Dm0755 -t "$pkgdir/usr/bin/" scripts/niri-gesture
+  fi
+  if [[ -f scripts/niri-rotate ]]; then
+    install -Dm0755 -t "$pkgdir/usr/bin/" scripts/niri-rotate
+    install -Dm0644 -t "$pkgdir/usr/lib/systemd/user/" assets/systemd/niri-rotate.service
+  fi
   install -Dm0644 -t "$pkgdir/usr/share/doc/$pkgname/" README.md
   install -Dm0644 assets/systemd/dms.service "$pkgdir/usr/lib/systemd/user/dms.service"
   install -Dm0644 assets/dms-open.desktop "$pkgdir/usr/share/applications/dms-open.desktop"

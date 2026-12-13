@@ -3,41 +3,45 @@
 本仓库汇总本机对桌面环境相关项目的修改：每个项目的目标、已实现内容、验证方式和待办，以及对应 fork 分支和 PR 状态。
 
 - 账号：`KIDult2226`
-- 整理日期：2026-12-10
-- 范围：niri、Dux Shell、dux-files、dux-qml-common、Quickshell、DankMaterialShell/ICC、Network-Indicator
+- 整理日期：2026-12-13
+- 目标：Y900 与桌面机使用同一套 Dux + niri。触摸、笔、触控板和键鼠不切换模式；连接实体键盘只抑制软键盘自动弹出。安装包是用户态组件，不含启动镜像、内核或固件。
 
 ## 索引
 
 | 项目 | 上游 | Fork / 分支 | 主题 | 状态 |
 | --- | --- | --- | --- | --- |
-| niri（触摸 + 动画） | `niri-wm/niri`（原 `YaLTeR/niri`） | `KIDult2226/niri`：`integration/desktop`、`hdr-rebase`、`touch-rebase` | HDR + 触摸手势 + AOSP 开窗/关窗动画 | 已对齐；本机安装并运行 |
-| Dux Shell | `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell`：`integration/desktop`、`dux-local` | AOSP 启动占位、Dock、触控、手势设置、托盘与网络弹层 | 已对齐；本机安装并运行 |
+| niri | `niri-wm/niri` | `KIDult2226/niri:integration/desktop` | HDR、手势、OpenMorph、拖动与编辑焦点事件 | 已推送，安装版可能较旧 |
+| Dux Shell | `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell:integration/desktop` | Dock、托盘、触控、转屏、输入事件转发 | 已推送，安装版可能较旧 |
+| Dux Zones | 独立插件 | `KIDult2226/dux-zones:integration/desktop` | 拖动分区、跨屏与取消 | 纳入 stack |
+| 虚拟键盘 | `sitolam/dux-plugins` | `KIDult2226/dux-virtualkeyboard:integration/desktop` | 分离键盘、Fcitx5、实体键盘检测 | 纳入 stack |
 | dux-files | `duxlabs-dev/dux-files` | `KIDult2226/dux-files`：`integration/desktop`（PR #150 原分支 `pr/touch-scroll`） | 触控文件浏览器、QML CI | 已对齐；PR #150 open |
 | dux-qml-common | `duxlabs-dev/dux-qml-common` | `KIDult2226/dux-qml-common`：`integration/desktop`（PR #81 原分支 `pr/touch-scroll`） | 共享 FileBrowser 的触控/鼠标一致性与多选 | 已对齐；PR #81 open |
-| Quickshell | `quickshell-mirror/quickshell` | `quickshell-mirror/quickshell:master`（stack）；`KIDult2226/quickshell:dms-preview-local` 为 legacy Clavis 1.x | Dux Shell 2.0 使用 upstream Quickshell；Clavis 仅留档 | 已对齐；legacy 不参与构建 |
+| dux-qt-base | `duxlabs-dev/dux-qt-base` | `master` | 为 `dms qs` 和 `dfiles qs` 提供共享运行库 | 纳入 stack |
+| Quickshell | `quickshell-mirror/quickshell` | `master` | 独立程序；不是 Dux 的共享运行库 | legacy Clavis 不参与构建 |
 | Dux Shell / ICC（DankMaterialShell） | `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell`：`icc-per-output` | 每输出 ICC 色彩配置 + 色温 | PR #3388 已合并 |
 | Network-Indicator | `gemb0-0/Network-Indicator` | `KIDult2226/Network-Indicator`：`main` | 进程网速卡片、排序、汉化 | 已推送；本机 DMS 验证 |
 
 > `KIDult2226/DankMaterialShell` 的 GitHub parent 现在是 `duxlabs-dev/dux-shell`（仓库名保留了历史名称）。账号下已有这个 fork，GitHub 不允许在同一 fork network 再建一个 `dux-shell` fork，因此 `dux-local` 和 `icc-per-output` 都放在这里。
 
-## 远端分支校验
+## 集成版本与历史分支
 
-| 仓库 | 分支 | 远端 HEAD | 说明 |
+| 仓库 | 分支 | 提交 | 说明 |
 | --- | --- | --- | --- |
 | `KIDult2226/smithay` | `integration/desktop` | `a77b181c` | niri HDR 依赖，已同步 Smithay `18f064c3` |
-| `KIDult2226/niri` | `integration/desktop` / `hdr-rebase` | `9c75aef3` | HDR Phase 3 + Tablet UX 2A/2B + touch + launch；合并 `niri-wm/niri:main 7aa0d0ea` |
+| `KIDult2226/niri` | `integration/desktop` | `5b1d316c` | 基于 HDR、触摸和动画整合版；新增编辑焦点与拖动结束语义 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
-| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `c71b3094` | 合并 `upstream/master 283fad488` |
-| `KIDult2226/dux-files` | `integration/desktop` | `16656dc8` | 合并 `upstream/master 7668f1d` |
+| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `e12843f9` | 编辑状态转发与内屏自动旋转 |
+| `KIDult2226/dux-files` | `integration/desktop` | `dfbdb002` | 加入同视图输入混用和拖动接管回归 |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
 | `KIDult2226/dux-qml-common` | `integration/desktop` | `1dbab09f` | 合并 `upstream/master 91d45a6` |
 | `KIDult2226/dux-qml-common` | `pr/touch-scroll` | `2d14b9c` | PR #81 原分支 |
+| `duxlabs-dev/dux-qt-base` | `master` | `5045e5a8` | Dux 和 Files 使用的 `libdux-qt-base.so` |
 | `quickshell-mirror/quickshell` | `master` | `9b0f339b` | stack 实际使用 |
 | `KIDult2226/quickshell` | `dms-preview-local` | `d74f6a5` | legacy ClavisShell 1.x，不参与构建 |
 | `KIDult2226/DankMaterialShell` | `icc-per-output` | `a1919760` | ICC PR |
-| `KIDult2226/Network-Indicator` | `main` | `29022e7` | 含 `7885112` + `LOCAL_CHANGES.md` |
-| `KIDult2226/dux-zones` | `master` / `integration/desktop` | `3791b54` | DMS 插件;`duxZones` |
-| `KIDult2226/dux-virtualkeyboard` | `main` / `integration/desktop` | `8f22b8a` | DMS 插件;`virtualKeyboard` |
+| `KIDult2226/Network-Indicator` | `main` | `874f572f` | 上传、下载分别预留宽度；独立安装 |
+| `KIDult2226/dux-zones` | `master` / `integration/desktop` | `ef1a594a` | DMS 插件 `duxZones` |
+| `KIDult2226/dux-virtualkeyboard` | `main` / `integration/desktop` | `3e0976b4` | DMS 插件 `virtualKeyboard` |
 
 当前 stack 以 [`stacks/desktop.json`](stacks/desktop.json) 为准；上游对齐记录见 [INTEGRATION.md](INTEGRATION.md)。
 
@@ -49,7 +53,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/niri/blob/main/LOCAL_CHANGES.md)
 
-当前集成分支：`integration/desktop` `9c75aef3`（已融合 `hdr-rebase 7a1f4564` + `feat/tablet-ux 4870a183`；HDR Phase 3 + Tablet UX 2A/2B + touch + OpenMorph；Smithay `a77b181c`；`cargo test -p niri --lib` 402 passed）。下面保留历史分支说明。
+`integration/desktop` 已融合 HDR、触摸和 OpenMorph，使用 Smithay `a77b181c`。在此基础上，`ad7cb09e` 明确区分拖动取消与松手，`5b1d316c` 仅在 text-input-v3 编辑状态变化时发出布尔事件。不会在订阅时重放焦点，也不会暴露应用输入内容。下面保留历史分支说明。
 
 ### 目标
 
@@ -81,7 +85,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 验证
 
-- 已构建并安装 `niri-edge-touch-git 26.04.r389.g33077419-1`；当前运行的 `niri --version` 即 `v26.04-389-g33077419`，与 `touch-rebase` 头一致。
+- 旧版验证：曾安装运行 `niri-edge-touch-git 26.04.r389.g33077419-1`；该版本不包含新 IPC。
 - 仓库内 `egl_export_open_origin_sequence` headless 测试覆盖开窗起点、关窗回到原点、Genie bbox 与 morph 矩形（该系列在 r383 验证过；r389 未重跑 headless 套件）。
 - 真实多点触控和 Dux 占位的目视验证仍不完整，见 TODO。
 
@@ -107,7 +111,9 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
-`integration/desktop` / `dux-local`（`c71b3094`，已合并 `upstream/master 283fad488`；含连续 Dock peek 拉出、Dux SSD Matugen 样式、SSD rule 生成器(当前 allowlist 为空)、IPC 事件信号、`duplicate-handlers` + 附加处理器防回归）：
+`integration/desktop` / `dux-local`（`e12843f9`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD）：
+
+- `8a15b083` 提供 `niri-gesture`、内屏自动旋转脚本与可选用户服务；`e12843f9` 从 niri 转发编辑状态，锁屏或连接中断时清除。公共 QML 子模块改为公开 URL。
 
 - AOSP 启动占位与 niri 交接：
   - 壳层启动卡片、Dock/抽屉图标起点、多输出目标矩形、Genie QSB：`1b6d6de55`、`879587b06`、`52d5ede75`、`0122130b`、`7400dd30`、`cc892db1`。
@@ -128,16 +134,22 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 验证
 
-- 当前 stack pin `c71b3094`；本机旧包仍可能显示 `dux-shell-local 2.1.0.r448.g208c0042-1`（PKGBUILD `pkgver` 固定），需要时按 stack 重建安装。
+- `quickshell/tests` 的编辑状态、工作区、SSD、Dock、Fcitx5 转发和重复处理器检查通过；新功能需要同步更新 niri、Dux 与插件。
 - 启动动画的 QML 曲线有独立测试（`quickshell/tests/aosp-curves.test.mjs`、`compositor-animations.test.mjs`）。
 - 真实多 output 点击启动仍未目视验证，见 TODO。
 
 ### TODO
 
 - 多 output 下用真实点击验证启动占位与 niri 交接；合成指针在 niri 多 output 下不可靠。
-- 64 个提交目前集中在 `dux-local`，尚未拆成上游可评审的 PR；启动动画需要和 niri 侧 patch 成对提交。
+- 启动动画仍需和 niri 侧 patch 成对拆分提交上游。
 - 手势设置页与托盘滑动的边界情况（快速连续滑动、弹出层销毁时的手势）继续补测试。
-- `dux-local` 依赖本地 `dux-qml-common`/niri 分支；上游合并后需要改回上游 submodule。
+- 上游合并后再将 `dux-qml-common` gitlink 切回上游版本。
+
+## 软键盘与分区
+
+- [virtualKeyboard](https://github.com/KIDult2226/dux-virtualkeyboard/tree/integration/desktop)：首次进入支持 text-input-v3 的编辑框才自动弹出。自动弹出需要可用的输入法和已完成的设备探测。接入实体键盘收起自动弹出的面板；拔出不会立即弹出。手动呼出始终可用，同一次编辑中手动收起后不会因重复请求再弹。停靠时保留底部空间；悬浮时可拖边缘留白或调整框内部，键盘外的点击仍交给应用。
+- [duxZones](https://github.com/KIDult2226/dux-zones/tree/integration/desktop)：拖动预览随所在屏更新；仅正常松手提交吸附，取消或窗口消失时清理。旧拖动的结束事件不会清掉新拖动。
+- 两个包只安装插件，不修改用户的启用列表。Y900 上仍需实测触摸、笔、外接键盘热插拔、候选栏、震动和转屏方向。
 
 ## dux-files
 
@@ -151,6 +163,8 @@ PR：<https://github.com/duxlabs-dev/dux-files/pull/150>
 让文件浏览器在触摸屏上正确选中/打开/多选/滚动，并让 QML 测试在 CI 里真正跑起来。
 
 ### 已实现
+
+整合分支上的 `fce222a`、`dfbdb002` 增加列表、网格、分栏中触摸和键鼠交替、长按、Flickable 接管的回归测试。它们不在上游 PR 头里。
 
 PR #150（9 个提交，head `deb063a`）：
 
@@ -171,13 +185,12 @@ PR #150（9 个提交，head `deb063a`）：
 
 - 本机运行 `python3 quickshell/tests/run-qml.py`：logic + 18 个 shell fixture 全 PASS，包括 `interactions`；鼠标/触摸选中、拖拽滚动均有 fixture。
 - PR 描述记录同一套 `run-qml.py` 全量通过。
-- 本机安装的是 `dux-files-git 2.1.0.r109.gf8998ba-1`（PR 早期提交）；最终 head `deb063a` 尚未重装，以 PR CI 为准。
-- PR 的 gate/label 检查通过；`test-qml` 工作流在 fork PR 上等待维护者批准/触发（此前的 QML 全量运行通过）。
+- 五个输入相关 QML fixture 共 188 个断言通过。Flickable 抢占测试不等价于真机合成器发出的 `TouchCancel`。
 
 ### TODO
 
 - 先合并 dux-qml-common#81，再让 #150 的 submodule 指向上游提交（当前指向 fork 内提交）。
-- 为 grid 触控多选、长按释放补自动化 fixture。
+- 用真实触摸屏复核合成器取消、笔和鼠标交替操作。
 - 合并后清理 fork 内的 `port/*` 临时分支。
 
 ## dux-qml-common
@@ -216,7 +229,7 @@ PR #81（6 个提交，head `2d14b9c`）：
 ### TODO
 
 - 合并后把 dux-files/dux-shell 的 submodule 升到上游提交。
-- 为 grid 长按多选和长按释放补 fixture，避免只靠逻辑检查。
+- 将整合分支的背景长按与分栏修复回送 #81，再更新 #150 的 gitlink。
 - 检查触摸双指/三指手势与 Flickable 的交互是否有回归。
 
 ## Quickshell
@@ -283,7 +296,9 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 
 ### 已实现
 
-`main`（`29022e7`，包含 `7885112` 功能 + `LOCAL_CHANGES.md`）：
+`main`（`874f572f`）：
+
+- `e262607`、`874f572`：宽度支持跟随文字、最宽值和自定义，上传和下载分别预留空间。
 
 - 下载/上传卡片后新增“进程”卡，数据来自 `NetUsageService` 的 per-socket 统计，取前 8 行。
 - 总计/下载/上传按钮切换 `NetUsageService.sortBy`，点击与方向键共用 `selectItem`。
@@ -306,8 +321,8 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 
 | PR | 状态 | 处理 |
 | --- | --- | --- |
-| `duxlabs-dev/dux-qml-common#81` | open | Claude review 指出 grid 缺 `touchSelection`、触摸一次点击 toggle 两次；已在 `2d14b9c` 修复并回帖 |
-| `duxlabs-dev/dux-files#150` | open | 依赖 #81；已把 submodule 升到 `2d14b9c`（`deb063a`）并回帖，等待 CI/review |
+| [dux-qml-common#81](https://github.com/duxlabs-dev/dux-qml-common/pull/81) | open | `2d14b9c` 修复网格多选与重复 toggle；后续背景长按和分栏问题已在整合分支修复，尚未更新 PR 头 |
+| [dux-files#150](https://github.com/duxlabs-dev/dux-files/pull/150) | open | `deb063a` 仍引用 `2d14b9c`；待 #81，未向上游推送整合分支 |
 | `duxlabs-dev/dux-files#144` | merged | 紧凑窗口保留前进/后退按钮 |
 | `duxlabs-dev/dux-files#108` | merged | tab 标签单行 |
 | `duxlabs-dev/dux-files#107` | merged | 接受从 Ark 拖入 |
@@ -322,7 +337,7 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 
 ## arm64 构建
 
-已提供手动 `build-all.yml`（仅 `workflow_dispatch`，push 不触发）：按 `stacks/desktop.json` 的 pin，一次产出 `niri`、`dux-qt-base-git`、`dux-shell`、`dux-files`、`quickshell-git` 在 `x86_64` 和 `aarch64` 的 `.pkg.tar.zst`。x86 用 `archlinux:base`，arm64 用 Arch Linux ARM rootfs。旧的 `build-arm64.yml` 保留为单架构/upstream 构建。**尚未运行**，用法与限制见 [BUILD-ARM64.md](BUILD-ARM64.md)。
+`build-all.yml` 仅手动触发，使用 [desktop stack](stacks/desktop.json) 构建 7 个包 × 两种架构。首次五包构建 [48535128190](https://github.com/KIDult2226/desktop-env-forks/actions/runs/48535128190) 未全部通过。新版 ARM 镜像验签、包格式和依赖已调整，尚未重跑；见 [BUILD-ARM64.md](BUILD-ARM64.md)。
 
 ## 复现
 
@@ -333,6 +348,9 @@ git clone -b integration/desktop https://github.com/KIDult2226/niri.git
 git clone -b integration/desktop https://github.com/KIDult2226/DankMaterialShell.git
 git clone -b integration/desktop https://github.com/KIDult2226/dux-files.git
 git clone -b integration/desktop https://github.com/KIDult2226/dux-qml-common.git
+git clone -b integration/desktop https://github.com/KIDult2226/dux-zones.git
+git clone -b integration/desktop https://github.com/KIDult2226/dux-virtualkeyboard.git
+git clone -b master              https://github.com/duxlabs-dev/dux-qt-base.git
 git clone -b master              https://github.com/quickshell-mirror/quickshell.git
 git clone https://github.com/KIDult2226/Network-Indicator.git
 

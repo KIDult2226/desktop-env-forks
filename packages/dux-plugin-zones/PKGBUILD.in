@@ -1,12 +1,12 @@
 # Maintainer: KIDult2226
 pkgname=dux-plugin-zones
 pkgver=0.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Zone/layout plugin for Dux Shell (DMS)'
 arch=(x86_64 aarch64)
 url='https://github.com/KIDult2226/dux-zones'
-license=(GPL-3.0-only)
-depends=(quickshell bash)
+license=(GPL-3.0-or-later)
+depends=(dms-shell niri bash)
 makedepends=(git)
 source=("dux-plugin-zones::git+@SRC_URL@#@SRC_KIND@=@SRC_REF@")
 sha256sums=('SKIP')
@@ -23,8 +23,8 @@ pkgver() {
 }
 
 package() {
-    install -d "$pkgdir/etc/xdg/quickshell/dms-plugins/duxZones"
-    cp -a "$srcdir/dux-plugin-zones/." \
-        "$pkgdir/etc/xdg/quickshell/dms-plugins/duxZones/"
-    rm -rf "$pkgdir/etc/xdg/quickshell/dms-plugins/duxZones/.git"
+    cd "$srcdir/dux-plugin-zones"
+    local dest="$pkgdir/etc/xdg/quickshell/dms-plugins/duxZones"
+    install -Dm644 -t "$dest" plugin.json *.qml *.js
+    install -Dm644 -t "$dest/translations" translations/*.json
 }

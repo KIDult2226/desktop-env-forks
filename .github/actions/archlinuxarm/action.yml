@@ -1,0 +1,49 @@
+name: Arch Linux ARM build image
+description: Verify the official signed aarch64 rootfs before importing it, including cache hits.
+runs:
+  using: composite
+  steps:
+    - name: Resolve signed rootfs
+      id: release
+      shell: bash
+      run: |
+        set -euo pipefail
+        # The official os.archlinuxarm.org redirector is HTTP-only. Use a TLS mirror.
+        url=https://mirrors.tuna.tsinghua.edu.cn/archlinuxarm/os/ArchLinuxARM-aarch64-latest.tar.gz
+        archive="$RUNNER_TEMP/ArchLinuxARM-aarch64-latest.tar.gz"
+        curl --proto '=https' -fsSL --retry 3 -o "$archive.sig" "$url.sig"
+        echo "url=$url" >> "$GITHUB_OUTPUT"
+        echo "archive=$archive" >> "$GITHUB_OUTPUT"
+        echo "signature=$(sha256sum "$archive.sig" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v4
+      id: cache
+      with:
+        path: ${{ steps.release.outputs.archive }}
+        key: alarm-aarch64-${{ steps.release.outputs.signature }}
+    - name: Authenticate Arch Linux ARM rootfs
+      shell: bash
+      env:
+        ARCHIVE: ${{ steps.release.outputs.archive }}
+        URL: ${{ steps.release.outputs.url }}
+        CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
+      run: |
+        set -euo pipefail
+        # Arch Linux ARM Build System: 68B3537F39A313B3E574D06777193F152BDBE6A6
+        keyring="$RUNNER_TEMP/archlinuxarm.gpg"
+        curl --proto '=https' -fsSL --retry 3 -o "$keyring.asc" \
+          https://raw.githubusercontent.com/archlinuxarm/PKGBUILDs/ae2857c9688a4bf41b0e26358aeb3ee096baee66/core/archlinuxarm-keyring/archlinuxarm.gpg
+        echo "6ce771e853f04a38a5b533cb33e61f877b9b06b58b6db051eb8a15d737a2332f  $keyring.asc" | sha256sum --check
+        # Despite its .gpg suffix, the upstream key is ASCII-armored.
+        gpg --batch --dearmor < "$keyring.asc" > "$keyring"
+        if [[ $CACHE_HIT != true ]]; then
+          curl --proto '=https' -fsSL --retry 3 -o "$ARCHIVE" "$URL"
+        fi
+        gpgv --keyring "$keyring" "$ARCHIVE.sig" "$ARCHIVE"
+    - name: Import verified build image
+      shell: bash
+      env:
+        ARCHIVE: ${{ steps.release.outputs.archive }}
+      run: |
+        set -euo pipefail
+        docker import "$ARCHIVE" archlinuxarm:latest
+        test "$(docker run --rm archlinuxarm:latest uname -m)" = aarch64

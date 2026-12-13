@@ -2,17 +2,11 @@
 
 ## 状态
 
-构建脚本和 matrix workflow 已搭好，**尚未在 GitHub 上运行过**。workflow 只有 `workflow_dispatch`，push 不会触发。
-
-当前 baseline 由 `stacks/desktop.json` 固定（niri `9c75aef3` / Smithay `a77b181c`、Dux `c71b3094`、dfiles `16656dc8`、qml-common `1dbab09f`、qtbase `5045e5a8`、Quickshell `9b0f339b`）。本地 x86 版本编译通过、确认要跑 arm64 后，再手动触发：
-
-```bash
-gh workflow run build-all.yml -f stack=desktop -f arch=both
-```
+仅允许 `workflow_dispatch`，推送不启动构建。[首次五包运行 48535128190](https://github.com/KIDult2226/desktop-env-forks/actions/runs/48535128190) 中，x86_64 的 niri、Dux、Files 成功；两个 Qt 项目缺 `cpptrace`，ARM 镜像下载在 TLS 阶段失败。已补依赖并改用签名校验的 HTTPS 镜像。修复后的七包矩阵未在 GitHub 重跑。
 
 ## 集成 stack 一次构建
 
-`stacks/desktop.json` 固定 Smithay/niri/Dux/dfiles/qml-common/dux-qt-base/Quickshell 的 commit。一次手动 run：
+以 [`stacks/desktop.json`](stacks/desktop.json) 为准。Smithay 是 niri 的 Cargo 依赖，公共 QML 随 Dux 与 Files 打包，不单独产包。先验证本地 x86_64，只有得到明确许可后才手动执行：
 
 ```bash
 gh workflow run build-all.yml -f stack=desktop -f arch=both
@@ -28,26 +22,31 @@ gh workflow run build-all.yml -f stack=desktop -f arch=both
 | --- | --- | --- |
 | niri | `niri` | 常规 Wayland 依赖 |
 | dux-qt-base | `dux-qt-base-git` | Qt6、Wayland |
-| dux-shell | `dux-shell` | `quickshell`、`accountsservice` |
-| dux-files | `dux-files` | `dux-qt-base-git`、`qt6-declarative` |
+| dux-shell | `dux-shell` | `libdux-qt-base.so`、`qt6-declarative`、`accountsservice`，提供 `dms-shell` |
+| dux-files | `dux-files` | `libdux-qt-base.so`、`qt6-declarative` |
 | quickshell | `quickshell-git` | Qt6、Wayland |
+| dux-plugin-zones | `dux-plugin-zones` | `dms-shell`、`niri`、`bash` |
+| dux-plugin-virtualkeyboard | `dux-plugin-virtualkeyboard` | `dms-shell`、`systemd`、`fcitx5`；`ydotool` 仅作旧版后备 |
 
-建议安装顺序：`niri`、`dux-qt-base-git`、`quickshell-git`、`dux-shell`、`dux-files`。
+每个包单独上传；`desktop-stack-bundle` 还提供 `desktop-stack-<arch>.tar.gz`，包含 `stack.json`、各架构包目录和 `SHA256SUMS`。解压后先在根目录执行 `sha256sum -c SHA256SUMS`。按架构选取包，不要跨架构混装。校验和用于检测损坏，不是发布签名。
 
-每个包单独上传 artifact；`bundle` job 会把本次矩阵的所有包汇总成 `desktop-stack-bundle`（`desktop-stack-<arch>.tar.gz`）。
+先安装 niri 和 `dux-qt-base-git`，再装 Dux、Files 与两个插件。Dux、Files 都使用 `dux-qt-base-git` 提供的共享库，独立 `quickshell-git` 不替代它。插件安装到 `/etc/xdg/quickshell/dms-plugins/{duxZones,virtualKeyboard}/`，从 Dux 启用；已有同 ID 用户副本时先检查加载路径。
+
+在 Dux 触摸手势设置中按需启用转屏。需要 `iio-sensor-proxy`、`jq` 与 niri 会话中的 `niri-rotate.service`。只有唯一活动内屏才会旋转；有多块内屏时用服务环境变量 `NIRI_ROTATE_OUTPUT` 指定，`NIRI_ROTATE_OFFSET` 只接受 0/90/180/270。安装不会替用户启动服务。
 
 ## 工作方式
 
 - runner：x86_64 用 `ubuntu-24.04` + `archlinux:base`；aarch64 用 `ubuntu-24.04-arm` + Arch Linux ARM rootfs。
 - 两者都在 Arch 容器内用 `makepkg` 构建，产物链接 Arch 的库，而不是 Ubuntu 的库。
-- 每个 matrix 项独立下载/缓存 rootfs、安装该项目的构建依赖、`makepkg --nodeps --cleanbuild --nocheck`，只上传包。
-- `--nodeps` 是有意的：运行时依赖写进包元数据，但 CI 不安装 AUR 包（例如 `dgop`、`quickshell`）；构建依赖由 `packages/<name>/deps` 显式安装。
+- ARM 构建先获取官方分离签名，按签名哈希缓存 rootfs，每次都用固定版本、校验 SHA-256 的 Arch Linux ARM 密钥验签。验签成功后才导入 Docker。两个架构统一输出 `.pkg.tar.zst`。
+- `makepkg --nodeps --cleanbuild --nocheck` 不在构建容器安装其他矩阵包；构建依赖由 `packages/<name>/deps` 显式安装，运行时依赖写到包元数据。
 
 ## 目录
 
 ```
 .github/workflows/build-all.yml     手动触发的 stack matrix workflow
 .github/workflows/build-arm64.yml   旧版单架构 workflow
+.github/actions/archlinuxarm/       两个工作流共用的镜像验签与导入步骤
 stacks/desktop.json                 集成基线 commit pins
 build/manifest.json                 upstream/local 的 repo+ref 映射
 build/matrix.py                     生成 matrix JSON
@@ -57,6 +56,8 @@ packages/dux-qt-base/PKGBUILD.in
 packages/dux-shell/PKGBUILD.in
 packages/dux-files/PKGBUILD.in
 packages/quickshell/PKGBUILD.in
+packages/dux-plugin-zones/PKGBUILD.in
+packages/dux-plugin-virtualkeyboard/PKGBUILD.in
 packages/*/deps                     每个项目的构建依赖
 ```
 
@@ -64,7 +65,7 @@ PKGBUILD 里的 `@SRC_URL@`、`@SRC_REF@`、`@SRC_KIND@`、`@QML_URL@`、`@QML_C
 
 ## 切换到本地改动
 
-`build/manifest.json` 已包含两套来源：
+旧 `build-arm64.yml` 使用 `build/manifest.json` 的两套来源，仅覆盖五个基础包。要包含插件和固定提交，使用 `build-all.yml`。
 
 - `upstream`：`niri-wm/niri` main、`duxlabs-dev/dux-shell` master 等。
 - `local`：`KIDult2226/niri`/`dux-files`/`dux-qml-common` 的 `integration/desktop`、`KIDult2226/DankMaterialShell` `integration/desktop`；Quickshell 的 `local` 也指 `quickshell-mirror/quickshell:master`。
@@ -73,8 +74,7 @@ PKGBUILD 里的 `@SRC_URL@`、`@SRC_REF@`、`@SRC_KIND@`、`@QML_URL@`、`@QML_C
 
 ## 已知限制
 
-- **尚未运行**：第一次运行可能需要调整 Arch ARM 包名、Qt6 版本或 submodule 行为。
-- `dux-shell`/`dux-files` 的运行时依赖（`quickshell`、`dux-qt-base`、`dgop`）不会在构建阶段安装；只保证编译通过和包元数据正确。
-- Quickshell/dux-qt-base 必须针对目标 Qt 版本重建；用 CachyOS 当前 Qt6 版本对应的 Arch ARM 包。
-- 14 GB 磁盘对 Qt6 + Rust 全量构建偏紧；workflow 已清理 pacman 缓存，但首次跑仍需观察。
+- ARM 的 Docker 导入、镜像内完整编译、打包上传及目标板运行仍需验证。桌面包不提供 Y900 内核、固件、设备树或 Android 容器。
+- Quickshell 和 dux-qt-base 必须针对目标架构的 Qt 版本构建；Dux、Files 与插件也需在该运行时实测。
+- 14 GB 磁盘对 Qt6 + Rust 全量构建偏紧；workflow 已清理 pacman 缓存，仍需观察。
 - 没有自动发布 Release；需要时在 workflow 里加 `gh release upload`，或手动下载 artifact。

@@ -1,6 +1,6 @@
 {
   "name": "desktop",
-  "description": "niri HDR/touch/launch + Dux ICC/tray/launch + dfiles touch + upstream Quickshell",
+  "description": "One desktop for touch and keyboard: niri HDR, Dux Shell, Files, Zones and virtual keyboard",
   "components": {
     "smithay": {
       "repo": "KIDult2226/smithay",
@@ -11,13 +11,13 @@
     "niri": {
       "repo": "KIDult2226/niri",
       "ref": "integration/desktop",
-      "commit": "9c75aef3af2b23bf6750b5aeaee93ae043933c62",
+      "commit": "5b1d316c8920d421613733a19dba3548e2c6994c",
       "package": "niri"
     },
     "dux-shell": {
       "repo": "KIDult2226/DankMaterialShell",
       "ref": "integration/desktop",
-      "commit": "c71b30945d3119c7670df2834799b53d4fd0f8db",
+      "commit": "e12843f906069313d00cbb62f53380cc64dd306c",
       "package": "dux-shell"
     },
     "dux-qml-common": {
@@ -29,7 +29,7 @@
     "dux-files": {
       "repo": "KIDult2226/dux-files",
       "ref": "integration/desktop",
-      "commit": "16656dc84920778d7fb2d933697d4e095655bd72",
+      "commit": "dfbdb002cfa3c9c24318cc0e1da4679049d893d0",
       "package": "dux-files"
     },
     "dux-qt-base": {
@@ -47,13 +47,13 @@
     "dux-plugin-zones": {
       "repo": "KIDult2226/dux-zones",
       "ref": "integration/desktop",
-      "commit": "3791b547b751a517caf2de0dc29ba3a603b954e7",
+      "commit": "ef1a594ac52563af3337007ccca407123b03cfd2",
       "package": "dux-plugin-zones"
     },
     "dux-plugin-virtualkeyboard": {
       "repo": "KIDult2226/dux-virtualkeyboard",
       "ref": "integration/desktop",
-      "commit": "8f22b8ad522b1438614ac5f5265d84612ed95f51",
+      "commit": "3e0976b4d42c415e1766e891c766702cf201fce5",
       "package": "dux-plugin-virtualkeyboard"
     }
   }
