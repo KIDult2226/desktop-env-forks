@@ -29,8 +29,8 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 | 组件 | 仓库 | 分支 | commit | 说明 |
 | --- | --- | --- | --- | --- |
 | Smithay HDR | `KIDult2226/smithay` | `integration/desktop` | `a77b181c6f855bf9503488ea7647e82ab196a265` | 已同步 Smithay `18f064c3`；`cargo test` 95 passed |
-| niri | `KIDult2226/niri` | `integration/desktop` | `5b1d316c8920d421613733a19dba3548e2c6994c` | 继承 HDR 与触摸整合版；拖动流增加 cancel，text-input-v3 激活只报布尔状态 |
-| Dux Shell | `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `e12843f906069313d00cbb62f53380cc64dd306c` | 合并 `upstream/master 283fad488`；转发编辑状态、内屏旋转、手势脚本、公开子模块；qml `1dbab09f`、qtbase `5045e5a8` |
+| niri | `KIDult2226/niri` | `integration/desktop` | `545cd9ecadb86671289ba373cd1a52baf118dfba` | HDR、触摸、拖动取消、编辑状态与按输出旋转动画 |
+| Dux Shell | `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `881ee46bf8c496d466ea31514e2ac26ac4b3efd3` | 基于 `upstream/master 283fad488`；编辑状态转发、手势、转屏防抖与减少动态效果；qml `1dbab09f`、qtbase `5045e5a8` |
 | dux-qml-common | `KIDult2226/dux-qml-common` | `integration/desktop` | `1dbab09f810bad1db9d861a79e205aaf0fb1ca28` | 合并 `duxlabs-dev/dux-qml-common:master 91d45a6`；保留 `2d14b9c` 为祖先；59 passed |
 | dux-files | `KIDult2226/dux-files` | `integration/desktop` | `dfbdb002cfa3c9c24318cc0e1da4679049d893d0` | 基于 `upstream/master 7668f1d`；混用与取消回归，`pr/touch-scroll` 仍为 `deb063a` |
 | dux-qt-base | `duxlabs-dev/dux-qt-base` | `master` | `5045e5a8ee53384369b27058ae8e10f7836376bd` | Dux 与 Files 的 `libdux-qt-base.so` 提供者 |
@@ -57,6 +57,12 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 - 物理键盘只影响自动弹出，不切换桌面布局，不禁用触摸或手动呼出。普通窗口聚焦不算编辑。未使用该协议的应用不能保证自动唤起。
 - 在隔离的 x86_64 Wayland 会话中，用 GTK 4 输入框、Fcitx5、niri 和 Dux 验证首次弹出与失焦收起。悬浮键盘由独立输入区域接收拖动，拖动后按键仍写入 GTK，区域外的按钮仍可点击；不是 Y900 实机验收。
 - Files 的五个 QML fixture 覆盖列表、网格、分栏切换以及 Flickable 接管；硬件触控取消、多屏拖放与触笔仍要在设备上复核。
+
+### 转屏验收
+
+- Dux 只在用户开启自动旋转后监听方向。niri 在输出变换时绘制过渡，不依赖平板模式；手动改变方向也走同一路径。打开“减少动态效果”不关闭方向检测。
+- 隔离会话验证了 `reduceMotion` 开关、生成的 KDL 和横竖屏实际画面。EGL 回读覆盖 90°、180°、270°、反转、外屏输入不干扰、锁屏与录屏遮挡。未验证 Y900 真机刷新率、HDR 面板和旋转中的笔触落点。
+- Y900 启动后先核验传感器服务、安装矩阵和四个方向，再开启自动转屏。检查旋转前后触摸和笔坐标、虚拟键盘避让及外接显示器保持原方向。没有稳定方向读数时保持关闭。
 
 ### 参考实现与取舍
 

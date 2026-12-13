@@ -10,7 +10,7 @@
 
 | 项目 | 上游 | Fork / 分支 | 主题 | 状态 |
 | --- | --- | --- | --- | --- |
-| niri | `niri-wm/niri` | `KIDult2226/niri:integration/desktop` | HDR、手势、OpenMorph、拖动与编辑焦点事件 | 已推送，安装版可能较旧 |
+| niri | `niri-wm/niri` | `KIDult2226/niri:integration/desktop` | HDR、手势、OpenMorph、整屏旋转、拖动与编辑焦点事件 | 已推送，安装版可能较旧 |
 | Dux Shell | `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell:integration/desktop` | Dock、托盘、触控、转屏、输入事件转发 | 已推送，安装版可能较旧 |
 | Dux Zones | 独立插件 | `KIDult2226/dux-zones:integration/desktop` | 拖动分区、跨屏与取消 | 纳入 stack |
 | 虚拟键盘 | `sitolam/dux-plugins` | `KIDult2226/dux-virtualkeyboard:integration/desktop` | 分离键盘、Fcitx5、实体键盘检测 | 纳入 stack |
@@ -28,9 +28,9 @@
 | 仓库 | 分支 | 提交 | 说明 |
 | --- | --- | --- | --- |
 | `KIDult2226/smithay` | `integration/desktop` | `a77b181c` | niri HDR 依赖，已同步 Smithay `18f064c3` |
-| `KIDult2226/niri` | `integration/desktop` | `5b1d316c` | 基于 HDR、触摸和动画整合版；新增编辑焦点与拖动结束语义 |
+| `KIDult2226/niri` | `integration/desktop` | `545cd9ec` | 整屏旋转可中途转向，截图和录屏不复用转屏快照 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
-| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `e12843f9` | 编辑状态转发与内屏自动旋转 |
+| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `881ee46b` | 编辑状态转发、内屏方向防抖、减少动态效果 |
 | `KIDult2226/dux-files` | `integration/desktop` | `dfbdb002` | 加入同视图输入混用和拖动接管回归 |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
 | `KIDult2226/dux-qml-common` | `integration/desktop` | `1dbab09f` | 合并 `upstream/master 91d45a6` |
@@ -61,6 +61,8 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
+`integration/desktop`（`545cd9ec`）：方向改变时，窗口、顶栏和软键盘沿同一个矩形旋转，默认 380 ms。回转从当前画面接续，不再缩进第二层画框。鼠标按下、触摸或落笔会立即结束所在屏的过渡。其余屏不跟着转。
+
 `niri-local`（`fc306534`，2026-11-06）：
 
 - 原生窗口最小化：`b61ac603`，测试与文档 `164707c2`、`f8a0413c`。
@@ -85,6 +87,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 验证
 
+- 在 x86_64 隔离 Wayland 会话中用真实 Dux、GTK 4 窗口和虚拟键盘采集横竖往返 74 帧。EGL 测试另覆盖 180°、中途反转、分数缩放、锁屏、捕获隔离及关闭动效。没有用 Y900 的传感器或面板做这次验证。
 - 旧版验证：曾安装运行 `niri-edge-touch-git 26.04.r389.g33077419-1`；该版本不包含新 IPC。
 - 仓库内 `egl_export_open_origin_sequence` headless 测试覆盖开窗起点、关窗回到原点、Genie bbox 与 morph 矩形（该系列在 r383 验证过；r389 未重跑 headless 套件）。
 - 真实多点触控和 Dux 占位的目视验证仍不完整，见 TODO。
@@ -111,9 +114,10 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
-`integration/desktop` / `dux-local`（`e12843f9`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD）：
+`integration/desktop` / `dux-local`（`881ee46b`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD）：
 
 - `8a15b083` 提供 `niri-gesture`、内屏自动旋转脚本与可选用户服务；`e12843f9` 从 niri 转发编辑状态，锁屏或连接中断时清除。公共 QML 子模块改为公开 URL。
+- `881ee46b` 合并 100 ms 内的连续方向变化，忽略未变化的方向。开启“减少动态效果”时，支持 `screen-rotation` 的 niri 直接切换方向，旧版不写未知配置。启用条件见 [构建与安装](BUILD-ARM64.md#产物)。
 
 - AOSP 启动占位与 niri 交接：
   - 壳层启动卡片、Dock/抽屉图标起点、多输出目标矩形、Genie QSB：`1b6d6de55`、`879587b06`、`52d5ede75`、`0122130b`、`7400dd30`、`cc892db1`。

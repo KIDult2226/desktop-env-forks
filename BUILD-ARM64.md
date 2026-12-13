@@ -34,6 +34,8 @@ gh workflow run build-all.yml -f stack=desktop -f arch=both
 
 在 Dux 触摸手势设置中按需启用转屏。需要 `iio-sensor-proxy`、`jq` 与 niri 会话中的 `niri-rotate.service`。只有唯一活动内屏才会旋转；有多块内屏时用服务环境变量 `NIRI_ROTATE_OUTPUT` 指定，`NIRI_ROTATE_OFFSET` 只接受 0/90/180/270。安装不会替用户启动服务。
 
+转屏动画由配套的 niri 绘制，默认 380 ms。Dux 的“减少动态效果”只取消过渡，不锁定方向；单独配置 niri 时可用 `animations { screen-rotation { off; }; }`。使用旧版 niri 时不要手工添加该节点。Y900 需先确认 `monitor-sensor --accel` 能在四个方向稳定输出正确读数，不能直接套用其他设备的偏移量。
+
 ## 工作方式
 
 - runner：x86_64 用 `ubuntu-24.04` + `archlinux:base`；aarch64 用 `ubuntu-24.04-arm` + Arch Linux ARM rootfs。
