@@ -20,17 +20,17 @@ gh workflow run build-all.yml -f stack=desktop -f arch=both
 
 | 项目 | 包名 | 运行时依赖 |
 | --- | --- | --- |
-| niri | `niri` | 常规 Wayland 依赖 |
+| niri | `niri-dux-touch` | 提供 `niri`，含触摸、HDR、旋转动画 |
 | dux-qt-base | `dux-qt-base-git` | Qt6、Wayland |
-| dux-shell | `dux-shell` | `libdux-qt-base.so`、`qt6-declarative`、`accountsservice`，提供 `dms-shell` |
-| dux-files | `dux-files` | `libdux-qt-base.so`、`qt6-declarative` |
+| dux-shell | `dux-shell-touch` | `libdux-qt-base.so`、`qt6-declarative`、`accountsservice`、`dgop`，提供 `dux-shell` 和 `dms-shell` |
+| dux-files | `dux-files-touch` | `libdux-qt-base.so`、`qt6-declarative`，提供 `dux-files` 和 `dfiles` |
 | quickshell | `quickshell-git` | Qt6、Wayland |
 | dux-plugin-zones | `dux-plugin-zones` | `dms-shell`、`niri`、`bash` |
 | dux-plugin-virtualkeyboard | `dux-plugin-virtualkeyboard` | `dms-shell`、`systemd`、`fcitx5`；`ydotool` 仅作旧版后备 |
 
 每个包单独上传；`desktop-stack-bundle` 还提供 `desktop-stack-<arch>.tar.gz`，包含 `stack.json`、各架构包目录和 `SHA256SUMS`。解压后先在根目录执行 `sha256sum -c SHA256SUMS`。按架构选取包，不要跨架构混装。校验和用于检测损坏，不是发布签名。
 
-先安装 niri 和 `dux-qt-base-git`，再装 Dux、Files 与两个插件。Dux、Files 都使用 `dux-qt-base-git` 提供的共享库，独立 `quickshell-git` 不替代它。插件安装到 `/etc/xdg/quickshell/dms-plugins/{duxZones,virtualKeyboard}/`，从 Dux 启用；已有同 ID 用户副本时先检查加载路径。
+集成包使用不同于发行版的名称，避免 `pacman -Syu` 把定制版替换成上游版。程序命令仍是 `niri`、`dms`、`dfiles`。联网并核对校验文件后，一次性把同一目录的七个包交给 `pacman -U`，让它在同一事务内处理依赖和冲突。遇到移除其他软件或阻断依赖的提示先停下核对，不要强制覆盖。Dux、Files 使用 `dux-qt-base-git` 提供的 LGPL 共享库，独立 `quickshell-git` 不替代它。插件安装到 `/etc/xdg/quickshell/dms-plugins/{duxZones,virtualKeyboard}/`，从 Dux 启用；已有同 ID 用户副本时先检查加载路径。
 
 在 Dux 触摸手势设置中按需启用转屏。需要 `iio-sensor-proxy`、`jq` 与 niri 会话中的 `niri-rotate.service`。只有唯一活动内屏才会旋转；有多块内屏时用服务环境变量 `NIRI_ROTATE_OUTPUT` 指定，`NIRI_ROTATE_OFFSET` 只接受 0/90/180/270。安装不会替用户启动服务。
 

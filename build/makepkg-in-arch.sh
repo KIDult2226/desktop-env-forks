@@ -38,6 +38,11 @@ chown -R builder:builder "$WORK"
 trap 'chown -R "$HOST_UID:$HOST_GID" "$WORK" 2>/dev/null || true' EXIT
 
 # The rootfs is fresh; initialize the keyring and install build deps.
+if [[ $KEYRING == archlinuxarm ]]; then
+  # The default redirector is plain HTTP. Keep package signature checks enabled.
+  printf '%s\n' 'Server = https://mirrors.ustc.edu.cn/archlinuxarm/$arch/$repo' \
+    'Server = https://mirrors.tuna.tsinghua.edu.cn/archlinuxarm/$arch/$repo' > /etc/pacman.d/mirrorlist
+fi
 pacman-key --init
 pacman-key --populate "$KEYRING"
 # shellcheck disable=SC2086
@@ -54,6 +59,7 @@ su builder -s /bin/bash -c "
   export PKGEXT='.pkg.tar.zst'
   export SRCDEST='$WORK/cache/src'
   export BUILDDIR='$WORK/cache/build/$PROJECT'
+  export CMAKE_BUILD_PARALLEL_LEVEL=3
   makepkg --nodeps --noconfirm --cleanbuild --nocheck
 "
 

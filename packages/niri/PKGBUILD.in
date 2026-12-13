@@ -1,9 +1,9 @@
 # Maintainer: KIDult2226
-# Built by desktop-env-forks/build-arm64.yml
+# Give the integrated fork its own identity so pacman cannot upgrade it to stock niri.
 pkgname=niri
 pkgver=0.0.0
 pkgrel=1
-pkgdesc='Niri compositor (aarch64 build)'
+pkgdesc='Scrollable tiling Wayland compositor'
 arch=(x86_64 aarch64)
 url='https://github.com/niri-wm/niri'
 license=(GPL-3.0-or-later)
@@ -17,12 +17,22 @@ optdepends=('pipewire: screen casting'
             'polkit-gnome: graphical privilege prompts')
 provides=(niri)
 conflicts=(niri-git niri-bin niri-shorin-fork-git)
+if [[ '@SRC_URL@' == https://github.com/KIDult2226/* ]]; then
+  pkgname=niri-dux-touch
+  pkgdesc='Niri with Dux touch gestures, HDR and rotation transitions'
+  url='https://github.com/KIDult2226/niri'
+  conflicts+=(niri niri-edge-git niri-edge-touch-git)
+fi
 options=(!debug !lto !strip)
 source=("niri::git+@SRC_URL@#@SRC_KIND@=@SRC_REF@")
 sha256sums=('SKIP')
 
 pkgver() {
   cd "$srcdir/niri"
+  if [[ $pkgname == niri-dux-touch ]]; then
+    printf '26.04.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+    return
+  fi
   local v
   v="$(git describe --long --tags --abbrev=8 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')" || true
   if [ -n "$v" ]; then

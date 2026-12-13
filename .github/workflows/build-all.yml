@@ -50,6 +50,8 @@ jobs:
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Prepare Arch Linux ARM rootfs
         if: matrix.arch == 'aarch64'
@@ -119,7 +121,10 @@ jobs:
           for dir in artifacts/package-*; do
             arch=${dir##*-}
             mkdir -p "bundle/$arch"
-            mv "$dir"/*-"$arch".pkg.tar.zst "bundle/$arch/"
+            shopt -s nullglob
+            packages=("$dir"/*-"$arch".pkg.tar.zst)
+            [[ ${#packages[@]} == 1 ]]
+            mv "${packages[0]}" "bundle/$arch/"
           done
           (cd bundle && sha256sum stack.json */*.pkg.tar.zst > SHA256SUMS)
           tar -czf "desktop-stack-$ARCH.tar.gz" -C bundle .

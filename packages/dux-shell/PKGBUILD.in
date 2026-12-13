@@ -1,15 +1,22 @@
 # Maintainer: KIDult2226
-# Built by desktop-env-forks/build-arm64.yml
 pkgname=dux-shell
 pkgver=0.0.0
 pkgrel=2
-pkgdesc='Dux Shell for Wayland compositors (aarch64 build)'
+pkgdesc='Dux Shell for Wayland compositors'
 arch=(x86_64 aarch64)
 url='https://github.com/duxlabs-dev/dux-shell'
 license=(MIT)
 provides=(dms-shell)
 conflicts=(dms-shell dms-shell-git dms-shell-niri dms-shell-custom-git)
-depends=(libdux-qt-base.so qt6-declarative accountsservice)
+if [[ '@SRC_URL@' == https://github.com/KIDult2226/* ]]; then
+  pkgname=dux-shell-touch
+  pkgdesc='Dux Shell with niri touch, dock and rotation integration'
+  url='https://github.com/KIDult2226/DankMaterialShell'
+  provides+=(dux-shell dms-shell-compositor)
+  conflicts+=(dux-shell dux-shell-git dux-shell-bin dux-shell-local)
+fi
+options=(!debug)
+depends=(libdux-qt-base.so qt6-declarative accountsservice dgop)
 makedepends=(git go make gcc)
 optdepends=('cava: Audio visualizer'
             'matugen: Dynamic wallpaper-based theming'
@@ -26,6 +33,10 @@ sha256sums=('SKIP')
 pkgver() {
   cd "$srcdir/dux-shell"
   local v
+  if [[ $pkgname == dux-shell-touch ]]; then
+    printf '2.1.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+    return
+  fi
   v="$(git describe --long --tags --abbrev=8 --match='v*' 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')" || true
   if [ -n "$v" ]; then
     printf '%s' "$v"
@@ -76,6 +87,7 @@ package() {
     install -Dm0644 -t "$pkgdir/usr/lib/systemd/user/" assets/systemd/niri-rotate.service
   fi
   install -Dm0644 -t "$pkgdir/usr/share/doc/$pkgname/" README.md
+  install -Dm0644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE
   install -Dm0644 assets/systemd/dms.service "$pkgdir/usr/lib/systemd/user/dms.service"
   install -Dm0644 assets/dms-open.desktop "$pkgdir/usr/share/applications/dms-open.desktop"
   install -Dm0644 assets/dev.duxlabs.shell.desktop "$pkgdir/usr/share/applications/dev.duxlabs.shell.desktop"
