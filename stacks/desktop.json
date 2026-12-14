@@ -11,25 +11,25 @@
     "niri": {
       "repo": "KIDult2226/niri",
       "ref": "integration/desktop",
-      "commit": "4e8da863ff329993dfedfd7c9a9be5c095d86d54",
+      "commit": "3c0eec7b81e6107a968df88346443e6217b1879f",
       "package": "niri"
     },
     "dux-shell": {
       "repo": "KIDult2226/DankMaterialShell",
       "ref": "integration/desktop",
-      "commit": "761aa97e8d9e60e6f00a83538e23f6de0d2fb7f6",
+      "commit": "018a8edb4070cf7174969fc2f91862cdddd0341d",
       "package": "dux-shell"
     },
     "dux-qml-common": {
       "repo": "KIDult2226/dux-qml-common",
       "ref": "integration/desktop",
-      "commit": "1dbab09f810bad1db9d861a79e205aaf0fb1ca28",
+      "commit": "15bd0f474e1327b32df2990931d3b41f85f62e2f",
       "package": null
     },
     "dux-files": {
       "repo": "KIDult2226/dux-files",
       "ref": "integration/desktop",
-      "commit": "dfbdb002cfa3c9c24318cc0e1da4679049d893d0",
+      "commit": "9c5087d3c5161aff9332e53e7c9387e3c0f7234b",
       "package": "dux-files"
     },
     "dux-qt-base": {
@@ -53,7 +53,7 @@
     "dux-plugin-virtualkeyboard": {
       "repo": "KIDult2226/dux-virtualkeyboard",
       "ref": "integration/desktop",
-      "commit": "1718317f8b32d1630f0831c0bc7dc24bde07378f",
+      "commit": "0b59d43e87eae20cb1525b336c280ef29fea1e4e",
       "package": "dux-plugin-virtualkeyboard"
     }
   }

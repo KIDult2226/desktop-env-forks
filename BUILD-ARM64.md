@@ -8,6 +8,8 @@
 
 `761aa97e` 起，Dux 包包含 Dock 轻触与长按分流、连续启动时的卡片交接。请与同一 stack 的 niri 配套使用；历史产物不包含这些改动。
 
+软键盘的 Fcitx5 选词和翻页从 Dux `bf7f0f6d` 与 virtualKeyboard `0b59d43e` 起可用。安装后在插件设置里按需开启“自动弹出时停靠底部”和“用 Shift 切换中英文”；两项默认关闭，不改变已有悬浮偏好。
+
 历史故障：[48535128190](https://github.com/KIDult2226/desktop-env-forks/actions/runs/48535128190) 缺 `cpptrace`、ARM rootfs 下载 TLS 失败；[49077636604](https://github.com/KIDult2226/desktop-env-forks/actions/runs/49077636604) 缺 `jemalloc`、ARM pacman 下载沙箱无法启用 Landlock。这两次都没有完整的双架构总包。
 
 ## 集成 stack 一次构建
@@ -41,6 +43,10 @@ gh workflow run build-all.yml -f stack=desktop -f arch=both
 在 Dux 触摸手势设置中按需启用转屏。需要 `iio-sensor-proxy`、`jq` 与 niri 会话中的 `niri-rotate.service`。只有唯一活动内屏才会旋转；有多块内屏时用服务环境变量 `NIRI_ROTATE_OUTPUT` 指定，`NIRI_ROTATE_OFFSET` 只接受 0/90/180/270。安装不会替用户启动服务。
 
 转屏动画由配套的 niri 绘制，默认 380 ms。Dux 的“减少动态效果”只取消过渡，不锁定方向；单独配置 niri 时可用 `animations { screen-rotation { off; }; }`。使用旧版 niri 时不要手工添加该节点。Y900 需先确认 `monitor-sensor --accel` 能在四个方向稳定输出正确读数，不能直接套用其他设备的偏移量。
+
+### 控制中心首次打开
+
+从 Dux `018a8edb` 起，触屏用户可在 `dms.service` 的 `[Service]` 段添加 `Environment=DMS_WARM_CONTROL_CENTER=1`，下次启动 Shell 时生效。这样会在后台准备一个控制中心，首次轻触时不用现场加载。代价是关闭后仍占用一部分内存；删除这行即可恢复默认的按需加载。无需更改鼠标、实体键盘或桌面模式。
 
 ### 实时模糊
 

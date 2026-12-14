@@ -29,15 +29,15 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 | 组件 | 仓库 | 分支 | commit | 说明 |
 | --- | --- | --- | --- | --- |
 | Smithay HDR | `KIDult2226/smithay` | `integration/desktop` | `4d8e9d9a1228d9932c9c419d7018ca853635e0cd` | 对齐 `18f064c3`；修复截图后读源与离屏纹理边界；21 项 GLES 测试通过 |
-| niri | `KIDult2226/niri` | `integration/desktop` | `4e8da863ff329993dfedfd7c9a9be5c095d86d54` | HDR、触摸、拖动取消、编辑状态、整屏旋转及可选半分辨率实时模糊 |
-| Dux Shell | `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `761aa97e8d9e60e6f00a83538e23f6de0d2fb7f6` | 基于 `upstream/master 283fad488`；编辑状态转发、Dock 触摸与键鼠、启动卡片交接、转屏防抖与减少动态效果；qml `1dbab09f`、qtbase `5045e5a8` |
-| dux-qml-common | `KIDult2226/dux-qml-common` | `integration/desktop` | `1dbab09f810bad1db9d861a79e205aaf0fb1ca28` | 合并 `duxlabs-dev/dux-qml-common:master 91d45a6`；保留 `2d14b9c` 为祖先；59 passed |
-| dux-files | `KIDult2226/dux-files` | `integration/desktop` | `dfbdb002cfa3c9c24318cc0e1da4679049d893d0` | 基于 `upstream/master 7668f1d`；混用与取消回归，`pr/touch-scroll` 仍为 `deb063a` |
+| niri | `KIDult2226/niri` | `integration/desktop` | `3c0eec7b81e6107a968df88346443e6217b1879f` | 普通触摸保持按下时的目标，拖放继续命中检测；保留 HDR、旋转和低开销模糊 |
+| Dux Shell | `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `018a8edb4070cf7174969fc2f91862cdddd0341d` | 基于 `upstream/master 283fad488`；按需预热控制中心、Dock 拖动预览、输入法和旋转；qml `15bd0f47`、qtbase `5045e5a8` |
+| dux-qml-common | `KIDult2226/dux-qml-common` | `integration/desktop` | `15bd0f474e1327b32df2990931d3b41f85f62e2f` | 基于 `duxlabs-dev/dux-qml-common:master 91d45a6`；文件行不再重复反馈；保留 `2d14b9c` 为祖先 |
+| dux-files | `KIDult2226/dux-files` | `integration/desktop` | `9c5087d3c5161aff9332e53e7c9387e3c0f7234b` | 基于 `upstream/master 7668f1d`；与 Dux 共享文件行，`pr/touch-scroll` 仍为 `deb063a` |
 | dux-qt-base | `duxlabs-dev/dux-qt-base` | `master` | `5045e5a8ee53384369b27058ae8e10f7836376bd` | Dux 与 Files 的 `libdux-qt-base.so` 提供者 |
 | Quickshell | `quickshell-mirror/quickshell` | `master` | `9b0f339b19057f4731bf3b48293307d7ef241671` | Dux Shell 2.0 实际使用；本机已装 `0.3.2.r11.g9b0f339` |
 | Network-Indicator | `KIDult2226/Network-Indicator` | `main` | `874f572f49ae7c81ecab9f3a18bfc995b39ba153` | 上下行独立宽度，另行安装，不是矩阵包 |
 | dux-plugin-zones | `KIDult2226/dux-zones` | `integration/desktop` | `ef1a594ac52563af3337007ccca407123b03cfd2` | `duxZones`：跨屏预览跟随目标屏，取消不吸附 |
-| dux-plugin-virtualkeyboard | `KIDult2226/dux-virtualkeyboard` | `integration/desktop` | `1718317f8b32d1630f0831c0bc7dc24bde07378f` | `virtualKeyboard`：首次聚焦、实体键盘检测、磁吸键盘插拔、停靠与悬浮拖动 |
+| dux-plugin-virtualkeyboard | `KIDult2226/dux-virtualkeyboard` | `integration/desktop` | `0b59d43e87eae20cb1525b336c280ef29fea1e4e` | `virtualKeyboard`：首次聚焦、磁吸键盘检测、自动停靠、手动悬浮与 WeTypeX 切换 |
 
 ### Quickshell 修正
 
@@ -58,7 +58,9 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 - 物理键盘只影响自动弹出，不切换桌面布局，不禁用触摸或手动呼出。普通窗口聚焦不算编辑。未使用该协议的应用不能保证自动唤起。
 - 在隔离的 x86_64 Wayland 会话中，用 GTK 4 输入框、Fcitx5、niri 和 Dux 验证首次弹出与失焦收起。悬浮键盘由独立输入区域接收拖动，拖动后按键仍写入 GTK，区域外的按钮仍可点击；不是 Y900 实机验收。
 - 在 Y900 的隔离 Wayland 会话中，用原生 niri、Dux、Fcitx5 和 GTK 输入框复验。磁吸键盘保持注册时，回放断开、接回与同名第二键盘，自动弹出、收起、手动保留和失焦通过。只回放连接状态，不代表实物插拔验收。`virtualKeyboard rescanKeyboards` 在启动完成后调用；开机探测不需要这个调用。
-- Files 的五个 QML fixture 覆盖列表、网格、分栏切换以及 Flickable 接管；硬件触控取消、多屏拖放与触笔仍要在设备上复核。
+- Y900 上开启“自动弹出时停靠底部”后，GTK 对话框连同确认按钮位于键盘上方，手动打开仍可悬浮。在同一输入框内，用合成指针点击 WeTypeX 语言按钮、下一页、上一页、首选词再切回英文，GTK 实收 `你好ab`。验证使用平板原生图形和输入法进程，不是手指触控测试。
+- Files 的触摸回归覆盖列表、网格、分栏、长按和混用。保留被动触摸处理，让分栏内的列表也能接管滑动。23 套 QML 测试通过；多屏拖放与触笔仍需实物验收。
+- Y900 的 Adreno 830 在隔离 Wayland 会话中运行 Dux，模拟 65 ms 触摸按压。在省电档，控制中心未预热时，首帧在按下后约 248 ms 出现；预热后两次约 51 和 56 ms。测的是虚拟输出的呈现时间，不能当作面板响应时间；动画过程中仍观察到长帧间隔。
 
 ### 转屏验收
 

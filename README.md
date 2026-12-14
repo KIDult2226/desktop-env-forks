@@ -3,7 +3,7 @@
 本仓库汇总本机对桌面环境相关项目的修改：每个项目的目标、已实现内容、验证方式和待办，以及对应 fork 分支和 PR 状态。
 
 - 账号：`KIDult2226`
-- 整理日期：2026-12-13
+- 整理日期：2026-12-14
 - 目标：Y900 与桌面机使用同一套 Dux + niri。触摸、笔、触控板和键鼠不切换模式；连接实体键盘只抑制软键盘自动弹出。安装包是用户态组件，不含启动镜像、内核或固件。
 
 ## 索引
@@ -28,12 +28,12 @@
 | 仓库 | 分支 | 提交 | 说明 |
 | --- | --- | --- | --- |
 | `KIDult2226/smithay` | `integration/desktop` | `4d8e9d9a` | HDR；修复截图后的旧帧与放大时的边缘串色 |
-| `KIDult2226/niri` | `integration/desktop` | `4e8da863` | 整屏旋转、捕获隔离与可选的低开销实时模糊 |
+| `KIDult2226/niri` | `integration/desktop` | `3c0eec7b` | 普通触摸沿用按下时的目标；拖放仍跟踪落点。包含整屏旋转和可选的低开销实时模糊 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
-| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `761aa97e` | Dock 触摸与鼠标切换、连续启动交接、方向防抖、减少动态效果 |
-| `KIDult2226/dux-files` | `integration/desktop` | `dfbdb002` | 加入同视图输入混用和拖动接管回归 |
+| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `018a8edb` | 控制中心可选预热、Dock 拖动、Fcitx5 候选栏、连续启动交接和转屏 |
+| `KIDult2226/dux-files` | `integration/desktop` | `9c5087d3` | 列表、网格和分栏中滑动不触发点击，允许触摸和键鼠交替 |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
-| `KIDult2226/dux-qml-common` | `integration/desktop` | `1dbab09f` | 合并 `upstream/master 91d45a6` |
+| `KIDult2226/dux-qml-common` | `integration/desktop` | `15bd0f47` | 文件行按下一次只显示一次反馈，嵌套列表仍可接管滚动 |
 | `KIDult2226/dux-qml-common` | `pr/touch-scroll` | `2d14b9c` | PR #81 原分支 |
 | `duxlabs-dev/dux-qt-base` | `master` | `5045e5a8` | Dux 和 Files 使用的 `libdux-qt-base.so` |
 | `quickshell-mirror/quickshell` | `master` | `9b0f339b` | stack 实际使用 |
@@ -41,7 +41,7 @@
 | `KIDult2226/DankMaterialShell` | `icc-per-output` | `a1919760` | ICC PR |
 | `KIDult2226/Network-Indicator` | `main` | `874f572f` | 上传、下载分别预留宽度；独立安装 |
 | `KIDult2226/dux-zones` | `master` / `integration/desktop` | `ef1a594a` | DMS 插件 `duxZones` |
-| `KIDult2226/dux-virtualkeyboard` | `main` / `integration/desktop` | `1718317f` | DMS 插件 `virtualKeyboard`，支持常驻设备节点的磁吸键盘 |
+| `KIDult2226/dux-virtualkeyboard` | `main` / `integration/desktop` | `0b59d43e` | `virtualKeyboard`：磁吸键盘检测、自动停靠、WeTypeX 中英文切换 |
 
 当前 stack 以 [`stacks/desktop.json`](stacks/desktop.json) 为准；上游对齐记录见 [INTEGRATION.md](INTEGRATION.md)。
 
@@ -116,12 +116,14 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
-`integration/desktop` / `dux-local`（`761aa97e`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD）：
+`integration/desktop` / `dux-local`（`018a8edb`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD）：
 
 - `8a15b083` 提供 `niri-gesture`、内屏自动旋转脚本与可选用户服务；`e12843f9` 从 niri 转发编辑状态，锁屏或连接中断时清除。公共 QML 子模块改为公开 URL。
 - `881ee46b` 合并 100 ms 内的连续方向变化，忽略未变化的方向。开启“减少动态效果”时，支持 `screen-rotation` 的 niri 直接切换方向，旧版不写未知配置。启用条件见 [构建与安装](BUILD-ARM64.md#产物)。
 - `11842923` 避免切换主题时短暂改变桌面的“减少动态效果”设置。
 - `e627ad6b`、`761aa97e`：Dock 短点激活，划开取消，长按松手打开菜单，按住后拖动可排序。应用和回收站菜单均可用 Esc 关闭。
+- `bf7f0f6d`：软键盘打开时，候选栏显示 Fcitx5 当前输入状态，支持点选和翻页；关闭后由输入法恢复原候选窗。
+- `018a8edb`：按住 Dock 图标拖动时，每帧只更新一次预览，松手时按最终位置排序。触屏可选择[预热控制中心](BUILD-ARM64.md#控制中心首次打开)。
 - `8f31282b`：连点不同应用时启动卡片切换到后一个图标；未出窗口时自动淡出，慢启动的窗口出现后单独放行。
 
 - AOSP 启动占位与 niri 交接：
@@ -158,8 +160,9 @@ Fork：<https://github.com/KIDult2226/niri>
 
 - [virtualKeyboard](https://github.com/KIDult2226/dux-virtualkeyboard/tree/integration/desktop)：首次进入支持 text-input-v3 的编辑框才自动弹出。自动弹出需要可用的输入法和已完成的设备探测。接入实体键盘收起自动弹出的面板；拔出不会立即弹出。手动呼出始终可用，同一次编辑中手动收起后不会因重复请求再弹。停靠时保留底部空间；悬浮时可拖边缘留白或调整框内部，键盘外的点击仍交给应用。
 - Y900 的磁吸键盘拔掉后仍有输入节点。[配置 niri 开关事件](https://github.com/KIDult2226/dux-virtualkeyboard/tree/integration/desktop#notes)后按连接状态重新检测，不改变桌面布局。USB 或蓝牙键盘仍独立计数。
+- 想保留手动悬浮，又不让自动弹出的键盘挡住输入框，可同时开启“默认悬浮”和“自动弹出时停靠底部”。WeTypeX 用户还可开启“用 Shift 切换中英文”，点候选栏的 `a` / `中` 切换；普通 Shift 仍用于大写。
 - [duxZones](https://github.com/KIDult2226/dux-zones/tree/integration/desktop)：拖动预览随所在屏更新；仅正常松手提交吸附，取消或窗口消失时清理。旧拖动的结束事件不会清掉新拖动。
-- 两个包只安装插件，不修改用户的启用列表。Y900 上仍需实测触摸、笔、外接键盘热插拔、候选栏、震动和转屏方向。
+- 两个包只安装插件，不修改用户的启用列表。Y900 上已在隔离桌面验证候选栏、翻页和中英文混输；实物键盘插拔、触笔落笔、振动和物理转屏仍需单独验收。
 
 ## dux-files
 
@@ -175,6 +178,8 @@ PR：<https://github.com/duxlabs-dev/dux-files/pull/150>
 ### 已实现
 
 整合分支上的 `fce222a`、`dfbdb002` 增加列表、网格、分栏中触摸和键鼠交替、长按、Flickable 接管的回归测试。它们不在上游 PR 头里。
+
+`9c5087d3` 与 Dux Shell 共用 `15bd0f47`。手指按住文件时，鼠标层不再重复显示按压反馈。手指滑动时，分栏内的纵向列表与外层横向区域仍可接管手势。
 
 PR #150（9 个提交，head `deb063a`）：
 
