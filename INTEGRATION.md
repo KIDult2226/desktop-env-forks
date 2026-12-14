@@ -24,7 +24,7 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 
 “合并”是职责/分支层面的合并，不是 transcript 合并。组件 owner 只推自己的分支并报告 SHA；只有 INTEG 更新 stack/pin、实现 build-all、触发构建。
 
-## 当前基线（2026-12-14）
+## 当前基线（2026-12-15）
 
 | 组件 | 仓库 | 分支 | commit | 说明 |
 | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 | Quickshell | `quickshell-mirror/quickshell` | `master` | `9b0f339b19057f4731bf3b48293307d7ef241671` | Dux Shell 2.0 实际使用；本机已装 `0.3.2.r11.g9b0f339` |
 | Network-Indicator | `KIDult2226/Network-Indicator` | `main` | `874f572f49ae7c81ecab9f3a18bfc995b39ba153` | 上下行独立宽度，另行安装，不是矩阵包 |
 | dux-plugin-zones | `KIDult2226/dux-zones` | `integration/desktop` | `ef1a594ac52563af3337007ccca407123b03cfd2` | `duxZones`：跨屏预览跟随目标屏，取消不吸附 |
-| dux-plugin-virtualkeyboard | `KIDult2226/dux-virtualkeyboard` | `integration/desktop` | `40a69c43afb53a98fcd4feae1cd95fe226fbda32` | `virtualKeyboard`：分离数字行、重触唤起、拖动与布局切换，保留硬键盘抑制 |
+| dux-plugin-virtualkeyboard | `KIDult2226/dux-virtualkeyboard` | `integration/desktop` | `5674f038142a35bef9c81b497bdeda449afdbd92` | `virtualKeyboard`：拖离停靠时保持松手落点，收起可中断切换，区分保护套与在线键盘 |
 
 ### Quickshell 修正
 
@@ -60,6 +60,7 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 - 在 Y900 的隔离 Wayland 会话中，用原生 niri、Dux、Fcitx5 和 GTK 输入框复验。磁吸键盘保持注册时，回放断开、接回与同名第二键盘，自动弹出、收起、手动保留和失焦通过。只回放连接状态，不代表实物插拔验收。`virtualKeyboard rescanKeyboards` 在启动完成后调用；开机探测不需要这个调用。
 - Y900 上开启“自动弹出时停靠底部”后，GTK 对话框连同确认按钮位于键盘上方，手动打开仍可悬浮。在同一输入框内，用合成指针点击 WeTypeX 语言按钮、下一页、上一页、首选词再切回英文，GTK 实收 `你好ab`。验证使用平板原生图形和输入法进程，不是手指触控测试。
 - 手动收起后，配套的 niri 会在同一编辑框重触时发送 `TextInputRetapped`。隔离 GTK 会话验证了分离数字行、Shift、触摸重开、三次指针重开和焦点保持。键盘表面的触摸不会被当成编辑框重触。
+- Y900 日常桌面，DSI 2.5 倍缩放，磁吸键盘连接。通过 NVT 触点回放和 uinput 鼠标在 GTK 编辑器输入、拖离停靠、缩放、收起和反向重开。两种输入松开手柄后坐标均未偏移。常规弹出、收起、分离、合并和数字页都有可见过渡；减弱动效时均无中间帧。不是手指实测或满帧证明。
 - Files 的触摸回归覆盖列表、网格、分栏、长按和混用。保留被动触摸处理，让分栏内的列表也能接管滑动。23 套 QML 测试通过；多屏拖放与触笔仍需实物验收。
 - Y900 的 Adreno 830 在隔离 Wayland 会话中运行 Dux，模拟 65 ms 触摸按压。在省电档，控制中心未预热时，首帧在按下后约 248 ms 出现；预热后两次约 51 和 56 ms。测的是虚拟输出的呈现时间，不能当作面板响应时间；动画过程中仍观察到长帧间隔。
 - Y900 原生包、隔离 Wayland 合成触点：Dock 间隙轻点 110 ms、长按 1.14 s 均不进入编辑；连续 16 次短点触发 16 次启动。图标长按菜单、显式编辑、拖动排序、滑出取消和鼠标右键分别验证。
