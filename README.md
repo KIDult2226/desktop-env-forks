@@ -351,7 +351,7 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 
 ## 集成主线
 
-所有本地分支通过 `stacks/desktop.json` 汇总到 `desktop-env-forks:main`；组件源码仍在各自仓库的 `integration/desktop` 分支。一次 `build-all` 请求按 stack 同时编 x86_64 和 aarch64。说明见 [INTEGRATION.md](INTEGRATION.md)。
+各组件在自己的 `integration/desktop` 分支集成，由 `desktop-env-forks:main` 的 `stacks/desktop.json` 锁定提交。`build-all` 默认同时编 x86_64 和 aarch64；也可指定一个组件和一个架构，单包构建不生成整栈归档。说明见 [INTEGRATION.md](INTEGRATION.md)。
 
 ## arm64 构建
 

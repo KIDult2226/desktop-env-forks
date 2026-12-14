@@ -7,7 +7,7 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 - `stacks/desktop.json` 固定每个组件的 repo + commit。
 - 组件代码在各自 `integration/desktop` 分支。
 - 集成 PR 只改 `stacks/desktop.json` 的 pin；不改组件源码。
-- 一次 `build-all` 请求按这个 stack 同时编 x86_64 和 aarch64。
+- `build-all` 默认按 stack 同时编 x86_64 和 aarch64。指定 `project` 可只构建一个包，不产生整栈归档。
 
 ## 分工（2026-12-13）
 
@@ -86,7 +86,7 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 ## 一次编译
 
 ```bash
-gh workflow run build-all.yml -f stack=desktop -f arch=both
+gh workflow run build-all.yml -f stack=desktop -f arch=both -f project=all
 ```
 
 [双架构构建 49079612934](https://github.com/KIDult2226/desktop-env-forks/actions/runs/49079612934)（`8c0686b997`）已完成 7 个包 × `x86_64`/`aarch64`。独立 artifact 与 `desktop-stack-bundle`（分架构目录、`stack.json`、`SHA256SUMS`）不等同于发布，见[版本核对和分发流程](BUILD-ARM64.md)。**构建、重跑和对外发布均需各自授权。**

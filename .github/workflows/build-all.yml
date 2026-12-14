@@ -1,6 +1,6 @@
 name: build-all
 
-# Manual only. Builds every package in one stack for x86_64 and/or aarch64.
+# Manual only. Build a pinned stack or one component for x86_64 and/or aarch64.
 # Do not run until the local x86 build passes and the user explicitly asks.
 on:
   workflow_dispatch:
@@ -19,6 +19,11 @@ on:
           - both
           - x86_64
           - arm64
+      project:
+        description: "Package to build: a stacks/<stack>.json component name (e.g. niri), or all"
+        required: true
+        default: all
+        type: string
 
 permissions:
   contents: read
@@ -35,10 +40,12 @@ jobs:
         env:
           STACK: ${{ inputs.stack }}
           ARCH: ${{ inputs.arch }}
+          PROJECT: ${{ inputs.project }}
         run: |
           set -euo pipefail
           [[ $STACK =~ ^[A-Za-z0-9_-]+$ ]]
-          matrix=$(python3 build/matrix.py --stack "$STACK" --arch "$ARCH")
+          [[ $PROJECT =~ ^[A-Za-z0-9_-]+$ ]]
+          matrix=$(python3 build/matrix.py --stack "$STACK" --arch "$ARCH" --project "$PROJECT")
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
   build:
@@ -102,6 +109,8 @@ jobs:
 
   bundle:
     needs: build
+    # A single-package artifact is not an installable stack.
+    if: ${{ inputs.project == 'all' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

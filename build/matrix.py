@@ -3,7 +3,7 @@
 
 Modes:
   --source upstream|local --project ...   legacy branch build (build-arm64.yml)
-  --stack desktop --arch both             integration stack (build-all.yml)
+  --stack desktop --arch both [--project niri]  pinned stack or component (build-all.yml)
 
 Stack pins are commits in ``stacks/<name>.json``. A stack build produces one
 matrix entry per package per architecture.
@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -36,6 +37,10 @@ def emit(include: list[dict]) -> int:
 
 
 def stack_matrix(stack_name: str, arch_input: str, project: str) -> int:
+    # The stack name comes from a manual dispatch input; keep it to file stems.
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", stack_name):
+        print(f"invalid stack name: {stack_name}", file=sys.stderr)
+        return 1
     path = STACKS / f"{stack_name}.json"
     if not path.exists():
         print(f"missing stack: {path}", file=sys.stderr)
@@ -43,6 +48,17 @@ def stack_matrix(stack_name: str, arch_input: str, project: str) -> int:
     stack = json.loads(path.read_text())
     components = stack.get("components", {})
     qml = components.get("dux-qml-common", {})
+
+    # A single-project build must name a component that actually ships a package.
+    # Source-only pins (smithay, dux-qml-common) have nothing to build here.
+    if project != "all":
+        spec = components.get(project)
+        if not spec or not spec.get("package"):
+            choices = sorted(n for n, s in components.items() if s.get("package"))
+            reason = "unknown project in" if spec is None else "project has no package in"
+            print(f"{reason} stack {stack_name}: {project} "
+                  f"(choose from: all, {', '.join(choices)})", file=sys.stderr)
+            return 1
 
     if arch_input == "both":
         arches = ["x86_64", "arm64"]

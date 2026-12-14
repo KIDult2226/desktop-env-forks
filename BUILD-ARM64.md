@@ -17,10 +17,12 @@
 以 [`stacks/desktop.json`](stacks/desktop.json) 为准。Smithay 是 niri 的 Cargo 依赖，公共 QML 随 Dux 与 Files 打包，不单独产包。先验证本地 x86_64，只有得到明确许可后才手动执行：
 
 ```bash
-gh workflow run build-all.yml -f stack=desktop -f arch=both
+gh workflow run build-all.yml -f stack=desktop -f arch=both -f project=all
 ```
 
-`arch=both` 会为 7 个包各编 `x86_64` + `aarch64`，独立 artifact，另有 `desktop-stack-bundle`。x86 使用 `archlinux:base`，arm64 使用 Arch Linux ARM rootfs；仍然只在你明确说 run 时触发。
+`project=all`（默认）和 `arch=both` 为 7 个包各编 `x86_64` + `aarch64`，同时生成 `desktop-stack-bundle`。x86 使用 `archlinux:base`，arm64 使用 Arch Linux ARM rootfs。
+
+只更新一个包时可选择组件名，如 `project=niri` 和 `arch=arm64`。先用 `python3 build/matrix.py --stack desktop --project niri --arch arm64` 在本地查看锁定提交和架构，不启动构建。单包只生成对应的 `package-niri-aarch64` 等产物，不提供可发布的整栈归档。Smithay 和公共 QML 不单独打包。改动涉及跨组件协议时应一起更新相关包。单包也须单独授权才可运行。
 
 ## 产物
 
