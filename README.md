@@ -28,9 +28,9 @@
 | 仓库 | 分支 | 提交 | 说明 |
 | --- | --- | --- | --- |
 | `KIDult2226/smithay` | `integration/desktop` | `4d8e9d9a` | HDR；修复截图后的旧帧与放大时的边缘串色 |
-| `KIDult2226/niri` | `integration/desktop` | `3c0eec7b` | 普通触摸沿用按下时的目标；拖放仍跟踪落点。包含整屏旋转和可选的低开销实时模糊 |
+| `KIDult2226/niri` | `integration/desktop` | `5dd214da` | 已亮屏时重复唤醒不打断触摸，拖放跟踪落点；整屏旋转和可选的低开销实时模糊 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
-| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `018a8edb` | 控制中心可选预热、Dock 拖动、Fcitx5 候选栏、连续启动交接和转屏 |
+| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `77bfa082` | Dock 防误编辑、点按即展开、控制中心可选预热、Fcitx5 候选栏和转屏 |
 | `KIDult2226/dux-files` | `integration/desktop` | `9c5087d3` | 列表、网格和分栏中滑动不触发点击，允许触摸和键鼠交替 |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
 | `KIDult2226/dux-qml-common` | `integration/desktop` | `15bd0f47` | 文件行按下一次只显示一次反馈，嵌套列表仍可接管滚动 |
@@ -60,6 +60,8 @@ Fork：<https://github.com/KIDult2226/niri>
 让 niri 在触摸屏/二合一设备上可用，并把开窗、关窗、最小化做成从触发点连续过渡的原生动画，而不是均匀缩放或纯淡入。
 
 ### 已实现
+
+`5dd214da`：屏幕已亮时，重复的亮屏请求不再取消手指正在进行的操作。嵌套运行时，winit 也会在每次触点变化后发送触摸帧。后者不改变真机 DRM 的输入通路。
 
 `4e8da863`：高分屏可选用[半分辨率实时模糊](BUILD-ARM64.md#实时模糊)。只降低模糊中间图的分辨率，不降低应用分辨率，也不把窗口下的内容替换成壁纸。Smithay `07f9b19d` 防止截图后读取旧帧，`4d8e9d9a` 避免线性放大时从另一侧取色。
 
@@ -116,7 +118,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
-`integration/desktop` / `dux-local`（`018a8edb`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD）：
+`integration/desktop` / `dux-local`（`77bfa082`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD）：
 
 - `8a15b083` 提供 `niri-gesture`、内屏自动旋转脚本与可选用户服务；`e12843f9` 从 niri 转发编辑状态，锁屏或连接中断时清除。公共 QML 子模块改为公开 URL。
 - `881ee46b` 合并 100 ms 内的连续方向变化，忽略未变化的方向。开启“减少动态效果”时，支持 `screen-rotation` 的 niri 直接切换方向，旧版不写未知配置。启用条件见 [构建与安装](BUILD-ARM64.md#产物)。
@@ -124,6 +126,7 @@ Fork：<https://github.com/KIDult2226/niri>
 - `e627ad6b`、`761aa97e`：Dock 短点激活，划开取消，长按松手打开菜单，按住后拖动可排序。应用和回收站菜单均可用 Esc 关闭。
 - `bf7f0f6d`：软键盘打开时，候选栏显示 Fcitx5 当前输入状态，支持点选和翻页；关闭后由输入法恢复原候选窗。
 - `018a8edb`：按住 Dock 图标拖动时，每帧只更新一次预览，松手时按最终位置排序。触屏可选择[预热控制中心](BUILD-ARM64.md#控制中心首次打开)。
+- `77bfa082`：空白处轻触或长按都不会进入编辑。按住应用图标至少一秒后松手，从菜单选择“编辑部件”；用鼠标则可启用右键编辑。点按 Dock 或抽屉中的应用立即展开卡片，不等应用创建窗口。滑动抽屉不再反复更新启动坐标，触摸松手后顶栏也不会停在鼠标悬停状态。
 - `8f31282b`：连点不同应用时启动卡片切换到后一个图标；未出窗口时自动淡出，慢启动的窗口出现后单独放行。
 
 - AOSP 启动占位与 niri 交接：
@@ -134,7 +137,7 @@ Fork：<https://github.com/KIDult2226/niri>
 - Dock：
   - 放大时按基础长度分配、冻结静止分配、图标中心作为启动原点：`7a90c2e0`、`18442ba8`、`208c00425`。
 - 触摸与手势：
-  - Dock/托盘长按菜单、共享 500ms 按压时序：`59d499ab`。
+  - `59d499ab` 引入 Dock/托盘长按菜单；现在 Dock 单独判断手指实际按压时间，不再沿用托盘的 500 ms。
   - 托盘下滑展开、阈值提前、逐图标检测：`c1f0e61e`、`f70f6269`、`ccf19f6e`、`c4f9d54e`、`cee63ce9`、`c392ff4e`。
   - 手势 OSD 与设置页、niri 包装配置、i18n、指数量选择：`fa28b738`、`93d2a0b7`、`0cc7a1c3`、`50caf029`、`247906d7`、`b0e57579`、`511131c9`。
   - 返回按钮覆盖层不吞触摸：`4f49e428`。
