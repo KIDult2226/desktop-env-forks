@@ -5,19 +5,19 @@
     "smithay": {
       "repo": "KIDult2226/smithay",
       "ref": "integration/desktop",
-      "commit": "4d8e9d9a1228d9932c9c419d7018ca853635e0cd",
+      "commit": "d57eae7483426a9876285b26b20365ffa2562f47",
       "package": null
     },
     "niri": {
       "repo": "KIDult2226/niri",
       "ref": "integration/desktop",
-      "commit": "5dd214da2d454d596e05cbb760005c0313ebe189",
+      "commit": "6674ab0838ac640f640187bf39f8786be875724c",
       "package": "niri"
     },
     "dux-shell": {
       "repo": "KIDult2226/DankMaterialShell",
       "ref": "integration/desktop",
-      "commit": "77bfa082a20ca0cc6f99bdf84d4653a7670c415e",
+      "commit": "19f9b9dd1772633755bdf06c702f1db3a62ff63f",
       "package": "dux-shell"
     },
     "dux-qml-common": {
@@ -53,7 +53,7 @@
     "dux-plugin-virtualkeyboard": {
       "repo": "KIDult2226/dux-virtualkeyboard",
       "ref": "integration/desktop",
-      "commit": "0b59d43e87eae20cb1525b336c280ef29fea1e4e",
+      "commit": "40a69c43afb53a98fcd4feae1cd95fe226fbda32",
       "package": "dux-plugin-virtualkeyboard"
     }
   }

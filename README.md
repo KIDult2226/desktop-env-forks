@@ -27,10 +27,10 @@
 
 | 仓库 | 分支 | 提交 | 说明 |
 | --- | --- | --- | --- |
-| `KIDult2226/smithay` | `integration/desktop` | `4d8e9d9a` | HDR；修复截图后的旧帧与放大时的边缘串色 |
-| `KIDult2226/niri` | `integration/desktop` | `5dd214da` | 已亮屏时重复唤醒不打断触摸，拖放跟踪落点；整屏旋转和可选的低开销实时模糊 |
+| `KIDult2226/smithay` | `integration/desktop` | `d57eae74` | 修正矩形嵌套输出的触点纵坐标，保留 HDR 与截图修复 |
+| `KIDult2226/niri` | `integration/desktop` | `6674ab08` | Dock 冷启动原点、手势接管、编辑框重触和 HDR 状态同步 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
-| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `77bfa082` | Dock 防误编辑、点按即展开、控制中心可选预热、Fcitx5 候选栏和转屏 |
+| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `19f9b9dd` | Dock 按压与等待反馈，窗口就绪后由 niri 动画开窗 |
 | `KIDult2226/dux-files` | `integration/desktop` | `9c5087d3` | 列表、网格和分栏中滑动不触发点击，允许触摸和键鼠交替 |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
 | `KIDult2226/dux-qml-common` | `integration/desktop` | `15bd0f47` | 文件行按下一次只显示一次反馈，嵌套列表仍可接管滚动 |
@@ -41,7 +41,7 @@
 | `KIDult2226/DankMaterialShell` | `icc-per-output` | `a1919760` | ICC PR |
 | `KIDult2226/Network-Indicator` | `main` | `874f572f` | 上传、下载分别预留宽度；独立安装 |
 | `KIDult2226/dux-zones` | `master` / `integration/desktop` | `ef1a594a` | DMS 插件 `duxZones` |
-| `KIDult2226/dux-virtualkeyboard` | `main` / `integration/desktop` | `0b59d43e` | `virtualKeyboard`：磁吸键盘检测、自动停靠、WeTypeX 中英文切换 |
+| `KIDult2226/dux-virtualkeyboard` | `main` / `integration/desktop` | `40a69c43` | 分离数字行、浮动拖动、同一编辑框重触、按键和布局动效 |
 
 当前 stack 以 [`stacks/desktop.json`](stacks/desktop.json) 为准；上游对齐记录见 [INTEGRATION.md](INTEGRATION.md)。
 
@@ -53,13 +53,17 @@ Fork：<https://github.com/KIDult2226/niri>
 
 本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/niri/blob/main/LOCAL_CHANGES.md)
 
-`integration/desktop` 已融合 HDR、触摸和 OpenMorph，使用 Smithay `4d8e9d9a`。`ad7cb09e` 明确区分拖动取消与松手，`5b1d316c` 仅在 text-input-v3 编辑状态变化时发出布尔事件。不会在订阅时重放焦点，也不会暴露应用输入内容。下面保留历史分支说明。
+`integration/desktop` 已融合 HDR、触摸和 OpenMorph，使用 Smithay `d57eae74`。拖动取消与松手分开处理；进入或退出编辑时只传递布尔状态。重触同一个编辑框有独立事件，不传递输入内容，也不向新订阅者重放焦点。下面保留历史分支说明。
 
 ### 目标
 
 让 niri 在触摸屏/二合一设备上可用，并把开窗、关窗、最小化做成从触发点连续过渡的原生动画，而不是均匀缩放或纯淡入。
 
 ### 已实现
+
+`83e11951`、`90bb0cec`、`24c6908d`：Dock 的真实窗口从图标位置展开。应用很晚才连接或补报应用标识时，仍按启动来源匹配；不把无关窗口当成目标。系统手势接管触点时向客户端发取消，避免滑动结束后误点。
+
+`a6cb51e0`：HDR 状态以显示驱动接受的输出为准，切换后恢复 gamma。用户态支持不等于特定内屏已能显示 PQ。
 
 `5dd214da`：屏幕已亮时，重复的亮屏请求不再取消手指正在进行的操作。嵌套运行时，winit 也会在每次触点变化后发送触摸帧。后者不改变真机 DRM 的输入通路。
 
@@ -99,7 +103,7 @@ Fork：<https://github.com/KIDult2226/niri>
 ### TODO
 
 - 多 output 下用真实点击验证 Dux 的启动占位；合成指针定位不可靠，目前只做了单 output/手动验证。
-- niri 在 `xdg_toplevel` 初始 configure 时通过 IPC 暴露 pending geometry，Dux 才能把占位精确画到目标矩形；当前只能画在点击点/图标矩形。
+- 在更多应用上验证延迟提供应用标识时的开启动画，尤其是多输出和并发启动。
 - 把手势补丁集与动画系列拆成上游可评审的 PR；`touch-rebase` 目前是本地 rebase 分支，没有上游 PR。
 - 在更多二合一硬件上测试手势与应用内触摸的冲突。
 - `niri-local` 的基线是 2026-11-06，后续修改前需要先 rebase 到当前上游。
@@ -118,7 +122,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
-`integration/desktop` / `dux-local`（`77bfa082`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD）：
+`integration/desktop` / `dux-local`（`19f9b9dd`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD）：
 
 - `8a15b083` 提供 `niri-gesture`、内屏自动旋转脚本与可选用户服务；`e12843f9` 从 niri 转发编辑状态，锁屏或连接中断时清除。公共 QML 子模块改为公开 URL。
 - `881ee46b` 合并 100 ms 内的连续方向变化，忽略未变化的方向。开启“减少动态效果”时，支持 `screen-rotation` 的 niri 直接切换方向，旧版不写未知配置。启用条件见 [构建与安装](BUILD-ARM64.md#产物)。
@@ -126,10 +130,10 @@ Fork：<https://github.com/KIDult2226/niri>
 - `e627ad6b`、`761aa97e`：Dock 短点激活，划开取消，长按松手打开菜单，按住后拖动可排序。应用和回收站菜单均可用 Esc 关闭。
 - `bf7f0f6d`：软键盘打开时，候选栏显示 Fcitx5 当前输入状态，支持点选和翻页；关闭后由输入法恢复原候选窗。
 - `018a8edb`：按住 Dock 图标拖动时，每帧只更新一次预览，松手时按最终位置排序。触屏可选择[预热控制中心](BUILD-ARM64.md#控制中心首次打开)。
-- `77bfa082`：空白处轻触或长按都不会进入编辑。按住应用图标至少一秒后松手，从菜单选择“编辑部件”；用鼠标则可启用右键编辑。点按 Dock 或抽屉中的应用立即展开卡片，不等应用创建窗口。滑动抽屉不再反复更新启动坐标，触摸松手后顶栏也不会停在鼠标悬停状态。
-- `8f31282b`：连点不同应用时启动卡片切换到后一个图标；未出窗口时自动淡出，慢启动的窗口出现后单独放行。
+- Dock 空白处轻触或长按不会进入编辑。按住图标至少一秒后松手，从菜单选择“编辑部件”；鼠标可启用右键编辑。手指滑走取消启动。
+- `c6bc8641`、`8d8ce4b5`、`19f9b9dd`：短点先在图标上反馈，冷启动时转动等待环，最多显示 10 秒。“减少动态效果”下保留静态提示。启动位置单独保留 30 秒，应用稍晚出现也能从原图标展开。Dock 不再用大卡片占住工作区，抽屉仍有自己的启动过渡。
 
-- AOSP 启动占位与 niri 交接：
+- 早期启动占位与抽屉交接：
   - 壳层启动卡片、Dock/抽屉图标起点、多输出目标矩形、Genie QSB：`1b6d6de55`、`879587b06`、`52d5ede75`、`0122130b`、`7400dd30`、`cc892db1`。
   - 写入 niri launch hint、占位遮罩、内容就绪后拆除：`ad1abee3`、`80dccd49`、`636e3deb`、`c80afca2`、`5ab6554c`。
   - 绑定环、先记录 Dock 原点再启动、motion-off/reduceMotion：`458f4c1f`、`21d2df10`、`1e796175`。
@@ -161,7 +165,8 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ## 软键盘与分区
 
-- [virtualKeyboard](https://github.com/KIDult2226/dux-virtualkeyboard/tree/integration/desktop)：首次进入支持 text-input-v3 的编辑框才自动弹出。自动弹出需要可用的输入法和已完成的设备探测。接入实体键盘收起自动弹出的面板；拔出不会立即弹出。手动呼出始终可用，同一次编辑中手动收起后不会因重复请求再弹。停靠时保留底部空间；悬浮时可拖边缘留白或调整框内部，键盘外的点击仍交给应用。
+- [virtualKeyboard](https://github.com/KIDult2226/dux-virtualkeyboard/tree/integration/desktop)：分离模式左右各有五个数字键。停靠时在常显 Dock 上方预留空间，向上拖手柄可脱离停靠，悬浮时能移动和调整大小。手动收起后，重复的输入法请求不会弹回；重新点同一编辑框可以再次唤起。连接实体键盘只抑制自动弹出，不禁用手动呼出。
+- 自动弹出需要应用支持 text-input-v3、输入法就绪和设备探测完成。接入实体键盘会收起自动弹出的面板；拔出不会立即弹出。悬浮时键盘外的点击仍交给应用。
 - Y900 的磁吸键盘拔掉后仍有输入节点。[配置 niri 开关事件](https://github.com/KIDult2226/dux-virtualkeyboard/tree/integration/desktop#notes)后按连接状态重新检测，不改变桌面布局。USB 或蓝牙键盘仍独立计数。
 - 想保留手动悬浮，又不让自动弹出的键盘挡住输入框，可同时开启“默认悬浮”和“自动弹出时停靠底部”。WeTypeX 用户还可开启“用 Shift 切换中英文”，点候选栏的 `a` / `中` 切换；普通 Shift 仍用于大写。
 - [duxZones](https://github.com/KIDult2226/dux-zones/tree/integration/desktop)：拖动预览随所在屏更新；仅正常松手提交吸附，取消或窗口消失时清理。旧拖动的结束事件不会清掉新拖动。
@@ -379,6 +384,6 @@ git clone -b dms-preview-local https://github.com/KIDult2226/quickshell.git
 ## 说明
 
 - 这些 fork 是本地开发/测试分支，不保证与上游当前 `master`/`main` 可直接合并；上游合并前请先 rebase。
-- niri/Dux 的启动动画是成对改动：Dux 负责画占位，niri 负责按 launch hint 跳过 open 动画并淡入真实窗口；只更新其中一侧会出现空白或跳变。
+- 请成套更新 niri、Dux 和软键盘：Dock 传递图标位置，niri 对真实窗口做开启动画；重新点按编辑框也需要三方配合。
 - 本仓库存放改动索引与打包工具，不提交二进制。GitHub Release 用于分发已验收的包；AUR 只接收安装配方。
 - **禁止未授权触发 GitHub Actions CI**：workflow 只有 `workflow_dispatch`；推送后必须用 `gh run list` 确认没有新增 run。

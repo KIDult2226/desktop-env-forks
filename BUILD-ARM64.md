@@ -6,7 +6,7 @@
 
 该次运行的 `dux-shell-touch` 包版本是 `2.1.0.r6145.g881ee46b-1`。由于 fork 缺少上游 2.x tag，两个架构的 `dms version` 均误报 `v1.5.0-2049-g881ee46bf`；`go version -m /usr/bin/dms` 中的 `vcs.revision` 均为 `881ee46bf8c496d466ea31514e2ac26ac4b3efd3`，`vcs.modified=false`。后续集成包从包版本生成 Dux 的 Git 版本号，不再依赖 fork 的 tag。
 
-`761aa97e` 起，Dux 包包含 Dock 轻触与长按分流、连续启动时的卡片交接。请与同一 stack 的 niri 配套使用；历史产物不包含这些改动。
+当前栈的 Dock 在图标上反馈按压和冷启动，应用就绪后由 niri 展开真实窗口。软键盘支持分离数字行、拖动和同一编辑框重触唤起。请同时更新 niri、Dux 和插件并重新登录；历史产物不包含这些改动。
 
 软键盘的 Fcitx5 选词和翻页从 Dux `bf7f0f6d` 与 virtualKeyboard `0b59d43e` 起可用。安装后在插件设置里按需开启“自动弹出时停靠底部”和“用 Shift 切换中英文”；两项默认关闭，不改变已有悬浮偏好。
 
