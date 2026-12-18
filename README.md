@@ -1,3 +1,16 @@
+> [!IMPORTANT]
+> **Y900 / 8E (SM8750) fork modifications** — maintained by [KIDult2226](https://github.com/KIDult2226) · part of the [Y900 / TB522FU Linux porting hub](https://github.com/KIDult2226/y900-porting).
+>
+> **通用 / Universal**
+> - Desktop environment fork manifest/stack, PKGBUILD templates, dual-architecture build workflow, integration and PR status documentation.
+>
+> **Y900 / 8E (SM8750) 专用 / specific**
+> - Y900 arm64 custom packages (`niri-dux-touch`, `dux-shell-touch`, `dux-files-touch`) and a bundled aarch64 stack release; packages are built and validated for the Y900 3x tablet desktop.
+>
+> **Branch**: `main` · **Release**: [`y900-20261218`](https://github.com/KIDult2226/desktop-env-forks/releases/tag/y900-20261218) · Release asset bundles the current Y900 aarch64 desktop packages plus stack manifest.
+
+---
+
 # 桌面环境 Fork 与本地改动总览
 
 本仓库汇总本机对桌面环境相关项目的修改：每个项目的目标、已实现内容、验证方式和待办，以及对应 fork 分支和 PR 状态。
