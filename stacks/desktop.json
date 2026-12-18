@@ -11,13 +11,13 @@
     "niri": {
       "repo": "KIDult2226/niri",
       "ref": "integration/desktop",
-      "commit": "faf9077603264efc704e184fb37be715e7f51fa8",
+      "commit": "862eabefb4f8b891836a68287b9b77c1afb8f586",
       "package": "niri"
     },
     "dux-shell": {
       "repo": "KIDult2226/DankMaterialShell",
       "ref": "integration/desktop",
-      "commit": "95fdaa01d5c6eb959b7cd035c238e4278baf088b",
+      "commit": "02ce54e1280e2f5ae47c6d66fec219cd150e37f0",
       "package": "dux-shell"
     },
     "dux-qml-common": {
