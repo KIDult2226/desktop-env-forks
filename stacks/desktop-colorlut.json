@@ -1,0 +1,60 @@
+{
+  "name": "desktop",
+  "description": "One desktop for touch and keyboard: niri HDR, Dux Shell, Files, Zones and virtual keyboard",
+  "components": {
+    "smithay": {
+      "repo": "KIDult2226/smithay",
+      "ref": "integration/desktop",
+      "commit": "504fee453cf5080ad0274b410d747488c9e9f087",
+      "package": null
+    },
+    "niri": {
+      "repo": "KIDult2226/niri",
+      "ref": "calib-3d-lut",
+      "commit": "0cf6fa5135f550d4c39c5d916a296a7d5d17503c",
+      "package": "niri"
+    },
+    "dux-shell": {
+      "repo": "KIDult2226/DankMaterialShell",
+      "ref": "calib-3d-lut",
+      "commit": "02ce54e1280e2f5ae47c6d66fec219cd150e37f0",
+      "package": "dux-shell"
+    },
+    "dux-qml-common": {
+      "repo": "KIDult2226/dux-qml-common",
+      "ref": "integration/desktop",
+      "commit": "be007c29ff28a8ab468c1a2867eb5b31780b9796",
+      "package": null
+    },
+    "dux-files": {
+      "repo": "KIDult2226/dux-files",
+      "ref": "integration/desktop",
+      "commit": "73c4d390af8db3ff9786ee76d1d2e487f96edf5e",
+      "package": "dux-files"
+    },
+    "dux-qt-base": {
+      "repo": "duxlabs-dev/dux-qt-base",
+      "ref": "master",
+      "commit": "5045e5a8ee53384369b27058ae8e10f7836376bd",
+      "package": "dux-qt-base"
+    },
+    "quickshell": {
+      "repo": "quickshell-mirror/quickshell",
+      "ref": "master",
+      "commit": "9b0f339b19057f4731bf3b48293307d7ef241671",
+      "package": "quickshell"
+    },
+    "dux-plugin-zones": {
+      "repo": "KIDult2226/dux-zones",
+      "ref": "integration/desktop",
+      "commit": "e71f94939acfadeed978cb067c78ff000530a458",
+      "package": "dux-plugin-zones"
+    },
+    "dux-plugin-virtualkeyboard": {
+      "repo": "KIDult2226/dux-virtualkeyboard",
+      "ref": "integration/desktop",
+      "commit": "4a88f14762eae896b56890aac8216a447f6df174",
+      "package": "dux-plugin-virtualkeyboard"
+    }
+  }
+}
