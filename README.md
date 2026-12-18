@@ -11,6 +11,29 @@
 
 ---
 
+## 总览 / Overview
+
+![Y900 Dux 桌面栈实机（Dux Files + Dux Edit + Dock）](docs/assets/y900/overview.png)
+
+实机：Lenovo Y900 13"（TB522FU / SM8750）· Arch Linux ARM64 · niri 26.04 + Dux Shell 2.0 + Dux Files + Dux Edit · 3840×2560 @120Hz 3× HiDPI。
+
+### 一眼看懂有什么改变 / At a glance
+
+| 方面 | 上游原版 | Y900 / 本仓库 |
+| --- | --- | --- |
+| 桌面栈清单 | 无统一清单 | `stacks/` manifest 汇总 niri / Dux Shell / Dux Files / Zones / Virtual Keyboard / Quickshell / dux-qt-base / xwayland 版本与哈希 |
+| 打包 | 上游源码 | PKGBUILD 模板与双架构（aarch64 / x86_64）构建流程 |
+| Y900 定制包 | — | `niri-dux-touch`、`dux-shell-touch`、`dux-files-touch` 等 aarch64 包及 `desktop-env-stack-aarch64` 总包 |
+| 文档 | — | 集成版本、历史分支、验证与 PR 状态集中记录 |
+
+### GIF 演示 / Demos
+
+| 功能 | 演示 |
+| --- | --- |
+| 已装桌面栈包版本（`pacman -Q`） | ![Installed desktop stack packages](docs/assets/y900/demo-stack.gif) |
+
+---
+
 # 桌面环境 Fork 与本地改动总览
 
 本仓库汇总本机对桌面环境相关项目的修改：每个项目的目标、已实现内容、验证方式和待办，以及对应 fork 分支和 PR 状态。
