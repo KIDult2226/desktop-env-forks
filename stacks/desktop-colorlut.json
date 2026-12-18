@@ -11,7 +11,7 @@
     "niri": {
       "repo": "KIDult2226/niri",
       "ref": "calib-3d-lut",
-      "commit": "0cf6fa5135f550d4c39c5d916a296a7d5d17503c",
+      "commit": "862eabefb4f8b891836a68287b9b77c1afb8f586",
       "package": "niri"
     },
     "dux-shell": {
