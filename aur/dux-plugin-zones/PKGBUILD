@@ -1,0 +1,32 @@
+# Maintainer: KIDult2226 <KIDult2226 at users dot noreply dot github dot com>
+# Y900 / AUR Linux ARM64 fork. Builds the continuous integration/desktop branch.
+pkgname=dux-plugin-zones
+pkgver=0.0.0.r16.g3f5197e4
+pkgrel=1
+epoch=1
+pkgdesc='Zone/layout plugin for Dux Shell (DMS)'
+arch=(x86_64 aarch64)
+url='https://github.com/KIDult2226/dux-zones'
+license=(GPL-3.0-or-later)
+depends=(dms-shell niri bash)
+makedepends=(git)
+source=("dux-plugin-zones::git+https://github.com/KIDult2226/dux-zones.git#branch=integration/desktop")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$srcdir/dux-plugin-zones"
+  local v
+  v="$(git describe --long --tags --abbrev=8 --match='v*' 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')" || true
+  if [ -n "$v" ]; then
+    printf '%s' "$v"
+  else
+    printf '0.0.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+  fi
+}
+
+package() {
+  cd "$srcdir/dux-plugin-zones"
+  local dest="$pkgdir/etc/xdg/quickshell/dms-plugins/duxZones"
+  install -Dm644 -t "$dest" plugin.json *.qml *.js
+  install -Dm644 -t "$dest/translations" translations/*.json
+}

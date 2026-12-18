@@ -1,0 +1,33 @@
+pkgbase = dux-files-touch
+	pkgdesc = Dux Files with touch selection, gestures and keyboard support
+	pkgver = 2.1.0.r300.g7e753469
+	pkgrel = 1
+	epoch = 1
+	url = https://github.com/KIDult2226/dux-files
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = go
+	makedepends = make
+	depends = libdux-qt-base.so
+	depends = qt6-declarative
+	optdepends = bubblewrap: run external thumbnailers in a sandbox
+	optdepends = ffmpegthumbnailer: video thumbnails
+	optdepends = poppler: pdf thumbnails
+	optdepends = qt6-webengine: pdf previews
+	optdepends = gvfs: network shares and the trash on removable drives
+	optdepends = udisks2: the devices sidebar
+	optdepends = polkit: retry denied operations as administrator
+	optdepends = xdg-desktop-portal: use dfiles as the file chooser
+	provides = dfiles
+	provides = dux-files
+	conflicts = dfiles
+	conflicts = dux-files-bin
+	conflicts = dux-files-git
+	conflicts = dux-files
+	options = !debug
+	source = dux-files::git+https://github.com/KIDult2226/dux-files.git#branch=integration/desktop
+	sha256sums = SKIP
+
+pkgname = dux-files-touch

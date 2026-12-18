@@ -1,0 +1,32 @@
+# Maintainer: KIDult2226 <KIDult2226 at users dot noreply dot github dot com>
+# Y900 / AUR Linux ARM64 fork. Builds the continuous integration/desktop branch.
+pkgname=dux-plugin-virtualkeyboard
+pkgver=0.0.0.r41.g5674f038
+pkgrel=1
+epoch=1
+pkgdesc='Virtual keyboard overlay plugin for Dux Shell (DMS)'
+arch=(x86_64 aarch64)
+url='https://github.com/KIDult2226/dux-virtualkeyboard'
+license=(GPL-3.0-only)
+depends=(dms-shell systemd fcitx5 python-gobject at-spi2-core)
+makedepends=(git)
+optdepends=('ydotool: Key injection on shells without the virtualkeyboard capability')
+source=("dux-plugin-virtualkeyboard::git+https://github.com/KIDult2226/dux-virtualkeyboard.git#branch=integration/desktop")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$srcdir/dux-plugin-virtualkeyboard"
+  local v
+  v="$(git describe --long --tags --abbrev=8 --match='v*' 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')" || true
+  if [ -n "$v" ]; then
+    printf '%s' "$v"
+  else
+    printf '0.0.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+  fi
+}
+
+package() {
+  cd "$srcdir/dux-plugin-virtualkeyboard"
+  install -Dm644 -t "$pkgdir/etc/xdg/quickshell/dms-plugins/virtualKeyboard" plugin.json *.qml *.js
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE
+}

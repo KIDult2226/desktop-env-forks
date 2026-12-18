@@ -1,0 +1,13 @@
+pkgbase = dux-qml-common-touch
+	pkgdesc = Shared Dux QML library with touch/mouse parity (Y900 fork)
+	pkgver = 2.2.0.r510.g3fc184ff
+	pkgrel = 1
+	url = https://github.com/KIDult2226/dux-qml-common
+	arch = any
+	license = MIT
+	makedepends = git
+	provides = dux-qml-common
+	source = dux-qml-common::git+https://github.com/KIDult2226/dux-qml-common.git#branch=integration/desktop
+	sha256sums = SKIP
+
+pkgname = dux-qml-common-touch

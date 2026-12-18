@@ -1,0 +1,27 @@
+# Maintainer: KIDult2226 <KIDult2226 at users dot noreply dot github dot com>
+# Shared Dux QML modules. Consumers in this stack normally vendor it as a
+# submodule; this package provides a standalone copy for inspection/packaging.
+pkgname=dux-qml-common-touch
+pkgver=2.2.0.r510.g3fc184ff
+pkgrel=1
+pkgdesc='Shared Dux QML library with touch/mouse parity (Y900 fork)'
+arch=(any)
+url='https://github.com/KIDult2226/dux-qml-common'
+license=(MIT)
+provides=(dux-qml-common)
+makedepends=(git)
+source=("dux-qml-common::git+https://github.com/KIDult2226/dux-qml-common.git#branch=integration/desktop")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$srcdir/dux-qml-common"
+  printf '%s.r%s.g%s' "$(<VERSION)" "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+}
+
+package() {
+  cd "$srcdir/dux-qml-common"
+  install -d "$pkgdir/usr/share/dux-qml-common"
+  cp -a Common DCommon Services translations VERSION LICENSE README.md SHAPES.md WidgetGallery.qml shell.qml \
+    "$pkgdir/usr/share/dux-qml-common/"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+}

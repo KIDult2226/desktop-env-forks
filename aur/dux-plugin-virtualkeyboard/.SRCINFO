@@ -1,0 +1,20 @@
+pkgbase = dux-plugin-virtualkeyboard
+	pkgdesc = Virtual keyboard overlay plugin for Dux Shell (DMS)
+	pkgver = 0.0.0.r41.g5674f038
+	pkgrel = 1
+	epoch = 1
+	url = https://github.com/KIDult2226/dux-virtualkeyboard
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = git
+	depends = dms-shell
+	depends = systemd
+	depends = fcitx5
+	depends = python-gobject
+	depends = at-spi2-core
+	optdepends = ydotool: Key injection on shells without the virtualkeyboard capability
+	source = dux-plugin-virtualkeyboard::git+https://github.com/KIDult2226/dux-virtualkeyboard.git#branch=integration/desktop
+	sha256sums = SKIP
+
+pkgname = dux-plugin-virtualkeyboard

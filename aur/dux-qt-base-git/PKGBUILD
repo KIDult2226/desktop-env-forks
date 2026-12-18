@@ -1,0 +1,47 @@
+# Maintainer: KIDult2226 <KIDult2226 at users dot noreply dot github dot com>
+# The AUR name dux-qt-base-git is already owned by the upstream maintainer
+# (bbedward/Avenge Media). This recipe pins the Y900 stack commit for local
+# reproducibility/fallback and cannot be submitted under the same AUR name.
+pkgname=dux-qt-base-git
+pkgver=0.4.77.r3.g5045e5a8
+pkgrel=1
+epoch=1
+pkgdesc='Quickshell runtime as a shared library for Dux Shell and Files'
+arch=(x86_64 aarch64)
+url='https://github.com/duxlabs-dev/dux-qt-base'
+license=(LGPL-3.0-only)
+options=(!debug)
+depends=(qt6-base qt6-declarative qt6-wayland qt6-svg libdrm libxkbcommon wayland libpipewire libxcb pam polkit glib2 cpptrace mesa libglvnd gcc-libs)
+makedepends=(cmake ninja pkgconf git qt6-shadertools spirv-tools cli11 wayland-protocols vulkan-headers)
+provides=(dux-qt-base libdux-qt-base.so)
+conflicts=(dux-qt-base dux-qt-base-bin)
+source=("dux-qt-base::git+https://github.com/duxlabs-dev/dux-qt-base.git#commit=5045e5a8ee53384369b27058ae8e10f7836376bd")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$srcdir/dux-qt-base"
+  local v
+  v="$(git describe --long --tags --abbrev=8 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')" || true
+  if [ -n "$v" ]; then
+    printf '%s' "$v"
+  else
+    printf '0.0.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+  fi
+}
+
+build() {
+  cd "$srcdir/dux-qt-base"
+  cmake -S . -B build -GNinja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DDISTRIBUTOR='desktop-env-forks' \
+    -DGIT_REVISION="$(git rev-parse --short=8 HEAD)"
+  cmake --build build
+}
+
+package() {
+  cd "$srcdir/dux-qt-base"
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE LICENSE-GPL UPSTREAM.md
+}
