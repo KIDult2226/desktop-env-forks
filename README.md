@@ -396,7 +396,7 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 
 ## arm64 构建
 
-`build-all.yml` 仅手动触发，按 [desktop stack](stacks/desktop.json) 构建 7 个包 × 两种架构。[双架构运行 49079612934](https://github.com/KIDult2226/desktop-env-forks/actions/runs/49079612934) 已通过 14/14 项并生成总包，未自动发布。定制包 `niri-dux-touch`、`dux-shell-touch`、`dux-files-touch` 与发行版包分名。见[构建、验收、签名仓库与 AUR 分发](BUILD-ARM64.md)。
+`build-all.yml` 仅手动触发，按 [desktop stack](stacks/desktop.json) 构建 7 个包 × 两种架构。传入非空 `release_tag` 时会在 GitHub Actions 内生成 `y900.db` 并发布/更新 GitHub Release；`publish-pacman-repo.yml` 可为已有 release 重建 `y900.db`(2026-12-18 `desktop-2026.12.18.1` 已由 Actions run `50310087407` 生成)。板端配置 `[y900]` 仓库后可 `pacman -Sy && yay -S <pkg>` 直接安装 aarch64 预编译包,不需要在板或主机构建。定制包 `niri-dux-touch`、`dux-shell-touch`、`dux-files-touch` 与发行版包分名。见[构建、验收、签名仓库与 AUR 分发](BUILD-ARM64.md)。
 
 ## 复现
 

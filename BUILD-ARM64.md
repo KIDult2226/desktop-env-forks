@@ -100,7 +100,36 @@ PKGBUILD 里的 `@SRC_URL@`、`@SRC_REF@`、`@SRC_KIND@`、`@QML_URL@`、`@QML_C
 - 原生构建通过不等于目标板图形会话可用。桌面包不提供 Y900 内核、固件、设备树或 Android 容器。
 - Quickshell 和 dux-qt-base 必须针对目标架构的 Qt 版本构建；Dux、Files 与插件也需在该运行时实测。
 - 14 GB 磁盘对 Qt6 + Rust 全量构建偏紧；workflow 已清理 pacman 缓存，仍需观察。
-- GitHub Actions 不自动发布 Release；下载、签名和 AUR 提交是分开的操作。
+- GitHub Actions `build-all.yml` 传入 `release_tag` 会在构建成功后创建/更新 Release 并生成 `y900.db`；`publish-pacman-repo.yml` 可为已有 Release 重建 `y900.db`。当前仓库数据库未签名，板端使用 `SigLevel = Optional TrustAll`；若要 `Required` 签名需另配签名密钥。
+
+## GitHub Actions 直接编译发布与板端免构建更新
+
+```bash
+# 编译整个 stack 并自动发布到新 tag（在 Actions 内生成 y900.db）
+gh workflow run build-all.yml -R KIDult2226/desktop-env-forks \
+  -f stack=desktop -f arch=both -f project=all -f release_tag=desktop-2026.12.19.1
+
+# 只针对已有 release 重建 y900.db（不编译）
+gh workflow run publish-pacman-repo.yml -R KIDult2226/desktop-env-forks \
+  -f tag=desktop-2026.12.18.1
+```
+
+板端 `/etc/pacman.conf`（在 `[core]` 前）：
+
+```ini
+[y900]
+SigLevel = Optional TrustAll
+Server = https://github.com/KIDult2226/desktop-env-forks/releases/latest/download
+```
+
+```bash
+sudo pacman -Sy
+yay -Sy
+yay -S niri-dux-touch dux-shell-touch dux-files-touch quickshell-git \
+  dux-qt-base-git dux-plugin-zones dux-plugin-virtualkeyboard
+```
+
+`yay -S` 只下载 release 里的预编译 `.pkg.tar.zst` 并用 pacman 安装，不在板端或主机构建源码。`niri-dux-desktop-bin` 的本地 PKGBUILD 也在 `aur/`，必要时可 `yay -Bi .`（仅解包预编译包）。
 
 ## 验收、分发与更新
 
