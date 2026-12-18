@@ -24,6 +24,11 @@ on:
         required: true
         default: all
         type: string
+      release_tag:
+        description: "Optional: create/update this GitHub release with the built stack"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -144,3 +149,53 @@ jobs:
           path: desktop-stack-${{ inputs.arch }}.tar.gz
           if-no-files-found: error
           retention-days: 14
+
+  publish:
+    needs: bundle
+    if: ${{ inputs.project == 'all' && inputs.release_tag != '' && inputs.arch != 'x86_64' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download stack bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: desktop-stack-bundle
+          path: bundle-download
+
+      - name: Stage packages and build pacman repo database
+        env:
+          ARCH: ${{ inputs.arch }}
+        run: |
+          set -euo pipefail
+          mkdir -p staged
+          tar -xzf "bundle-download/desktop-stack-$ARCH.tar.gz" -C staged
+          find staged -maxdepth 2 -type f -printf '%p %s bytes\n' | sort
+          docker run --rm \
+            -v "$PWD/staged/aarch64:/repo" \
+            -w /repo \
+            archlinux:base \
+            bash -lc 'repo-add --nocolor y900.db.tar.gz *.pkg.tar.zst'
+          cp -L staged/aarch64/y900.db staged/y900.db
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "$TAG" --notes "Desktop stack $TAG built by GitHub Actions"
+          fi
+          shopt -s nullglob
+          files=(staged/stack.json staged/SHA256SUMS staged/y900.db)
+          files+=(staged/aarch64/*.pkg.tar.zst staged/x86_64/*.pkg.tar.zst)
+          [[ ${#files[@]} -gt 0 ]] || { echo "nothing to upload" >&2; exit 1; }
+          gh release upload "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --json tagName,assets --jq '{tag:.tagName,assets:[.assets[].name]}'

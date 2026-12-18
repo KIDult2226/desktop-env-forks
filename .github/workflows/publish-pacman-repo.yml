@@ -1,0 +1,68 @@
+name: publish-pacman-repo
+
+# Rebuild the Y900 pacman repository database for an existing release. The
+# package binaries are produced by build-all.yml; this workflow only creates
+# y900.db from the aarch64 assets and uploads it to the same GitHub release.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to index (e.g. desktop-2026.12.18.1)"
+        required: true
+        type: string
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  repo-db:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Resolve release tag
+        id: tag
+        run: |
+          set -euo pipefail
+          tag='${{ inputs.tag || github.event.release.tag_name }}'
+          [[ -n "$tag" ]] || { echo "missing release tag" >&2; exit 1; }
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Download aarch64 release packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p repo
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern '*-aarch64.pkg.tar.zst' --dir repo
+          shopt -s nullglob
+          packages=(repo/*-aarch64.pkg.tar.zst)
+          [[ ${#packages[@]} -gt 0 ]] || { echo "no aarch64 packages found" >&2; exit 1; }
+          ls -lh "${packages[@]}"
+
+      - name: Build y900.db in Arch container
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            -v "$PWD/repo:/repo" \
+            -w /repo \
+            archlinux:base \
+            bash -lc 'repo-add --nocolor y900.db.tar.gz *.pkg.tar.zst'
+          cp -L repo/y900.db y900.db
+          sha256sum y900.db
+
+      - name: Upload y900.db to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" y900.db --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --json tagName,assets --jq '{tag:.tagName,assets:[.assets[].name]}'
