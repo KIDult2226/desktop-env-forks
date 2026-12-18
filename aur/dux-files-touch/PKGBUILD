@@ -4,7 +4,7 @@ pkgname=dux-files-touch
 _binname=dfiles
 _appid=dev.duxlabs.files
 _portalservice=org.freedesktop.impl.portal.desktop.dfiles.service
-pkgver=2.1.0.r300.g7e753469
+pkgver=2.2.0.r301.g041fd627
 pkgrel=1
 epoch=1
 pkgdesc='Dux Files with touch selection, gestures and keyboard support'
@@ -29,7 +29,7 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$srcdir/dux-files"
-  printf '2.1.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+  printf '2.2.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
 }
 
 prepare() {

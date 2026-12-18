@@ -1,6 +1,6 @@
 pkgbase = dux-qml-common-touch
 	pkgdesc = Shared Dux QML library with touch/mouse parity (Y900 fork)
-	pkgver = 2.2.0.r510.g3fc184ff
+	pkgver = 2.2.0.r511.g088cdf85
 	pkgrel = 1
 	url = https://github.com/KIDult2226/dux-qml-common
 	arch = any

@@ -34,7 +34,7 @@ pkgver() {
   cd "$srcdir/dux-shell"
   local v
   if [[ $pkgname == dux-shell-touch ]]; then
-    printf '2.1.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+    printf '2.2.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
     return
   fi
   v="$(git describe --long --tags --abbrev=8 --match='v*' 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')" || true

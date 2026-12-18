@@ -34,7 +34,7 @@ sha256sums=('SKIP')
 pkgver() {
   cd "$srcdir/dux-files"
   if [[ $pkgname == dux-files-touch ]]; then
-    printf '2.1.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+    printf '2.2.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
     return
   fi
   local v

@@ -2,7 +2,7 @@
 # Shared Dux QML modules. Consumers in this stack normally vendor it as a
 # submodule; this package provides a standalone copy for inspection/packaging.
 pkgname=dux-qml-common-touch
-pkgver=2.2.0.r510.g3fc184ff
+pkgver=2.2.0.r511.g088cdf85
 pkgrel=1
 pkgdesc='Shared Dux QML library with touch/mouse parity (Y900 fork)'
 arch=(any)
