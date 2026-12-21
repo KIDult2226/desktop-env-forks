@@ -4,37 +4,37 @@
   "components": {
     "smithay": {
       "repo": "KIDult2226/smithay",
-      "ref": "integration/desktop",
-      "commit": "504fee453cf5080ad0274b410d747488c9e9f087",
+      "ref": "main",
+      "commit": "7089497600c084feb839d13e54f38589a48d2013",
       "package": null
     },
     "niri": {
       "repo": "KIDult2226/niri",
-      "ref": "integration/desktop",
-      "commit": "862eabefb4f8b891836a68287b9b77c1afb8f586",
+      "ref": "main",
+      "commit": "7512491766710ec05296ad79a90535b7853cf8c5",
       "package": "niri"
     },
     "dux-shell": {
       "repo": "KIDult2226/DankMaterialShell",
-      "ref": "integration/desktop",
-      "commit": "10fcda481b3f37951ff8efbf21d2b49467225152",
+      "ref": "main",
+      "commit": "460f78a5ece31aea5e99f7f4b3ea29e80658dc6e",
       "package": "dux-shell"
     },
     "dux-qml-common": {
       "repo": "KIDult2226/dux-qml-common",
-      "ref": "integration/desktop",
-      "commit": "ae82ee688406e437f7158fb4f470586b45d65147",
+      "ref": "main",
+      "commit": "77f13165418d89ac218c500c7feb088013d65985",
       "package": null
     },
     "dux-files": {
       "repo": "KIDult2226/dux-files",
-      "ref": "integration/desktop",
-      "commit": "04a43fd392c7857bc9e14c524938528dd2f2897b",
+      "ref": "main",
+      "commit": "4fd25cafa23c7e1b7dde706359436de899689635",
       "package": "dux-files"
     },
     "dux-qt-runtime": {
       "repo": "KIDult2226/dux-qt-runtime",
-      "ref": "integration/desktop",
+      "ref": "main",
       "commit": "9de26830ac342aa11a63eabacea302c00d42a5e9",
       "package": "dux-qt-runtime"
     },
@@ -46,14 +46,14 @@
     },
     "dux-plugin-zones": {
       "repo": "KIDult2226/dux-zones",
-      "ref": "integration/desktop",
-      "commit": "e71f94939acfadeed978cb067c78ff000530a458",
+      "ref": "main",
+      "commit": "3d91b5c73480d9e839b7eb898e74de076f0268fb",
       "package": "dux-plugin-zones"
     },
     "dux-plugin-virtualkeyboard": {
       "repo": "KIDult2226/dux-virtualkeyboard",
-      "ref": "integration/desktop",
-      "commit": "4a88f14762eae896b56890aac8216a447f6df174",
+      "ref": "main",
+      "commit": "915693f29d92ad1eb811f10e66dc30ac950a6c49",
       "package": "dux-plugin-virtualkeyboard"
     }
   }

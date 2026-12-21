@@ -1,6 +1,6 @@
 # Maintainer: KIDult2226 <KIDult2226 at users dot noreply dot github dot com>
 # Y900 / desktop fork recipe. Tracks KIDult2226/dux-qt-runtime's
-# integration/desktop branch, which carries the icon image provider thread fix.
+# main branch, which carries the icon image provider thread fix.
 pkgname=dux-qt-runtime-git
 pkgver=0.4.88.r1.g9de26830
 pkgrel=1
@@ -15,7 +15,7 @@ makedepends=(cli11 cmake git ninja pkgconf qt6-shadertools spirv-tools vulkan-he
 provides=('dux-qt-runtime' 'dux-qt-base' 'libdux-qt-runtime.so')
 conflicts=('dux-qt-runtime' 'dux-qt-runtime-bin' 'dux-qt-base' 'dux-qt-base-git' 'dux-qt-base-bin')
 replaces=('dux-qt-base' 'dux-qt-base-git')
-source=("dux-qt-runtime::git+https://github.com/KIDult2226/dux-qt-runtime.git#branch=integration/desktop")
+source=("dux-qt-runtime::git+https://github.com/KIDult2226/dux-qt-runtime.git#branch=main")
 sha256sums=('SKIP')
 
 pkgver() {

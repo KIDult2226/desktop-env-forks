@@ -2,19 +2,19 @@
   "niri": {
     "kind": "pkgbuild",
     "upstream": { "repo": "niri-wm/niri", "ref": "main" },
-    "local": { "repo": "KIDult2226/niri", "ref": "integration/desktop" },
+    "local": { "repo": "KIDult2226/niri", "ref": "main" },
     "qml_url": {}
   },
   "dux-qt-runtime": {
     "kind": "pkgbuild",
     "upstream": { "repo": "duxlabs-dev/dux-qt-runtime", "ref": "master" },
-    "local": { "repo": "KIDult2226/dux-qt-runtime", "ref": "integration/desktop" },
+    "local": { "repo": "KIDult2226/dux-qt-runtime", "ref": "main" },
     "qml_url": {}
   },
   "dux-shell": {
     "kind": "pkgbuild",
     "upstream": { "repo": "duxlabs-dev/dux-shell", "ref": "master" },
-    "local": { "repo": "KIDult2226/DankMaterialShell", "ref": "integration/desktop" },
+    "local": { "repo": "KIDult2226/DankMaterialShell", "ref": "main" },
     "qml_url": {
       "upstream": "https://github.com/duxlabs-dev/dux-qml-common.git",
       "local": "https://github.com/KIDult2226/dux-qml-common.git"
@@ -23,7 +23,7 @@
   "dux-files": {
     "kind": "pkgbuild",
     "upstream": { "repo": "duxlabs-dev/dux-files", "ref": "master" },
-    "local": { "repo": "KIDult2226/dux-files", "ref": "integration/desktop" },
+    "local": { "repo": "KIDult2226/dux-files", "ref": "main" },
     "qml_url": {
       "upstream": "https://github.com/duxlabs-dev/dux-qml-common.git",
       "local": "https://github.com/KIDult2226/dux-qml-common.git"

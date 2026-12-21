@@ -5,7 +5,7 @@
 niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 分支**。用本仓库 `desktop-env-forks:main` 作为唯一集成主线：
 
 - `stacks/desktop.json` 固定每个组件的 repo + commit。
-- 组件代码在各自 `integration/desktop` 分支。
+- 组件代码在各自 `main` 分支（各仓库已把 `integration/desktop` 与文档分支整合到 `main`）。
 - 集成 PR 只改 `stacks/desktop.json` 的 pin；不改组件源码。
 - `build-all` 默认按 stack 同时编 x86_64 和 aarch64。指定 `project` 可只构建一个包，不产生整栈归档。
 
@@ -28,16 +28,16 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 
 | 组件 | 仓库 | 分支 | commit | 说明 |
 | --- | --- | --- | --- | --- |
-| Smithay HDR | `KIDult2226/smithay` | `integration/desktop` | `504fee453cf5080ad0274b410d747488c9e9f087` | 对齐 `18f064c3`；矩形 winit 输出的触摸按下和松开均按实际高度换算 |
-| niri | `KIDult2226/niri` | `integration/desktop` | `862eabefb4f8b891836a68287b9b77c1afb8f586` | 延迟开窗原点、手势取消、重触编辑框、按实际输出状态切换 HDR |
-| Dux Shell | `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `10fcda481b3f37951ff8efbf21d2b49467225152` | Dock、触控、转屏与启动器集成；qml `ae82ee68`、runtime `9de26830` |
-| dux-qml-common | `KIDult2226/dux-qml-common` | `integration/desktop` | `ae82ee688406e437f7158fb4f470586b45d65147` | 基于上游 `v2.2.1`；保留触控/鼠标一致性与多选补丁 |
-| dux-files | `KIDult2226/dux-files` | `integration/desktop` | `04a43fd392c7857bc9e14c524938528dd2f2897b` | 基于上游 `v2.2.1`；保留长按、拖动与多选补丁；`pr/touch-scroll` 仍为 `deb063a` |
-| dux-qt-runtime | `KIDult2226/dux-qt-runtime` | `integration/desktop` | `9de26830ac342aa11a63eabacea302c00d42a5e9` | 基于上游 `v0.4.88`；Dux 与 Files 的 `libdux-qt-runtime.so` 提供者；icon image provider 线程安全修复 |
+| Smithay HDR | `KIDult2226/smithay` | `main` | `7089497600c084feb839d13e54f38589a48d2013` | 对齐上游 `ac5991ed`；矩形 winit 输出的触摸按下和松开均按实际高度换算 |
+| niri | `KIDult2226/niri` | `main` | `7512491766710ec05296ad79a90535b7853cf8c5` | 对齐上游 `a5920c9c`；含触控、HDR、转屏锁屏动画、Zones 联动手势与文档 |
+| Dux Shell | `KIDult2226/DankMaterialShell` | `main` | `460f78a5ece31aea5e99f7f4b3ea29e80658dc6e` | 对齐上游 `0b4a0239`；Dock、触控、转屏与启动器集成；qml `77f13165`、runtime `9de26830` |
+| dux-qml-common | `KIDult2226/dux-qml-common` | `main` | `77f13165418d89ac218c500c7feb088013d65985` | 对齐上游 `e34fbea8`；基于 `v2.2.1`；保留触控/鼠标一致性与多选补丁 |
+| dux-files | `KIDult2226/dux-files` | `main` | `4fd25cafa23c7e1b7dde706359436de899689635` | 对齐上游 `e3b9ec6f`；基于 `v2.2.1`；保留长按、拖动与多选补丁 |
+| dux-qt-runtime | `KIDult2226/dux-qt-runtime` | `main` | `9de26830ac342aa11a63eabacea302c00d42a5e9` | 基于上游 `v0.4.88`；Dux 与 Files 的 `libdux-qt-runtime.so` 提供者；icon image provider 线程安全修复 |
 | Quickshell | `quickshell-mirror/quickshell` | `master` | `9b0f339b19057f4731bf3b48293307d7ef241671` | Dux Shell 2.0 实际使用；本机已装 `0.3.2.r11.g9b0f339` |
 | Network-Indicator | `KIDult2226/Network-Indicator` | `main` | `874f572f49ae7c81ecab9f3a18bfc995b39ba153` | 上下行独立宽度，另行安装，不是矩阵包 |
-| dux-plugin-zones | `KIDult2226/dux-zones` | `integration/desktop` | `e71f94939acfadeed978cb067c78ff000530a458` | `duxZones`：跨屏预览跟随目标屏，取消不吸附 |
-| dux-plugin-virtualkeyboard | `KIDult2226/dux-virtualkeyboard` | `integration/desktop` | `4a88f14762eae896b56890aac8216a447f6df174` | `virtualKeyboard`：拖离停靠时保持松手落点，收起可中断切换，区分保护套与在线键盘 |
+| dux-plugin-zones | `KIDult2226/dux-zones` | `main` | `3d91b5c73480d9e839b7eb898e74de076f0268fb` | `duxZones`：跨屏预览跟随目标屏，取消不吸附；含与 niri 原生拖拽互斥 |
+| dux-plugin-virtualkeyboard | `KIDult2226/dux-virtualkeyboard` | `main` | `915693f29d92ad1eb811f10e66dc30ac950a6c49` | `virtualKeyboard`：拖离停靠时保持松手落点，收起可中断切换，区分保护套与在线键盘 |
 
 ### Quickshell 修正
 

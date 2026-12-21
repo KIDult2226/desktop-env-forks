@@ -1,6 +1,6 @@
 pkgbase = dux-files-touch
 	pkgdesc = Dux Files with touch selection, gestures and keyboard support
-	pkgver = 2.2.1.r312.g04a43fd3
+	pkgver = 2.2.1.r318.g4fd25caf
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/KIDult2226/dux-files
@@ -27,7 +27,7 @@ pkgbase = dux-files-touch
 	conflicts = dux-files-git
 	conflicts = dux-files
 	options = !debug
-	source = dux-files::git+https://github.com/KIDult2226/dux-files.git#branch=integration/desktop
+	source = dux-files::git+https://github.com/KIDult2226/dux-files.git#branch=main
 	sha256sums = SKIP
 
 pkgname = dux-files-touch

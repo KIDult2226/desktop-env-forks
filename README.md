@@ -46,13 +46,13 @@
 
 | 项目 | 上游 | Fork / 分支 | 主题 | 状态 |
 | --- | --- | --- | --- | --- |
-| niri | `niri-wm/niri` | `KIDult2226/niri:integration/desktop` | HDR、手势、OpenMorph、整屏旋转、拖动与编辑焦点事件 | 已推送，安装版可能较旧 |
-| Dux Shell | `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell:integration/desktop` | Dock、托盘、触控、转屏、输入事件转发 | 已推送，安装版可能较旧 |
-| Dux Zones | 独立插件 | `KIDult2226/dux-zones:integration/desktop` | 拖动分区、跨屏与取消 | 纳入 stack |
-| 虚拟键盘 | `sitolam/dux-plugins` | `KIDult2226/dux-virtualkeyboard:integration/desktop` | 分离键盘、Fcitx5、实体键盘检测 | 纳入 stack |
-| dux-files | `duxlabs-dev/dux-files` | `KIDult2226/dux-files`：`integration/desktop`（PR #150 原分支 `pr/touch-scroll`） | 触控文件浏览器、QML CI | 已对齐；PR #150 open |
-| dux-qml-common | `duxlabs-dev/dux-qml-common` | `KIDult2226/dux-qml-common`：`integration/desktop`（PR #81 原分支 `pr/touch-scroll`） | 共享 FileBrowser 的触控/鼠标一致性与多选 | 已对齐；PR #81 open |
-| dux-qt-runtime | `duxlabs-dev/dux-qt-runtime` | `KIDult2226/dux-qt-runtime:integration/desktop`（基于 `v0.4.88`） | 为 `dms qs` 和 `dfiles qs` 提供共享运行库；修复 icon image provider 在 pixmap 线程创建平台 icon engine 的崩溃 | 纳入 stack |
+| niri | `niri-wm/niri` | `KIDult2226/niri:main` | HDR、手势、OpenMorph、整屏旋转、拖动与编辑焦点事件 | 已推送，安装版可能较旧 |
+| Dux Shell | `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell:main` | Dock、托盘、触控、转屏、输入事件转发 | 已推送，安装版可能较旧 |
+| Dux Zones | 独立插件 | `KIDult2226/dux-zones:main` | 拖动分区、跨屏与取消 | 纳入 stack |
+| 虚拟键盘 | `sitolam/dux-plugins` | `KIDult2226/dux-virtualkeyboard:main` | 分离键盘、Fcitx5、实体键盘检测 | 纳入 stack |
+| dux-files | `duxlabs-dev/dux-files` | `KIDult2226/dux-files`：`main`（PR #150 原分支 `pr/touch-scroll`） | 触控文件浏览器、QML CI | 已对齐；PR #150 open |
+| dux-qml-common | `duxlabs-dev/dux-qml-common` | `KIDult2226/dux-qml-common`：`main`（PR #81 原分支 `pr/touch-scroll`） | 共享 FileBrowser 的触控/鼠标一致性与多选 | 已对齐；PR #81 open |
+| dux-qt-runtime | `duxlabs-dev/dux-qt-runtime` | `KIDult2226/dux-qt-runtime:main`（基于 `v0.4.88`） | 为 `dms qs` 和 `dfiles qs` 提供共享运行库；修复 icon image provider 在 pixmap 线程创建平台 icon engine 的崩溃 | 纳入 stack |
 | Quickshell | `quickshell-mirror/quickshell` | `master` | 独立程序；不是 Dux 的共享运行库 | legacy Clavis 不参与构建 |
 | Dux Shell / ICC（DankMaterialShell） | `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell`：`icc-per-output` | 每输出 ICC 色彩配置 + 色温 | PR #3388 已合并 |
 | Network-Indicator | `gemb0-0/Network-Indicator` | `KIDult2226/Network-Indicator`：`main` | 进程网速卡片、排序、汉化 | 已推送；本机 DMS 验证 |
@@ -392,7 +392,7 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 
 ## 集成主线
 
-各组件在自己的 `integration/desktop` 分支集成，由 `desktop-env-forks:main` 的 `stacks/desktop.json` 锁定提交。`build-all` 默认同时编 x86_64 和 aarch64；也可指定一个组件和一个架构，单包构建不生成整栈归档。说明见 [INTEGRATION.md](INTEGRATION.md)。
+各组件在自己的 `main` 分支集成，由 `desktop-env-forks:main` 的 `stacks/desktop.json` 锁定提交。`build-all` 默认同时编 x86_64 和 aarch64；也可指定一个组件和一个架构，单包构建不生成整栈归档。说明见 [INTEGRATION.md](INTEGRATION.md)。
 
 ## arm64 构建
 

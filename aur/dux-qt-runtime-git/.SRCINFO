@@ -43,7 +43,7 @@ pkgbase = dux-qt-runtime-git
 	replaces = dux-qt-base
 	replaces = dux-qt-base-git
 	options = !debug
-	source = dux-qt-runtime::git+https://github.com/KIDult2226/dux-qt-runtime.git#branch=integration/desktop
+	source = dux-qt-runtime::git+https://github.com/KIDult2226/dux-qt-runtime.git#branch=main
 	sha256sums = SKIP
 
 pkgname = dux-qt-runtime-git
