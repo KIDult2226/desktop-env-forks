@@ -36,7 +36,7 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 | dux-qt-runtime | `KIDult2226/dux-qt-runtime` | `main` | `9de26830ac342aa11a63eabacea302c00d42a5e9` | 基于上游 `v0.4.88`；Dux 与 Files 的 `libdux-qt-runtime.so` 提供者；icon image provider 线程安全修复 |
 | Quickshell | `quickshell-mirror/quickshell` | `master` | `9b0f339b19057f4731bf3b48293307d7ef241671` | Dux Shell 2.0 实际使用；本机已装 `0.3.2.r11.g9b0f339` |
 | Network-Indicator | `KIDult2226/Network-Indicator` | `main` | `874f572f49ae7c81ecab9f3a18bfc995b39ba153` | 上下行独立宽度，另行安装，不是矩阵包 |
-| dux-plugin-zones | `KIDult2226/dux-zones` | `main` | `3d91b5c73480d9e839b7eb898e74de076f0268fb` | `duxZones`：跨屏预览跟随目标屏，取消不吸附；含与 niri 原生拖拽互斥 |
+| dux-plugin-zones | `KIDult2226/dux-zones` | `main` | `8c16a42388e9444463f651dce6e23a405f7f8c6e` | `duxZones`：跨屏预览跟随目标屏，取消不吸附；仅指针进入布局条时接管并停用 niri 原生拖拽 |
 | dux-plugin-virtualkeyboard | `KIDult2226/dux-virtualkeyboard` | `main` | `915693f29d92ad1eb811f10e66dc30ac950a6c49` | `virtualKeyboard`：拖离停靠时保持松手落点，收起可中断切换，区分保护套与在线键盘 |
 
 ### Quickshell 修正

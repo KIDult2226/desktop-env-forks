@@ -47,7 +47,7 @@
     "dux-plugin-zones": {
       "repo": "KIDult2226/dux-zones",
       "ref": "main",
-      "commit": "3d91b5c73480d9e839b7eb898e74de076f0268fb",
+      "commit": "8c16a42388e9444463f651dce6e23a405f7f8c6e",
       "package": "dux-plugin-zones"
     },
     "dux-plugin-virtualkeyboard": {

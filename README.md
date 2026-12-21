@@ -76,7 +76,7 @@
 | `KIDult2226/quickshell` | `dms-preview-local` | `d74f6a5` | legacy ClavisShell 1.x，不参与构建 |
 | `KIDult2226/DankMaterialShell` | `icc-per-output` | `a1919760` | ICC PR |
 | `KIDult2226/Network-Indicator` | `main` | `874f572f` | 上传、下载分别预留宽度；独立安装 |
-| `KIDult2226/dux-zones` | `main` | `3d91b5c7` | DMS 插件 `duxZones`；与 niri 原生拖拽互斥 |
+| `KIDult2226/dux-zones` | `main` | `8c16a423` | DMS 插件 `duxZones`；仅指针进入布局条时接管，区域外保持 niri 原生拖拽 |
 | `KIDult2226/dux-virtualkeyboard` | `main` | `915693f2` | 分离数字行、重触唤起、拖动落点与切换动效、磁吸键盘识别 |
 
 当前 stack 以 [`stacks/desktop.json`](stacks/desktop.json) 为准；上游对齐记录见 [INTEGRATION.md](INTEGRATION.md)。
@@ -205,7 +205,7 @@ Fork：<https://github.com/KIDult2226/niri>
 - 自动弹出需要应用支持 text-input-v3、输入法就绪和设备探测完成。接入实体键盘会收起自动弹出的面板；拔出不会立即弹出。悬浮时键盘外的点击仍交给应用。
 - Y900 的磁吸键盘拔掉后仍有输入节点。[配置 niri 开关事件](https://github.com/KIDult2226/dux-virtualkeyboard/tree/main#notes)后，支持 `keyboard_online` 的驱动能区分仅接入保护套和已通信的键盘。旧驱动只报告供电状态，不能可靠区分。USB 和蓝牙键盘仍独立计数。
 - 想保留手动悬浮，又不让自动弹出的键盘挡住输入框，可同时开启“默认悬浮”和“自动弹出时停靠底部”。WeTypeX 用户还可开启“用 Shift 切换中英文”，点候选栏的 `a` / `中` 切换；普通 Shift 仍用于大写。
-- [duxZones](https://github.com/KIDult2226/dux-zones/tree/main)：拖动预览随所在屏更新；仅正常松手提交吸附，取消或窗口消失时清理。旧拖动的结束事件不会清掉新拖动。
+- [duxZones](https://github.com/KIDult2226/dux-zones/tree/main)：拖动时布局条保持可见，但只有指针进入布局条（或启用的全屏网格格子）才暂停 niri 原生排列并接管吸附；指针离开布局条立即恢复 niri 原生窗口拖拽。仅正常松手提交吸附，取消或窗口消失时清理。旧拖动的结束事件不会清掉新拖动。
 - 两个包只安装插件，不修改用户的启用列表。Y900 日常桌面上，触摸和鼠标向上拖离停靠时，手柄都停在松开的位置。立即收起不会弹回。打开“减弱动效”后，弹收、分离和数字页切换直接到位。候选栏、翻页和中英文混输另在隔离桌面验证；实物插拔、触笔、振动和物理转屏仍需单独验收。
 
 ## dux-files

@@ -1,6 +1,6 @@
 pkgbase = dux-plugin-zones
 	pkgdesc = Zone/layout plugin for Dux Shell (DMS)
-	pkgver = 0.0.0.r20.g3d91b5c7
+	pkgver = 0.0.0.r21.g8c16a423
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/KIDult2226/dux-zones
