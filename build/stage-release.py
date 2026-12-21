@@ -18,7 +18,7 @@ NAMES = {
     'niri': 'niri-dux-touch',
     'dux-shell': 'dux-shell-touch',
     'dux-files': 'dux-files-touch',
-    'dux-qt-base': 'dux-qt-base-git',
+    'dux-qt-runtime': 'dux-qt-runtime-git',
     'quickshell': 'quickshell-git',
 }
 

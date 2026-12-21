@@ -1,7 +1,7 @@
 # Maintainer: KIDult2226 <KIDult2226 at users dot noreply dot github dot com>
 # Y900 / AUR Linux ARM64 fork. Builds the continuous integration/desktop branch.
 pkgname=dux-plugin-zones
-pkgver=0.0.0.r16.g3f5197e4
+pkgver=0.0.0.r17.ge71f9493
 pkgrel=1
 epoch=1
 pkgdesc='Zone/layout plugin for Dux Shell (DMS)'

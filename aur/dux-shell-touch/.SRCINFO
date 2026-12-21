@@ -1,6 +1,6 @@
 pkgbase = dux-shell-touch
 	pkgdesc = Dux Shell with niri touch, dock and rotation integration
-	pkgver = 2.2.0.r6317.gcae7dd74
+	pkgver = 2.2.0.r6337.g10fcda48
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/KIDult2226/DankMaterialShell
@@ -11,7 +11,7 @@ pkgbase = dux-shell-touch
 	makedepends = go
 	makedepends = make
 	makedepends = gcc
-	depends = libdux-qt-base.so
+	depends = libdux-qt-runtime.so
 	depends = qt6-declarative
 	depends = accountsservice
 	depends = dgop

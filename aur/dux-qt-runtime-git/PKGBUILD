@@ -1,25 +1,25 @@
 # Maintainer: KIDult2226 <KIDult2226 at users dot noreply dot github dot com>
-# The AUR name dux-qt-base-git is already owned by the upstream maintainer
-# (bbedward/Avenge Media). This recipe pins the Y900 stack commit for local
-# reproducibility/fallback and cannot be submitted under the same AUR name.
-pkgname=dux-qt-base-git
-pkgver=0.4.77.r3.g5045e5a8
+# Y900 / desktop fork recipe. Tracks KIDult2226/dux-qt-runtime's
+# integration/desktop branch, which carries the icon image provider thread fix.
+pkgname=dux-qt-runtime-git
+pkgver=0.4.88.r1.g9de26830
 pkgrel=1
 epoch=1
 pkgdesc='Quickshell runtime as a shared library for Dux Shell and Files'
 arch=(x86_64 aarch64)
-url='https://github.com/duxlabs-dev/dux-qt-base'
+url='https://github.com/KIDult2226/dux-qt-runtime'
 license=(LGPL-3.0-only)
 options=(!debug)
-depends=(qt6-base qt6-declarative qt6-wayland qt6-svg libdrm libxkbcommon wayland libpipewire libxcb pam polkit glib2 cpptrace mesa libglvnd gcc-libs)
-makedepends=(cmake ninja pkgconf git qt6-shadertools spirv-tools cli11 wayland-protocols vulkan-headers)
-provides=(dux-qt-base libdux-qt-base.so)
-conflicts=(dux-qt-base dux-qt-base-bin)
-source=("dux-qt-base::git+https://github.com/duxlabs-dev/dux-qt-base.git#commit=5045e5a8ee53384369b27058ae8e10f7836376bd")
+depends=(cpptrace gcc-libs glib2 libdrm libglvnd libpipewire libxcb libxkbcommon mesa pam polkit qt6-base qt6-declarative qt6-svg qt6-wayland wayland)
+makedepends=(cli11 cmake git ninja pkgconf qt6-shadertools spirv-tools vulkan-headers wayland-protocols)
+provides=('dux-qt-runtime' 'dux-qt-base' 'libdux-qt-runtime.so')
+conflicts=('dux-qt-runtime' 'dux-qt-runtime-bin' 'dux-qt-base' 'dux-qt-base-git' 'dux-qt-base-bin')
+replaces=('dux-qt-base' 'dux-qt-base-git')
+source=("dux-qt-runtime::git+https://github.com/KIDult2226/dux-qt-runtime.git#branch=integration/desktop")
 sha256sums=('SKIP')
 
 pkgver() {
-  cd "$srcdir/dux-qt-base"
+  cd "$srcdir/dux-qt-runtime"
   local v
   v="$(git describe --long --tags --abbrev=8 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')" || true
   if [ -n "$v" ]; then
@@ -30,7 +30,7 @@ pkgver() {
 }
 
 build() {
-  cd "$srcdir/dux-qt-base"
+  cd "$srcdir/dux-qt-runtime"
   cmake -S . -B build -GNinja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
@@ -41,7 +41,7 @@ build() {
 }
 
 package() {
-  cd "$srcdir/dux-qt-base"
+  cd "$srcdir/dux-qt-runtime"
   DESTDIR="$pkgdir" cmake --install build
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE LICENSE-GPL UPSTREAM.md
 }

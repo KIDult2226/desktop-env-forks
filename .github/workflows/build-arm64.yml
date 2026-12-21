@@ -21,7 +21,7 @@ on:
         options:
           - all
           - niri
-          - dux-qt-base
+          - dux-qt-runtime
           - dux-shell
           - dux-files
           - quickshell

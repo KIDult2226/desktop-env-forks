@@ -1,6 +1,6 @@
 pkgbase = niri-dux-touch
 	pkgdesc = Niri with Dux touch gestures, HDR and rotation transitions
-	pkgver = 26.04.r3239.g06e3a5b6
+	pkgver = 26.04.r3249.g862eabef
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/KIDult2226/niri

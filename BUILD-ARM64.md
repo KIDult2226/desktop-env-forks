@@ -31,16 +31,16 @@ gh workflow run build-all.yml -f stack=desktop -f arch=both -f project=all
 | 项目 | 包名 | 运行时依赖 |
 | --- | --- | --- |
 | niri | `niri-dux-touch` | 提供 `niri`，含触摸、HDR、旋转动画 |
-| dux-qt-base | `dux-qt-base-git` | Qt6、Wayland |
-| dux-shell | `dux-shell-touch` | `libdux-qt-base.so`、`qt6-declarative`、`accountsservice`、`dgop`，提供 `dux-shell` 和 `dms-shell` |
-| dux-files | `dux-files-touch` | `libdux-qt-base.so`、`qt6-declarative`，提供 `dux-files` 和 `dfiles` |
+| dux-qt-runtime | `dux-qt-runtime-git` | Qt6、Wayland；提供 `libdux-qt-runtime.so` |
+| dux-shell | `dux-shell-touch` | `libdux-qt-runtime.so`、`qt6-declarative`、`accountsservice`、`dgop`，提供 `dux-shell` 和 `dms-shell` |
+| dux-files | `dux-files-touch` | `libdux-qt-runtime.so`、`qt6-declarative`，提供 `dux-files` 和 `dfiles` |
 | quickshell | `quickshell-git` | Qt6、Wayland、`jemalloc`、`cpptrace`、Mesa、libglvnd |
 | dux-plugin-zones | `dux-plugin-zones` | `dms-shell`、`niri`、`bash` |
 | dux-plugin-virtualkeyboard | `dux-plugin-virtualkeyboard` | `dms-shell`、`systemd`、`fcitx5`；`ydotool` 仅作旧版后备 |
 
 每个包单独上传；`desktop-stack-bundle` 还提供 `desktop-stack-<arch>.tar.gz`，包含 `stack.json`、各架构包目录和 `SHA256SUMS`。解压后先在根目录执行 `sha256sum -c SHA256SUMS`。按架构选取包，不要跨架构混装。校验和用于检测损坏，不是发布签名。
 
-集成包使用不同于发行版的名称，避免 `pacman -Syu` 把定制版替换成上游版。程序命令仍是 `niri`、`dms`、`dfiles`。联网并核对校验文件后，一次性把同一目录的七个包交给 `pacman -U`，让它在同一事务内处理依赖和冲突。遇到移除其他软件或阻断依赖的提示先停下核对，不要强制覆盖。Dux、Files 使用 `dux-qt-base-git` 提供的 LGPL 共享库，独立 `quickshell-git` 不替代它。插件安装到 `/etc/xdg/quickshell/dms-plugins/{duxZones,virtualKeyboard}/`，从 Dux 启用；已有同 ID 用户副本时先检查加载路径。
+集成包使用不同于发行版的名称，避免 `pacman -Syu` 把定制版替换成上游版。程序命令仍是 `niri`、`dms`、`dfiles`。联网并核对校验文件后，一次性把同一目录的七个包交给 `pacman -U`，让它在同一事务内处理依赖和冲突。遇到移除其他软件或阻断依赖的提示先停下核对，不要强制覆盖。Dux、Files 使用 `dux-qt-runtime-git` 提供的 LGPL 共享库，独立 `quickshell-git` 不替代它。插件安装到 `/etc/xdg/quickshell/dms-plugins/{duxZones,virtualKeyboard}/`，从 Dux 启用；已有同 ID 用户副本时先检查加载路径。
 
 在 Dux 触摸手势设置中按需启用转屏。需要 `iio-sensor-proxy`、`jq` 与 niri 会话中的 `niri-rotate.service`。只有唯一活动内屏才会旋转；有多块内屏时用服务环境变量 `NIRI_ROTATE_OUTPUT` 指定，`NIRI_ROTATE_OFFSET` 只接受 0/90/180/270。安装不会替用户启动服务。
 
@@ -75,7 +75,7 @@ build/makepkg-in-arch.sh            两个架构的容器内构建入口
 build/stage-release.py              校验产物、准备离线包及可选签名仓库
 build/aur/                          AUR 二进制配方模板及配方许可证
 packages/niri/PKGBUILD.in
-packages/dux-qt-base/PKGBUILD.in
+packages/dux-qt-runtime/PKGBUILD.in
 packages/dux-shell/PKGBUILD.in
 packages/dux-files/PKGBUILD.in
 packages/quickshell/PKGBUILD.in
@@ -98,7 +98,7 @@ PKGBUILD 里的 `@SRC_URL@`、`@SRC_REF@`、`@SRC_KIND@`、`@QML_URL@`、`@QML_C
 ## 已知限制
 
 - 原生构建通过不等于目标板图形会话可用。桌面包不提供 Y900 内核、固件、设备树或 Android 容器。
-- Quickshell 和 dux-qt-base 必须针对目标架构的 Qt 版本构建；Dux、Files 与插件也需在该运行时实测。
+- Quickshell 和 dux-qt-runtime 必须针对目标架构的 Qt 版本构建；Dux、Files 与插件也需在该运行时实测。
 - 14 GB 磁盘对 Qt6 + Rust 全量构建偏紧；workflow 已清理 pacman 缓存，仍需观察。
 - GitHub Actions `build-all.yml` 传入 `release_tag` 会在构建成功后创建/更新 Release 并生成 `y900.db`；`publish-pacman-repo.yml` 可为已有 Release 重建 `y900.db`。当前仓库数据库未签名，板端使用 `SigLevel = Optional TrustAll`；若要 `Required` 签名需另配签名密钥。
 
@@ -126,7 +126,7 @@ Server = https://github.com/KIDult2226/desktop-env-forks/releases/latest/downloa
 sudo pacman -Sy
 yay -Sy
 yay -S niri-dux-touch dux-shell-touch dux-files-touch quickshell-git \
-  dux-qt-base-git dux-plugin-zones dux-plugin-virtualkeyboard
+  dux-qt-runtime-git dux-plugin-zones dux-plugin-virtualkeyboard
 ```
 
 `yay -S` 只下载 release 里的预编译 `.pkg.tar.zst` 并用 pacman 安装，不在板端或主机构建源码。`niri-dux-desktop-bin` 的本地 PKGBUILD 也在 `aur/`，必要时可 `yay -Bi .`（仅解包预编译包）。
@@ -164,8 +164,8 @@ SigLevel = Required TrustedOnly
 Server = https://github.com/KIDult2226/desktop-env-forks/releases/latest/download
 ```
 
-`sudo pacman -Syu` 会按包版本更新已安装的同名定制包，不需要在平板上重新编译。首次从仓库安装时显式指定 `niri-dux-touch dux-shell-touch dux-files-touch dux-qt-base-git quickshell-git dux-plugin-zones dux-plugin-virtualkeyboard`。这只管理桌面，不提供平板内核、刷机或固件更新功能。
+`sudo pacman -Syu` 会按包版本更新已安装的同名定制包，不需要在平板上重新编译。首次从仓库安装时显式指定 `niri-dux-touch dux-shell-touch dux-files-touch dux-qt-runtime-git quickshell-git dux-plugin-zones dux-plugin-virtualkeyboard`。这只管理桌面，不提供平板内核、刷机或固件更新功能。
 
 **AUR 渠道（二选一）**：`release/aur/` 含 `niri-dux-desktop-bin` 的 `PKGBUILD`、`.SRCINFO` 与配方许可证。它按架构下载固定版本的六个定制组件，校验后合并为一个包；独立 Quickshell 直接依赖发行版提供者，避免重复提交上游包。不要与七包仓库混装。先实测两个架构和所有公开下载链接，再按 [AUR 提交准则](https://wiki.archlinux.org/title/AUR_submission_guidelines) 用 AUR 账户提交这三个文本文件；不得上传二进制、密钥或私人配置。更新 AUR 需要随新 Release 一起更新配方版本和哈希，不能仅推送 GitHub 附件。
 
-仓库内 `aur/<package>/` 另存各 Y900 组件及合并二进制 `niri-dux-desktop-bin` 的源码配方与 `.SRCINFO`（`niri-dux-touch`、`dux-shell-touch`、`dux-files-touch`、`dux-qml-common-touch`、`dux-qt-base-git`、`dux-plugin-zones`、`dux-plugin-virtualkeyboard`、`mark-shot-dux`、`niri-dux-desktop-bin`）。它们跟踪对应 fork 的 `integration/desktop` / `dux-local` 分支并用 `pkgver()` 计算版本；源分支 rebase 或发布新包后，在各自目录重跑 `makepkg --printsrcinfo > .SRCINFO` 再提交 AUR；`niri-dux-desktop-bin` 由 `stage-release.py` 按新 `desktop-$VERSION` Release 重新生成。`dux-qt-base-git` 的 AUR 名称已由上游维护者占用，正常安装直接使用 AUR 的 `dux-qt-base`/`dux-qt-base-git`；`droidloom` 依赖其 Rust 包构建器与 Android 镜像，不适合直接作为 AUR 源码包。
+仓库内 `aur/<package>/` 另存各 Y900 组件及合并二进制 `niri-dux-desktop-bin` 的源码配方与 `.SRCINFO`（`niri-dux-touch`、`dux-shell-touch`、`dux-files-touch`、`dux-qml-common-touch`、`dux-qt-runtime-git`、`dux-plugin-zones`、`dux-plugin-virtualkeyboard`、`mark-shot-dux`、`niri-dux-desktop-bin`）。它们跟踪对应 fork 的 `integration/desktop` / `dux-local` 分支并用 `pkgver()` 计算版本；源分支 rebase 或发布新包后，在各自目录重跑 `makepkg --printsrcinfo > .SRCINFO` 再提交 AUR；`niri-dux-desktop-bin` 由 `stage-release.py` 按新 `desktop-$VERSION` Release 重新生成。`dux-qt-runtime-git` 的 AUR 名称已由上游维护者占用，本仓库配方用于本地/CI 复现；正式发布前需换用本仓库自有包名或仓库。`droidloom` 依赖其 Rust 包构建器与 Android 镜像，不适合直接作为 AUR 源码包。

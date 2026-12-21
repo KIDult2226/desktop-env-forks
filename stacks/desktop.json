@@ -17,26 +17,26 @@
     "dux-shell": {
       "repo": "KIDult2226/DankMaterialShell",
       "ref": "integration/desktop",
-      "commit": "02ce54e1280e2f5ae47c6d66fec219cd150e37f0",
+      "commit": "10fcda481b3f37951ff8efbf21d2b49467225152",
       "package": "dux-shell"
     },
     "dux-qml-common": {
       "repo": "KIDult2226/dux-qml-common",
       "ref": "integration/desktop",
-      "commit": "be007c29ff28a8ab468c1a2867eb5b31780b9796",
+      "commit": "ae82ee688406e437f7158fb4f470586b45d65147",
       "package": null
     },
     "dux-files": {
       "repo": "KIDult2226/dux-files",
       "ref": "integration/desktop",
-      "commit": "73c4d390af8db3ff9786ee76d1d2e487f96edf5e",
+      "commit": "04a43fd392c7857bc9e14c524938528dd2f2897b",
       "package": "dux-files"
     },
-    "dux-qt-base": {
-      "repo": "duxlabs-dev/dux-qt-base",
-      "ref": "master",
-      "commit": "5045e5a8ee53384369b27058ae8e10f7836376bd",
-      "package": "dux-qt-base"
+    "dux-qt-runtime": {
+      "repo": "KIDult2226/dux-qt-runtime",
+      "ref": "integration/desktop",
+      "commit": "9de26830ac342aa11a63eabacea302c00d42a5e9",
+      "package": "dux-qt-runtime"
     },
     "quickshell": {
       "repo": "quickshell-mirror/quickshell",

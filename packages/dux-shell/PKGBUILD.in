@@ -16,7 +16,7 @@ if [[ '@SRC_URL@' == https://github.com/KIDult2226/* ]]; then
   conflicts+=(dux-shell dux-shell-git dux-shell-bin dux-shell-local)
 fi
 options=(!debug)
-depends=(libdux-qt-base.so qt6-declarative accountsservice dgop)
+depends=(libdux-qt-runtime.so qt6-declarative accountsservice dgop)
 makedepends=(git go make gcc)
 optdepends=('cava: Audio visualizer'
             'matugen: Dynamic wallpaper-based theming'
@@ -51,7 +51,7 @@ prepare() {
   git submodule sync --recursive || true
   git config submodule.dank-qml-common.url "@QML_URL@"
   git config submodule.dux-qml-common.url "@QML_URL@"
-  git config submodule.dux-qt-base.url "https://github.com/duxlabs-dev/dux-qt-base.git"
+  git config submodule.dux-qt-runtime.url "https://github.com/KIDult2226/dux-qt-runtime.git"
   git -c protocol.file.allow=always submodule update --init dux-qml-common
   if [ -n "@QML_COMMIT@" ]; then
     git -C dux-qml-common fetch --quiet origin "@QML_COMMIT@"

@@ -1,6 +1,6 @@
 pkgbase = dux-files-touch
 	pkgdesc = Dux Files with touch selection, gestures and keyboard support
-	pkgver = 2.2.0.r301.g041fd627
+	pkgver = 2.2.1.r312.g04a43fd3
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/KIDult2226/dux-files
@@ -10,7 +10,7 @@ pkgbase = dux-files-touch
 	makedepends = git
 	makedepends = go
 	makedepends = make
-	depends = libdux-qt-base.so
+	depends = libdux-qt-runtime.so
 	depends = qt6-declarative
 	optdepends = bubblewrap: run external thumbnailers in a sandbox
 	optdepends = ffmpegthumbnailer: video thumbnails

@@ -4,14 +4,14 @@ pkgname=dux-files-touch
 _binname=dfiles
 _appid=dev.duxlabs.files
 _portalservice=org.freedesktop.impl.portal.desktop.dfiles.service
-pkgver=2.2.0.r301.g041fd627
+pkgver=2.2.1.r312.g04a43fd3
 pkgrel=1
 epoch=1
 pkgdesc='Dux Files with touch selection, gestures and keyboard support'
 arch=(x86_64 aarch64)
 url='https://github.com/KIDult2226/dux-files'
 license=(MIT)
-depends=(libdux-qt-base.so qt6-declarative)
+depends=(libdux-qt-runtime.so qt6-declarative)
 makedepends=(git go make)
 optdepends=('bubblewrap: run external thumbnailers in a sandbox'
             'ffmpegthumbnailer: video thumbnails'
@@ -29,7 +29,7 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$srcdir/dux-files"
-  printf '2.2.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
+  printf '2.2.1.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
 }
 
 prepare() {

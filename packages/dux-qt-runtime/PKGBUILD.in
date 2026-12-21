@@ -1,21 +1,22 @@
 # Maintainer: KIDult2226
-pkgname=dux-qt-base-git
+pkgname=dux-qt-runtime-git
 pkgver=0.0.0
-pkgrel=2
+pkgrel=1
 pkgdesc='Quickshell runtime as a shared library for Dux Shell and Files'
 arch=(x86_64 aarch64)
-url='https://github.com/duxlabs-dev/dux-qt-base'
+url='https://github.com/KIDult2226/dux-qt-runtime'
 license=(LGPL-3.0-only)
 options=(!debug)
-depends=(qt6-base qt6-declarative qt6-wayland qt6-svg libdrm libxkbcommon wayland libpipewire libxcb pam polkit glib2 cpptrace mesa libglvnd)
-makedepends=(cmake ninja pkgconf qt6-base qt6-declarative qt6-wayland qt6-shadertools qt6-svg spirv-tools cli11 libdrm libxkbcommon wayland wayland-protocols mesa vulkan-headers libxcb libpipewire pam polkit glib2 cpptrace)
-provides=(dux-qt-base libdux-qt-base.so)
-conflicts=(dux-qt-base dux-qt-base-bin)
-source=("dux-qt-base::git+@SRC_URL@#@SRC_KIND@=@SRC_REF@")
+depends=(qt6-base qt6-declarative qt6-wayland qt6-svg libdrm libxkbcommon wayland libpipewire libxcb pam polkit glib2 cpptrace mesa libglvnd gcc-libs)
+makedepends=(cmake ninja pkgconf git qt6-shadertools spirv-tools cli11 libdrm libxkbcommon wayland wayland-protocols mesa vulkan-headers libxcb libpipewire pam polkit glib2 cpptrace)
+provides=('dux-qt-runtime' 'dux-qt-base' 'libdux-qt-runtime.so=0-64')
+conflicts=('dux-qt-runtime' 'dux-qt-runtime-bin' 'dux-qt-base' 'dux-qt-base-git' 'dux-qt-base-bin')
+replaces=('dux-qt-base' 'dux-qt-base-git')
+source=("dux-qt-runtime::git+@SRC_URL@#@SRC_KIND@=@SRC_REF@")
 sha256sums=('SKIP')
 
 pkgver() {
-  cd "$srcdir/dux-qt-base"
+  cd "$srcdir/dux-qt-runtime"
   local v
   v="$(git describe --long --tags --abbrev=8 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')" || true
   if [ -n "$v" ]; then
@@ -26,7 +27,7 @@ pkgver() {
 }
 
 build() {
-  cd "$srcdir/dux-qt-base"
+  cd "$srcdir/dux-qt-runtime"
   cmake -S . -B build -GNinja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
@@ -37,7 +38,7 @@ build() {
 }
 
 package() {
-  cd "$srcdir/dux-qt-base"
+  cd "$srcdir/dux-qt-runtime"
   DESTDIR="$pkgdir" cmake --install build
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE LICENSE-GPL UPSTREAM.md
 }

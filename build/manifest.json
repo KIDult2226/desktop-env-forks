@@ -5,10 +5,10 @@
     "local": { "repo": "KIDult2226/niri", "ref": "integration/desktop" },
     "qml_url": {}
   },
-  "dux-qt-base": {
+  "dux-qt-runtime": {
     "kind": "pkgbuild",
-    "upstream": { "repo": "duxlabs-dev/dux-qt-base", "ref": "master" },
-    "local": { "repo": "duxlabs-dev/dux-qt-base", "ref": "master" },
+    "upstream": { "repo": "duxlabs-dev/dux-qt-runtime", "ref": "master" },
+    "local": { "repo": "KIDult2226/dux-qt-runtime", "ref": "integration/desktop" },
     "qml_url": {}
   },
   "dux-shell": {

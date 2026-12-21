@@ -21,7 +21,7 @@
 
 | 方面 | 上游原版 | Y900 / 本仓库 |
 | --- | --- | --- |
-| 桌面栈清单 | 无统一清单 | `stacks/` manifest 汇总 niri / Dux Shell / Dux Files / Zones / Virtual Keyboard / Quickshell / dux-qt-base / xwayland 版本与哈希 |
+| 桌面栈清单 | 无统一清单 | `stacks/` manifest 汇总 niri / Dux Shell / Dux Files / Zones / Virtual Keyboard / Quickshell / dux-qt-runtime / xwayland 版本与哈希 |
 | 打包 | 上游源码 | PKGBUILD 模板与双架构（aarch64 / x86_64）构建流程 |
 | Y900 定制包 | — | `niri-dux-touch`、`dux-shell-touch`、`dux-files-touch` 等 aarch64 包及 `desktop-env-stack-aarch64` 总包 |
 | 文档 | — | 集成版本、历史分支、验证与 PR 状态集中记录 |
@@ -52,7 +52,7 @@
 | 虚拟键盘 | `sitolam/dux-plugins` | `KIDult2226/dux-virtualkeyboard:integration/desktop` | 分离键盘、Fcitx5、实体键盘检测 | 纳入 stack |
 | dux-files | `duxlabs-dev/dux-files` | `KIDult2226/dux-files`：`integration/desktop`（PR #150 原分支 `pr/touch-scroll`） | 触控文件浏览器、QML CI | 已对齐；PR #150 open |
 | dux-qml-common | `duxlabs-dev/dux-qml-common` | `KIDult2226/dux-qml-common`：`integration/desktop`（PR #81 原分支 `pr/touch-scroll`） | 共享 FileBrowser 的触控/鼠标一致性与多选 | 已对齐；PR #81 open |
-| dux-qt-base | `duxlabs-dev/dux-qt-base` | `master` | 为 `dms qs` 和 `dfiles qs` 提供共享运行库 | 纳入 stack |
+| dux-qt-runtime | `duxlabs-dev/dux-qt-runtime` | `KIDult2226/dux-qt-runtime:integration/desktop`（基于 `v0.4.88`） | 为 `dms qs` 和 `dfiles qs` 提供共享运行库；修复 icon image provider 在 pixmap 线程创建平台 icon engine 的崩溃 | 纳入 stack |
 | Quickshell | `quickshell-mirror/quickshell` | `master` | 独立程序；不是 Dux 的共享运行库 | legacy Clavis 不参与构建 |
 | Dux Shell / ICC（DankMaterialShell） | `duxlabs-dev/dux-shell` | `KIDult2226/DankMaterialShell`：`icc-per-output` | 每输出 ICC 色彩配置 + 色温 | PR #3388 已合并 |
 | Network-Indicator | `gemb0-0/Network-Indicator` | `KIDult2226/Network-Indicator`：`main` | 进程网速卡片、排序、汉化 | 已推送；本机 DMS 验证 |
@@ -66,12 +66,12 @@
 | `KIDult2226/smithay` | `integration/desktop` | `d57eae74` | 修正矩形嵌套输出的触点纵坐标，保留 HDR 与截图修复 |
 | `KIDult2226/niri` | `integration/desktop` | `6674ab08` | Dock 冷启动原点、手势接管、编辑框重触和 HDR 状态同步 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
-| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `19f9b9dd` | Dock 按压与等待反馈，窗口就绪后由 niri 动画开窗 |
-| `KIDult2226/dux-files` | `integration/desktop` | `9c5087d3` | 列表、网格和分栏中滑动不触发点击，允许触摸和键鼠交替 |
+| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `10fcda48` | Dock、触控、转屏与启动器集成 |
+| `KIDult2226/dux-files` | `integration/desktop` | `04a43fd3` | 基于上游 `v2.2.1` 的触控文件浏览器；保留长按、拖动与多选补丁 |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
-| `KIDult2226/dux-qml-common` | `integration/desktop` | `15bd0f47` | 文件行按下一次只显示一次反馈，嵌套列表仍可接管滚动 |
+| `KIDult2226/dux-qml-common` | `integration/desktop` | `ae82ee68` | 基于上游 `v2.2.1` 的 FileBrowser 触控与鼠标一致性补丁 |
 | `KIDult2226/dux-qml-common` | `pr/touch-scroll` | `2d14b9c` | PR #81 原分支 |
-| `duxlabs-dev/dux-qt-base` | `master` | `5045e5a8` | Dux 和 Files 使用的 `libdux-qt-base.so` |
+| `KIDult2226/dux-qt-runtime` | `integration/desktop` | `9de26830` | 基于上游 `v0.4.88`；`libdux-qt-runtime.so`；icon provider 线程安全修复 |
 | `quickshell-mirror/quickshell` | `master` | `9b0f339b` | stack 实际使用 |
 | `KIDult2226/quickshell` | `dms-preview-local` | `d74f6a5` | legacy ClavisShell 1.x，不参与构建 |
 | `KIDult2226/DankMaterialShell` | `icc-per-output` | `a1919760` | ICC PR |
@@ -231,7 +231,7 @@ PR #150（9 个提交，head `deb063a`）：
 - `ListingView` 的悬浮/选择覆盖层只响应鼠标，触摸不误触：`0e92f01`。
 - `DListView`/`DGridView` 移除 `pressDelay`，触摸点击命中手指所在行：`64bbde6`、`99c7a9c`。
 - 背景 band-select MouseArea 保持在 delegate 之上，但行内容按压透传，触摸合成事件拒绝：`4d3d628`。
-- QML CI：`run-qml.py` 需要 `dfiles qs`（dux-qt-base），workflow 现在安装预构建运行时并构建 dfiles：`04872c4`、`a38db27`、`a342aef`。
+- QML CI：`run-qml.py` 需要 `dfiles qs`（dux-qt-runtime），workflow 现在安装预构建运行时并构建 dfiles：`04872c4`、`a38db27`、`a342aef`。
 - submodule 升到 `2d14b9c`，修复 review 指出的 grid 多选和双重 toggle：`deb063a`。
 
 已合并的相关 PR：
@@ -409,7 +409,7 @@ git clone -b integration/desktop https://github.com/KIDult2226/dux-files.git
 git clone -b integration/desktop https://github.com/KIDult2226/dux-qml-common.git
 git clone -b integration/desktop https://github.com/KIDult2226/dux-zones.git
 git clone -b integration/desktop https://github.com/KIDult2226/dux-virtualkeyboard.git
-git clone -b master              https://github.com/duxlabs-dev/dux-qt-base.git
+git clone -b integration/desktop https://github.com/KIDult2226/dux-qt-runtime.git
 git clone -b master              https://github.com/quickshell-mirror/quickshell.git
 git clone https://github.com/KIDult2226/Network-Indicator.git
 

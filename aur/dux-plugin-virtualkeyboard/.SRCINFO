@@ -1,6 +1,6 @@
 pkgbase = dux-plugin-virtualkeyboard
 	pkgdesc = Virtual keyboard overlay plugin for Dux Shell (DMS)
-	pkgver = 0.0.0.r41.g5674f038
+	pkgver = 0.0.0.r43.g4a88f147
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/KIDult2226/dux-virtualkeyboard
