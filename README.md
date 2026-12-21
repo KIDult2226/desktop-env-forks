@@ -63,21 +63,21 @@
 
 | 仓库 | 分支 | 提交 | 说明 |
 | --- | --- | --- | --- |
-| `KIDult2226/smithay` | `integration/desktop` | `d57eae74` | 修正矩形嵌套输出的触点纵坐标，保留 HDR 与截图修复 |
-| `KIDult2226/niri` | `integration/desktop` | `6674ab08` | Dock 冷启动原点、手势接管、编辑框重触和 HDR 状态同步 |
+| `KIDult2226/smithay` | `main` | `9d669a11` | 修正矩形嵌套输出的触点纵坐标，保留 HDR 与截图修复；允许 libdisplay-info 0.4 |
+| `KIDult2226/niri` | `main` | `56eec22e` | Dock 冷启动原点、手势接管、编辑框重触、HDR 状态同步；libdisplay-info 0.4 兼容 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
-| `KIDult2226/DankMaterialShell` | `integration/desktop` / `dux-local` | `10fcda48` | Dock、触控、转屏与启动器集成 |
-| `KIDult2226/dux-files` | `integration/desktop` | `04a43fd3` | 基于上游 `v2.2.1` 的触控文件浏览器；保留长按、拖动与多选补丁 |
+| `KIDult2226/DankMaterialShell` | `main` | `460f78a5` | Dock、触控、转屏与启动器集成 |
+| `KIDult2226/dux-files` | `main` | `4fd25caf` | 基于上游 `v2.2.1` 的触控文件浏览器；保留长按、拖动与多选补丁 |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
-| `KIDult2226/dux-qml-common` | `integration/desktop` | `ae82ee68` | 基于上游 `v2.2.1` 的 FileBrowser 触控与鼠标一致性补丁 |
+| `KIDult2226/dux-qml-common` | `main` | `77f13165` | 基于上游 `v2.2.1` 的 FileBrowser 触控与鼠标一致性补丁 |
 | `KIDult2226/dux-qml-common` | `pr/touch-scroll` | `2d14b9c` | PR #81 原分支 |
-| `KIDult2226/dux-qt-runtime` | `integration/desktop` | `9de26830` | 基于上游 `v0.4.88`；`libdux-qt-runtime.so`；icon provider 线程安全修复 |
+| `KIDult2226/dux-qt-runtime` | `main` | `9de26830` | 基于上游 `v0.4.88`；`libdux-qt-runtime.so`；icon provider 线程安全修复 |
 | `quickshell-mirror/quickshell` | `master` | `9b0f339b` | stack 实际使用 |
 | `KIDult2226/quickshell` | `dms-preview-local` | `d74f6a5` | legacy ClavisShell 1.x，不参与构建 |
 | `KIDult2226/DankMaterialShell` | `icc-per-output` | `a1919760` | ICC PR |
 | `KIDult2226/Network-Indicator` | `main` | `874f572f` | 上传、下载分别预留宽度；独立安装 |
-| `KIDult2226/dux-zones` | `master` / `integration/desktop` | `ef1a594a` | DMS 插件 `duxZones` |
-| `KIDult2226/dux-virtualkeyboard` | `main` / `integration/desktop` | `5674f038` | 分离数字行、重触唤起、拖动落点与切换动效、磁吸键盘识别 |
+| `KIDult2226/dux-zones` | `main` | `3d91b5c7` | DMS 插件 `duxZones`；与 niri 原生拖拽互斥 |
+| `KIDult2226/dux-virtualkeyboard` | `main` | `915693f2` | 分离数字行、重触唤起、拖动落点与切换动效、磁吸键盘识别 |
 
 当前 stack 以 [`stacks/desktop.json`](stacks/desktop.json) 为准；上游对齐记录见 [INTEGRATION.md](INTEGRATION.md)。
 
@@ -89,7 +89,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 本 fork 说明：[LOCAL_CHANGES.md](https://github.com/KIDult2226/niri/blob/main/LOCAL_CHANGES.md)
 
-`integration/desktop` 已融合 HDR、触摸和 OpenMorph，使用 Smithay `d57eae74`。拖动取消与松手分开处理；进入或退出编辑时只传递布尔状态。重触同一个编辑框有独立事件，不传递输入内容，也不向新订阅者重放焦点。下面保留历史分支说明。
+`main` 已融合 HDR、触摸和 OpenMorph，使用 Smithay `9d669a11`。拖动取消与松手分开处理；进入或退出编辑时只传递布尔状态。重触同一个编辑框有独立事件，不传递输入内容，也不向新订阅者重放焦点。下面保留历史分支说明。
 
 ### 目标
 
@@ -201,11 +201,11 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ## 软键盘与分区
 
-- [virtualKeyboard](https://github.com/KIDult2226/dux-virtualkeyboard/tree/integration/desktop)：分离模式左右各有五个数字键。停靠时在常显 Dock 上方预留空间，向上拖手柄可脱离停靠，悬浮时能移动和调整大小。手动收起后，重复的输入法请求不会弹回；重新点同一编辑框可以再次唤起。连接实体键盘只抑制自动弹出，不禁用手动呼出。
+- [virtualKeyboard](https://github.com/KIDult2226/dux-virtualkeyboard/tree/main)：分离模式左右各有五个数字键。停靠时在常显 Dock 上方预留空间，向上拖手柄可脱离停靠，悬浮时能移动和调整大小。手动收起后，重复的输入法请求不会弹回；重新点同一编辑框可以再次唤起。连接实体键盘只抑制自动弹出，不禁用手动呼出。
 - 自动弹出需要应用支持 text-input-v3、输入法就绪和设备探测完成。接入实体键盘会收起自动弹出的面板；拔出不会立即弹出。悬浮时键盘外的点击仍交给应用。
-- Y900 的磁吸键盘拔掉后仍有输入节点。[配置 niri 开关事件](https://github.com/KIDult2226/dux-virtualkeyboard/tree/integration/desktop#notes)后，支持 `keyboard_online` 的驱动能区分仅接入保护套和已通信的键盘。旧驱动只报告供电状态，不能可靠区分。USB 和蓝牙键盘仍独立计数。
+- Y900 的磁吸键盘拔掉后仍有输入节点。[配置 niri 开关事件](https://github.com/KIDult2226/dux-virtualkeyboard/tree/main#notes)后，支持 `keyboard_online` 的驱动能区分仅接入保护套和已通信的键盘。旧驱动只报告供电状态，不能可靠区分。USB 和蓝牙键盘仍独立计数。
 - 想保留手动悬浮，又不让自动弹出的键盘挡住输入框，可同时开启“默认悬浮”和“自动弹出时停靠底部”。WeTypeX 用户还可开启“用 Shift 切换中英文”，点候选栏的 `a` / `中` 切换；普通 Shift 仍用于大写。
-- [duxZones](https://github.com/KIDult2226/dux-zones/tree/integration/desktop)：拖动预览随所在屏更新；仅正常松手提交吸附，取消或窗口消失时清理。旧拖动的结束事件不会清掉新拖动。
+- [duxZones](https://github.com/KIDult2226/dux-zones/tree/main)：拖动预览随所在屏更新；仅正常松手提交吸附，取消或窗口消失时清理。旧拖动的结束事件不会清掉新拖动。
 - 两个包只安装插件，不修改用户的启用列表。Y900 日常桌面上，触摸和鼠标向上拖离停靠时，手柄都停在松开的位置。立即收起不会弹回。打开“减弱动效”后，弹收、分离和数字页切换直接到位。候选栏、翻页和中英文混输另在隔离桌面验证；实物插拔、触笔、振动和物理转屏仍需单独验收。
 
 ## dux-files
@@ -402,14 +402,14 @@ Fork：<https://github.com/KIDult2226/Network-Indicator>
 
 ```bash
 # integration stack
-git clone -b integration/desktop https://github.com/KIDult2226/smithay.git
-git clone -b integration/desktop https://github.com/KIDult2226/niri.git
-git clone -b integration/desktop https://github.com/KIDult2226/DankMaterialShell.git
-git clone -b integration/desktop https://github.com/KIDult2226/dux-files.git
-git clone -b integration/desktop https://github.com/KIDult2226/dux-qml-common.git
-git clone -b integration/desktop https://github.com/KIDult2226/dux-zones.git
-git clone -b integration/desktop https://github.com/KIDult2226/dux-virtualkeyboard.git
-git clone -b integration/desktop https://github.com/KIDult2226/dux-qt-runtime.git
+git clone -b main https://github.com/KIDult2226/smithay.git
+git clone -b main https://github.com/KIDult2226/niri.git
+git clone -b main https://github.com/KIDult2226/DankMaterialShell.git
+git clone -b main https://github.com/KIDult2226/dux-files.git
+git clone -b main https://github.com/KIDult2226/dux-qml-common.git
+git clone -b main https://github.com/KIDult2226/dux-zones.git
+git clone -b main https://github.com/KIDult2226/dux-virtualkeyboard.git
+git clone -b main https://github.com/KIDult2226/dux-qt-runtime.git
 git clone -b master              https://github.com/quickshell-mirror/quickshell.git
 git clone https://github.com/KIDult2226/Network-Indicator.git
 
