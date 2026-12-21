@@ -1,6 +1,6 @@
 pkgbase = dux-shell-touch
 	pkgdesc = Dux Shell with niri touch, dock and rotation integration
-	pkgver = 2.2.0.r6356.g460f78a5
+	pkgver = 2.2.0.r6357.gdb87bae4
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/KIDult2226/DankMaterialShell
