@@ -5,13 +5,13 @@
     "smithay": {
       "repo": "KIDult2226/smithay",
       "ref": "main",
-      "commit": "7089497600c084feb839d13e54f38589a48d2013",
+      "commit": "9d669a11d4850b741a3a77e7f8e634791b9503b5",
       "package": null
     },
     "niri": {
       "repo": "KIDult2226/niri",
       "ref": "main",
-      "commit": "7512491766710ec05296ad79a90535b7853cf8c5",
+      "commit": "56eec22ec922bc2ffd1ae5f22e1dd444c77f7ee7",
       "package": "niri"
     },
     "dux-shell": {

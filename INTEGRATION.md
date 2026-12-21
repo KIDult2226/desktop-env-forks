@@ -28,8 +28,8 @@ niri、Dux、dux-files 是不同 Git 仓库，**不能真的共享一个 `main` 
 
 | 组件 | 仓库 | 分支 | commit | 说明 |
 | --- | --- | --- | --- | --- |
-| Smithay HDR | `KIDult2226/smithay` | `main` | `7089497600c084feb839d13e54f38589a48d2013` | 对齐上游 `ac5991ed`；矩形 winit 输出的触摸按下和松开均按实际高度换算 |
-| niri | `KIDult2226/niri` | `main` | `7512491766710ec05296ad79a90535b7853cf8c5` | 对齐上游 `a5920c9c`；含触控、HDR、转屏锁屏动画、Zones 联动手势与文档 |
+| Smithay HDR | `KIDult2226/smithay` | `main` | `9d669a11d4850b741a3a77e7f8e634791b9503b5` | 对齐上游 `ac5991ed`；矩形 winit 输出的触摸按下和松开均按实际高度换算；允许 libdisplay-info 0.4 |
+| niri | `KIDult2226/niri` | `main` | `56eec22ec922bc2ffd1ae5f22e1dd444c77f7ee7` | 对齐上游 `a5920c9c`；含触控、HDR、转屏锁屏动画、Zones 联动手势与文档；libdisplay-info 0.4 兼容 |
 | Dux Shell | `KIDult2226/DankMaterialShell` | `main` | `460f78a5ece31aea5e99f7f4b3ea29e80658dc6e` | 对齐上游 `0b4a0239`；Dock、触控、转屏与启动器集成；qml `77f13165`、runtime `9de26830` |
 | dux-qml-common | `KIDult2226/dux-qml-common` | `main` | `77f13165418d89ac218c500c7feb088013d65985` | 对齐上游 `e34fbea8`；基于 `v2.2.1`；保留触控/鼠标一致性与多选补丁 |
 | dux-files | `KIDult2226/dux-files` | `main` | `4fd25cafa23c7e1b7dde706359436de899689635` | 对齐上游 `e3b9ec6f`；基于 `v2.2.1`；保留长按、拖动与多选补丁 |
