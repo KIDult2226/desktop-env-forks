@@ -4,7 +4,7 @@ This repository is the index + x86_64/aarch64 build orchestration for the local 
 
 ## Status (2026-12-10)
 
-- Stack baseline (2026-12-21): niri `56eec22e`, Smithay `9d669a11`, Dux `460f78a5`, qml-common `77f13165`, dux-files `4fd25caf`, dux-qt-runtime `9de26830` (v0.4.88 + icon thread fix), Quickshell upstream `9b0f339b`. Components now track `main`.
+- Stack baseline (2026-12-22): niri `56eec22e`, Smithay `9d669a11`, Dux `8a010c8b`, qml-common `77f13165`, dux-files `4fd25caf`, dux-qt-runtime `9de26830` (v0.4.88 + icon thread fix), Quickshell upstream `9b0f339b`. Components now track `main`.
 - `stacks/desktop.json` is the source of truth; `build-all.yml` is manual-only (`workflow_dispatch`) and runs only on explicit user request.
 - `dux-qml-common#81` head `2d14b9c` fixes the review findings; `dux-files#150` head `deb063a` bumps the submodule. They are ancestors of the integration branches.
 - Quickshell stack is `quickshell-mirror/quickshell`; `KIDult2226/quickshell` `dms-preview-local` is legacy ClavisShell 1.x and must not be built.
