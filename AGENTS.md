@@ -23,6 +23,7 @@ This repository is the index + x86_64/aarch64 build orchestration for the local 
 
 ## Rules
 
+- **Packaging standard (2026-12-23):** all new Y900 application landings, local packages, ARM64 repacks, fork/source recipes and update flows use the private `KIDult2226/y900-local-pkgs` (`[y900-local]`, `inventory.json`, `STANDARD.md`, managed skill `y900-local-pkgs-standard`); this repository's `[y900]` remains the dual-architecture desktop stack release source. See `y900-porting/docs/PACKAGING-STANDARD.md`; do not duplicate new local recipes here unless they are part of the dual-arch stack manifest.
 - Integration owner is the current `01a25b84` session. Component owners push their branch and report SHAs; only INTEG updates `stacks/desktop.json` and runs `build-all`.
 
 1. Work in a persistent clone: `~/projects/desktop-env-forks` (pull before editing).

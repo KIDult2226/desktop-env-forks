@@ -8,6 +8,8 @@
 > - Y900 arm64 custom packages (`niri-dux-touch`, `dux-shell-touch`, `dux-files-touch`) and a bundled aarch64 stack release; packages are built and validated for the Y900 3x tablet desktop.
 >
 > **Branch**: `main` · **Release**: [`y900-20261218`](https://github.com/KIDult2226/desktop-env-forks/releases/tag/y900-20261218) · Release asset bundles the current Y900 aarch64 desktop packages plus stack manifest.
+>
+> **Packaging standard (2026-12-23):** new Y900 application landings, local packages and repacks go through the private `KIDult2226/y900-local-pkgs` (`[y900-local]`); this repo's `[y900]` remains the dual-architecture desktop stack release source. See [`y900-porting/docs/PACKAGING-STANDARD.md`](https://github.com/KIDult2226/y900-porting/blob/main/docs/PACKAGING-STANDARD.md).
 
 ---
 
