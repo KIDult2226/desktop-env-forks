@@ -6,9 +6,10 @@ pkgdesc='Virtual keyboard overlay plugin for Dux Shell (DMS)'
 arch=(x86_64 aarch64)
 url='https://github.com/KIDult2226/dux-virtualkeyboard'
 license=(GPL-3.0-only)
-depends=(dms-shell systemd fcitx5)
-optdepends=('ydotool: Key injection on shells without the virtualkeyboard capability')
-makedepends=(git)
+depends=(dms-shell systemd fcitx5 python-gobject at-spi2-core python-evdev)
+optdepends=('ydotool: Key injection on shells without the virtualkeyboard capability'
+            'dux-handwriting: Local Zinnia Chinese handwriting recognizer')
+makedepends=(git gcc pkgconf fcitx5)
 source=("dux-plugin-virtualkeyboard::git+@SRC_URL@#@SRC_KIND@=@SRC_REF@")
 sha256sums=('SKIP')
 
@@ -25,6 +26,16 @@ pkgver() {
 
 package() {
     cd "$srcdir/dux-plugin-virtualkeyboard"
-    install -Dm644 -t "$pkgdir/etc/xdg/quickshell/dms-plugins/virtualKeyboard" plugin.json *.qml *.js
+    local dest="$pkgdir/etc/xdg/quickshell/dms-plugins/virtualKeyboard"
+    install -Dm644 -t "$dest" plugin.json *.qml *.js
+    install -Dm644 focus-rect.py touch-retap.py "$dest/"
     install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE
+
+    g++ -O2 -fPIC -shared -std=c++20 \
+        $(pkg-config --cflags Fcitx5Core Fcitx5Module Fcitx5Utils) \
+        fcitx-addon/duximefocus.cpp \
+        $(pkg-config --libs Fcitx5Core Fcitx5Module Fcitx5Utils) \
+        -o libduximefocus.so
+    install -Dm755 libduximefocus.so "$pkgdir/usr/lib/fcitx5/libduximefocus.so"
+    install -Dm644 fcitx-addon/duximefocus.conf "$pkgdir/usr/share/fcitx5/addon/duximefocus.conf"
 }
