@@ -17,7 +17,7 @@
     "dux-shell": {
       "repo": "KIDult2226/DankMaterialShell",
       "ref": "main",
-      "commit": "8a010c8bacb71fdca89043e1278d19a743cc17ab",
+      "commit": "26d0480dcdb26f7525b92be739710e11a6091142",
       "package": "dux-shell"
     },
     "dux-qml-common": {
