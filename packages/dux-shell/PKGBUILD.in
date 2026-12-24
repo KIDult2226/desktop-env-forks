@@ -2,6 +2,7 @@
 pkgname=dux-shell
 pkgver=0.0.0
 pkgrel=3
+epoch=1
 pkgdesc='Dux Shell for Wayland compositors'
 arch=(x86_64 aarch64)
 url='https://github.com/duxlabs-dev/dux-shell'
