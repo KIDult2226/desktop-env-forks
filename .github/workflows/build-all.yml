@@ -136,7 +136,11 @@ jobs:
             arch=${dir##*-}
             mkdir -p "bundle/$arch"
             shopt -s nullglob
-            packages=("$dir"/*-"$arch".pkg.tar.zst)
+            packages=()
+            for pkg in "$dir"/*-"$arch".pkg.tar.zst; do
+              [[ $pkg == *-debug-* ]] && continue
+              packages+=("$pkg")
+            done
             [[ ${#packages[@]} == 1 ]]
             mv "${packages[0]}" "bundle/$arch/"
           done
