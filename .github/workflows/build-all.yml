@@ -207,7 +207,7 @@ jobs:
           stack = json.loads(Path('staged/stack.json').read_text())
           comps = stack.get('components', {})
           lines = [f'# Desktop stack {tag}', '']
-          cl = os.environ.get('CHANGELOG', '').strip()
+          cl = os.environ.get('CHANGELOG', '').strip().replace('\\r\\n', '\n').replace('\\n', '\n')
           if cl:
               lines += ['## Changelog', '', cl, '']
           lines += ['## Stack pins', '']
