@@ -30,6 +30,7 @@ pkgbase = mark-shot-dux
 	optdepends = noto-fonts: fallback fonts
 	optdepends = noto-fonts-cjk: CJK fonts
 	optdepends = xdg-desktop-portal: portal capture
+	optdepends = gifsicle: GIF size optimization
 	provides = mark-shot
 	conflicts = mark-shot
 	conflicts = mark-shot-bin

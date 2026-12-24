@@ -13,7 +13,8 @@ depends=('glibc' 'fontconfig' 'libxkbcommon' 'libxkbcommon-x11' 'libxcb' 'openss
 makedepends=('git' 'rust' 'clang' 'pkgconf' 'python' 'nasm' 'curl' 'xz')
 optdepends=('noto-fonts: fallback fonts'
             'noto-fonts-cjk: CJK fonts'
-            'xdg-desktop-portal: portal capture')
+            'xdg-desktop-portal: portal capture'
+            'gifsicle: GIF size optimization')
 provides=('mark-shot')
 conflicts=('mark-shot' 'mark-shot-bin')
 options=('!debug')
