@@ -8,7 +8,7 @@
 > **Y900 / 8E (SM8750) 专用 / specific**
 > - Publishes the `[y900]` pacman repository (`y900.db`) and packages validated for the Y900 3x tablet desktop; historical package names (`niri-dux-touch`, `dux-shell-touch`, `dux-files-touch`) are retained for compatibility.
 >
-> **Branches**: `main` and `release/tablet-ux-20261223`. **Release**: [`desktop-2026.12.24.1`](https://github.com/KIDult2226/desktop-env-forks/releases/tag/desktop-2026.12.24.1) — 7 aarch64 + 7 x86_64 packages, `stack.json`, `y900.db` and `SHA256SUMS` (superseded dated desktop releases and legacy bundles have been cleaned up; only the current release is kept). The release `dux-shell-touch` package ships a `dms.service` wrapper that ignores stale user `DMS_SHELL_DIR` drop-ins unless `DMS_ALLOW_SHELL_OVERRIDE=1`. Release builds run on GitHub-hosted runners (`build-all.yml` with optional `changelog`), never on Y900.
+> **Branches**: `main` and `release/tablet-ux-20261223`. **Release**: latest on [Releases](https://github.com/KIDult2226/desktop-env-forks/releases) (currently `desktop-2026.12.25.1`; version/tag may change — `[y900]` always follows `releases/latest/download`) — 7 aarch64 + 7 x86_64 packages, `stack.json`, `y900.db` and `SHA256SUMS` (superseded dated desktop releases and legacy bundles have been cleaned up). The release `dux-shell-touch` package ships a `dms.service` wrapper that ignores stale user `DMS_SHELL_DIR` drop-ins unless `DMS_ALLOW_SHELL_OVERRIDE=1`, and keeps `epoch=1` in `.PKGINFO` (epoch colon is stripped from archive filenames for artifact storage). Release builds run on GitHub-hosted runners (`build-all.yml` with optional `changelog`), never on Y900.
 >
 > **Packaging & build standard (2026-12-25):** Y900 NEVER compiles. Builds run on GitHub-hosted Actions (preferred for releases) or on the maintainer workstation (for small test builds installed on Y900 to test and capture logs). New Y900 application landings and local recipes follow `KIDult2226/y900-local-pkgs` (`STANDARD.md`), which now publishes prebuilt `.pkg.tar.zst` releases built on GitHub-hosted runners; Y900 syncs prebuilt packages via `scripts/sync_release_repo.py`.
 
@@ -69,7 +69,7 @@
 | `KIDult2226/smithay` | `main` | `9d669a11` | 修正矩形嵌套输出的触点纵坐标，保留 HDR 与截图修复；允许 libdisplay-info 0.4 |
 | `KIDult2226/niri` | `main` | `04c58655` | 触屏手势固定表、实时预览、边缘橡皮筋、HDR 状态同步；libdisplay-info 0.4 兼容 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
-| `KIDult2226/DankMaterialShell` | `main` | `cae001ca7`（release `desktop-2026.12.24.1` pin；此前 `433abc6a`） | Dock、触控、转屏与启动器集成；自动亮度/注视不息屏快控、锁屏空白门控、触控双击熄屏与竖屏时钟；dms.service wrapper 忽略旧 `DMS_SHELL_DIR` |
+| `KIDult2226/DankMaterialShell` | `main` | `cae001ca7`（release `desktop-2026.12.25.1` pin；此前 `433abc6a`） | Dock、触控、转屏与启动器集成；自动亮度/注视不息屏快控、锁屏空白门控、触控双击熄屏与竖屏时钟；dms.service wrapper 忽略旧 `DMS_SHELL_DIR` |
 | `KIDult2226/dux-files` | `main` | `4fd25caf` | 基于上游 `v2.2.1` 的触控文件浏览器；保留长按、拖动与多选补丁 |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
 | `KIDult2226/dux-qml-common` | `main` | `bcbf9733` | 基于上游 `v2.2.1` 的 FileBrowser 触控与鼠标一致性补丁 |
@@ -161,7 +161,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
-`main` / release `desktop-2026.12.24.1` pin `cae001ca7`（含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD；恢复控制中心触摸选块/调尺寸、锁屏空白门控、桌面/锁屏双击熄屏与竖屏时钟）：
+`main` / release `desktop-2026.12.25.1` pin `cae001ca7`（含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD；恢复控制中心触摸选块/调尺寸、锁屏空白门控、桌面/锁屏双击熄屏与竖屏时钟）：
 
 - `8a15b083` 提供 `niri-gesture`、内屏自动旋转脚本与可选用户服务；`e12843f9` 从 niri 转发编辑状态，锁屏或连接中断时清除。公共 QML 子模块改为公开 URL。
 - `881ee46b` 合并 100 ms 内的连续方向变化，忽略未变化的方向。开启“减少动态效果”时，支持 `screen-rotation` 的 niri 直接切换方向，旧版不写未知配置。启用条件见 [构建与安装](BUILD-ARM64.md#产物)。
