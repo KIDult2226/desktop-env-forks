@@ -129,7 +129,7 @@ yay -S niri-dux-touch dux-shell-touch dux-files-touch quickshell-git \
   dux-qt-runtime-git dux-plugin-zones dux-plugin-virtualkeyboard
 ```
 
-`yay -S` 只下载 release 里的预编译 `.pkg.tar.zst` 并用 pacman 安装，不在板端或主机构建源码。`niri-dux-desktop-bin` 的本地 PKGBUILD 也在 `aur/`，必要时可 `yay -Bi .`（仅解包预编译包）。
+`yay -S` 只下载 release 里的预编译 `.pkg.tar.zst` 并用 pacman 安装，不在板端或主机构建源码（Y900 平板只安装预编译包和抓日志，绝不编译）。合并包 `niri-dux-desktop-bin` 的 PKGBUILD 只在每次发布时由 `build/stage-release.py` 生成到输出目录的 `aur/` 中。
 
 ## 验收、分发与更新
 
@@ -168,4 +168,4 @@ Server = https://github.com/KIDult2226/desktop-env-forks/releases/latest/downloa
 
 **AUR 渠道（二选一）**：`release/aur/` 含 `niri-dux-desktop-bin` 的 `PKGBUILD`、`.SRCINFO` 与配方许可证。它按架构下载固定版本的六个定制组件，校验后合并为一个包；独立 Quickshell 直接依赖发行版提供者，避免重复提交上游包。不要与七包仓库混装。先实测两个架构和所有公开下载链接，再按 [AUR 提交准则](https://wiki.archlinux.org/title/AUR_submission_guidelines) 用 AUR 账户提交这三个文本文件；不得上传二进制、密钥或私人配置。更新 AUR 需要随新 Release 一起更新配方版本和哈希，不能仅推送 GitHub 附件。
 
-仓库内 `aur/<package>/` 另存各 Y900 组件及合并二进制 `niri-dux-desktop-bin` 的源码配方与 `.SRCINFO`（`niri-dux-touch`、`dux-shell-touch`、`dux-files-touch`、`dux-qml-common-touch`、`dux-qt-runtime-git`、`dux-plugin-zones`、`dux-plugin-virtualkeyboard`、`mark-shot-dux`、`niri-dux-desktop-bin`）。它们跟踪对应 fork 的 `main` 分支并用 `pkgver()` 计算版本；源分支 rebase 或发布新包后，在各自目录重跑 `makepkg --printsrcinfo > .SRCINFO` 再提交 AUR；`niri-dux-desktop-bin` 由 `stage-release.py` 按新 `desktop-$VERSION` Release 重新生成。`dux-qt-runtime-git` 的 AUR 名称已由上游维护者占用，本仓库配方用于本地/CI 复现；正式发布前需换用本仓库自有包名或仓库。`droidloom` 依赖其 Rust 包构建器与 Android 镜像，不适合直接作为 AUR 源码包。
+仓库内 `aur/<package>/` 另存各 Y900 组件的源码配方与 `.SRCINFO`（`niri-dux-touch`、`dux-shell-touch`、`dux-files-touch`、`dux-qml-common-touch`、`dux-qt-runtime-git`、`dux-plugin-zones`、`dux-plugin-virtualkeyboard`、`mark-shot-dux`）。它们跟踪对应 fork 的 `main` 分支并用 `pkgver()` 计算版本；源分支 rebase 或发布新包后，在各自目录重跑 `makepkg --printsrcinfo > .SRCINFO` 再提交 AUR；合并二进制 `niri-dux-desktop-bin` 不提交在 `aur/` 中，只在每次发布时由 `stage-release.py` 按该次 release 的实际包名与哈希生成到输出目录 `aur/`（避免旧 release 删除后配方失效）。`dux-qt-runtime-git` 的 AUR 名称已由上游维护者占用，本仓库配方用于本地/CI 复现；正式发布前需换用本仓库自有包名或仓库。`droidloom` 依赖其 Rust 包构建器与 Android 镜像，不适合直接作为 AUR 源码包。

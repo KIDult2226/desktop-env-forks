@@ -29,6 +29,11 @@ on:
         required: false
         default: ""
         type: string
+      changelog:
+        description: "Changelog / release notes body included in the published release"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -192,11 +197,31 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.release_tag }}
+          CHANGELOG: ${{ inputs.changelog }}
         run: |
           set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          tag = os.environ['TAG']
+          stack = json.loads(Path('staged/stack.json').read_text())
+          comps = stack.get('components', {})
+          lines = [f'# Desktop stack {tag}', '']
+          cl = os.environ.get('CHANGELOG', '').strip()
+          if cl:
+              lines += ['## Changelog', '', cl, '']
+          lines += ['## Stack pins', '']
+          for name, spec in sorted(comps.items()):
+              if isinstance(spec, dict) and spec.get('commit'):
+                  lines.append(f"- `{name}`: `{spec['commit'][:12]}`")
+          lines += ['', 'Built by GitHub-hosted Actions (`ubuntu-24.04` / `ubuntu-24.04-arm`) for x86_64 and aarch64.']
+          Path('release-notes.md').write_text('\n'.join(lines) + '\n')
+          PY
           if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
-              --title "$TAG" --notes "Desktop stack $TAG built by GitHub Actions"
+              --title "$TAG" --notes-file release-notes.md
+          else
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file release-notes.md
           fi
           shopt -s nullglob
           files=(staged/stack.json staged/SHA256SUMS staged/y900.db)

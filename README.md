@@ -8,9 +8,9 @@
 > **Y900 / 8E (SM8750) 专用 / specific**
 > - Publishes the `[y900]` pacman repository (`y900.db`) and packages validated for the Y900 3x tablet desktop; historical package names (`niri-dux-touch`, `dux-shell-touch`, `dux-files-touch`) are retained for compatibility.
 >
-> **Branches**: `main` and `release/tablet-ux-20261223`. **Release**: [`desktop-2026.12.24.1`](https://github.com/KIDult2226/desktop-env-forks/releases/tag/desktop-2026.12.24.1) — 7 aarch64 + 7 x86_64 packages, `stack.json`, `y900.db` and `SHA256SUMS` (the older `desktop-2026.12.23.1` release is historical). The release `dux-shell-touch` package ships a `dms.service` wrapper that ignores stale user `DMS_SHELL_DIR` drop-ins unless `DMS_ALLOW_SHELL_OVERRIDE=1`.
+> **Branches**: `main` and `release/tablet-ux-20261223`. **Release**: [`desktop-2026.12.24.1`](https://github.com/KIDult2226/desktop-env-forks/releases/tag/desktop-2026.12.24.1) — 7 aarch64 + 7 x86_64 packages, `stack.json`, `y900.db` and `SHA256SUMS` (superseded dated desktop releases and legacy bundles have been cleaned up; only the current release is kept). The release `dux-shell-touch` package ships a `dms.service` wrapper that ignores stale user `DMS_SHELL_DIR` drop-ins unless `DMS_ALLOW_SHELL_OVERRIDE=1`. Release builds run on GitHub-hosted runners (`build-all.yml` with optional `changelog`), never on Y900.
 >
-> **Packaging standard (2026-12-23):** new Y900 application landings, local packages and repacks go through the private `KIDult2226/y900-local-pkgs` (`[y900-local]`); this repo's `[y900]` remains the dual-architecture desktop stack release source. See [`y900-porting/docs/PACKAGING-STANDARD.md`](https://github.com/KIDult2226/y900-porting/blob/main/docs/PACKAGING-STANDARD.md).
+> **Packaging & build standard (2026-12-25):** Y900 NEVER compiles. Builds run on GitHub-hosted Actions (preferred for releases) or on the maintainer workstation (for small test builds installed on Y900 to test and capture logs). New Y900 application landings and local recipes follow `KIDult2226/y900-local-pkgs` (`STANDARD.md`), which now publishes prebuilt `.pkg.tar.zst` releases built on GitHub-hosted runners; Y900 syncs prebuilt packages via `scripts/sync_release_repo.py`.
 
 ---
 
