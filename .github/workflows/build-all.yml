@@ -230,6 +230,17 @@ jobs:
             files+=("$pkg")
           done
           [[ ${#files[@]} -gt 0 ]] || { echo "nothing to upload" >&2; exit 1; }
-          gh release upload "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          for f in "${files[@]}"; do
+            uploaded=0
+            for attempt in 1 2 3 4; do
+              if gh release upload "$TAG" "$f" --repo "$GITHUB_REPOSITORY" --clobber; then
+                uploaded=1
+                break
+              fi
+              echo "upload retry $attempt for $f" >&2
+              sleep 5
+            done
+            [[ $uploaded == 1 ]] || { echo "failed to upload $f" >&2; exit 1; }
+          done
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \
             --json tagName,assets --jq '{tag:.tagName,assets:[.assets[].name]}'
