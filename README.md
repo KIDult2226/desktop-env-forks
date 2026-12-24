@@ -2,12 +2,13 @@
 > **Y900 / 8E (SM8750) fork modifications** — maintained by [KIDult2226](https://github.com/KIDult2226) · part of the [Y900 / TB522FU Linux porting hub](https://github.com/KIDult2226/y900-porting).
 >
 > **通用 / Universal**
-> - Desktop environment fork manifest/stack, PKGBUILD templates, dual-architecture build workflow, integration and PR status documentation.
+> - Desktop stack manifest (`stacks/desktop.json`), PKGBUILD templates, dual-architecture (aarch64 + x86_64) GitHub Actions build, AUR recipes, `stack.json`/`SHA256SUMS` release tooling and integration/PR status documentation.
+> - Builds the touch desktop stack: niri, Dux Shell, Dux Files, dux-qml-common, dux-qt-runtime, Quickshell, Dux Zones and Dux Virtual Keyboard.
 >
 > **Y900 / 8E (SM8750) 专用 / specific**
-> - Y900 arm64 custom packages (`niri-dux-touch`, `dux-shell-touch`, `dux-files-touch`) and a bundled aarch64 stack release; packages are built and validated for the Y900 3x tablet desktop.
+> - Publishes the `[y900]` pacman repository (`y900.db`) and packages validated for the Y900 3x tablet desktop; historical package names (`niri-dux-touch`, `dux-shell-touch`, `dux-files-touch`) are retained for compatibility.
 >
-> **Branch**: `main` · **Release**: [`y900-20261218`](https://github.com/KIDult2226/desktop-env-forks/releases/tag/y900-20261218) · Release asset bundles the current Y900 aarch64 desktop packages plus stack manifest.
+> **Branches**: `main` (`1adc18e`) and `release/tablet-ux-20261223` (`d55d957`). **Release**: [`desktop-2026.12.23.1`](https://github.com/KIDult2226/desktop-env-forks/releases/tag/desktop-2026.12.23.1) — 7 aarch64 + 7 x86_64 packages, `stack.json`, `y900.db` and `SHA256SUMS` (the older `y900-20261218` release is historical).
 >
 > **Packaging standard (2026-12-23):** new Y900 application landings, local packages and repacks go through the private `KIDult2226/y900-local-pkgs` (`[y900-local]`); this repo's `[y900]` remains the dual-architecture desktop stack release source. See [`y900-porting/docs/PACKAGING-STANDARD.md`](https://github.com/KIDult2226/y900-porting/blob/main/docs/PACKAGING-STANDARD.md).
 
@@ -17,7 +18,7 @@
 
 ![Y900 Dux 桌面栈实机（Dux Files + Dux Edit + Dock）](docs/assets/y900/overview.png)
 
-实机：Lenovo Y900 13"（TB522FU / SM8750）· Arch Linux ARM64 · niri 26.04 + Dux Shell 2.0 + Dux Files + Dux Edit · 3840×2560 @120Hz 3× HiDPI。
+实机：Lenovo Y900 13"（TB522FU / SM8750）· Arch Linux ARM64 · niri 26.04 + Dux Shell 2.2.0 + Dux Files + Dux Edit · 3840×2560 @120Hz 3× HiDPI。
 
 ### 一眼看懂有什么改变 / At a glance
 
@@ -25,7 +26,7 @@
 | --- | --- | --- |
 | 桌面栈清单 | 无统一清单 | `stacks/` manifest 汇总 niri / Dux Shell / Dux Files / Zones / Virtual Keyboard / Quickshell / dux-qt-runtime / xwayland 版本与哈希 |
 | 打包 | 上游源码 | PKGBUILD 模板与双架构（aarch64 / x86_64）构建流程 |
-| Y900 定制包 | — | `niri-dux-touch`、`dux-shell-touch`、`dux-files-touch` 等 aarch64 包及 `desktop-env-stack-aarch64` 总包 |
+| Y900 定制包 | — | `niri-dux-touch`、`dux-shell-touch`、`dux-files-touch` 等 aarch64/x86_64 包及桌面栈总包 |
 | 文档 | — | 集成版本、历史分支、验证与 PR 状态集中记录 |
 
 ### GIF 演示 / Demos
@@ -66,12 +67,12 @@
 | 仓库 | 分支 | 提交 | 说明 |
 | --- | --- | --- | --- |
 | `KIDult2226/smithay` | `main` | `9d669a11` | 修正矩形嵌套输出的触点纵坐标，保留 HDR 与截图修复；允许 libdisplay-info 0.4 |
-| `KIDult2226/niri` | `main` | `56eec22e` | Dock 冷启动原点、手势接管、编辑框重触、HDR 状态同步；libdisplay-info 0.4 兼容 |
+| `KIDult2226/niri` | `main` | `04c58655` | 触屏手势固定表、实时预览、边缘橡皮筋、HDR 状态同步；libdisplay-info 0.4 兼容 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
-| `KIDult2226/DankMaterialShell` | `main` | `460f78a5` | Dock、触控、转屏与启动器集成 |
+| `KIDult2226/DankMaterialShell` | `main` | `433abc6a`（release pin；main 最新 `c9266aa43`） | Dock、触控、转屏与启动器集成；自动亮度/注视不息屏快控 |
 | `KIDult2226/dux-files` | `main` | `4fd25caf` | 基于上游 `v2.2.1` 的触控文件浏览器；保留长按、拖动与多选补丁 |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
-| `KIDult2226/dux-qml-common` | `main` | `77f13165` | 基于上游 `v2.2.1` 的 FileBrowser 触控与鼠标一致性补丁 |
+| `KIDult2226/dux-qml-common` | `main` | `bcbf9733` | 基于上游 `v2.2.1` 的 FileBrowser 触控与鼠标一致性补丁 |
 | `KIDult2226/dux-qml-common` | `pr/touch-scroll` | `2d14b9c` | PR #81 原分支 |
 | `KIDult2226/dux-qt-runtime` | `main` | `9de26830` | 基于上游 `v0.4.88`；`libdux-qt-runtime.so`；icon provider 线程安全修复 |
 | `quickshell-mirror/quickshell` | `master` | `9b0f339b` | stack 实际使用 |
@@ -160,7 +161,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
-`integration/desktop` / `dux-local`（`19f9b9dd`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD）：
+`main`（`c9266aa43`；当前 release pin `433abc6a`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD）：
 
 - `8a15b083` 提供 `niri-gesture`、内屏自动旋转脚本与可选用户服务；`e12843f9` 从 niri 转发编辑状态，锁屏或连接中断时清除。公共 QML 子模块改为公开 URL。
 - `881ee46b` 合并 100 ms 内的连续方向变化，忽略未变化的方向。开启“减少动态效果”时，支持 `screen-rotation` 的 niri 直接切换方向，旧版不写未知配置。启用条件见 [构建与安装](BUILD-ARM64.md#产物)。
