@@ -40,9 +40,10 @@ jobs:
           set -euo pipefail
           mkdir -p repo
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
-            --pattern '*-aarch64.pkg.tar.zst' --dir repo
+            --pattern '*-aarch64.pkg.tar.*' --dir repo
           shopt -s nullglob
-          packages=(repo/*-aarch64.pkg.tar.zst)
+          for debug in repo/*-debug-*.pkg.tar.*; do rm -f "$debug"; done
+          packages=(repo/*-aarch64.pkg.tar.*)
           [[ ${#packages[@]} -gt 0 ]] || { echo "no aarch64 packages found" >&2; exit 1; }
           ls -lh "${packages[@]}"
 
@@ -53,7 +54,7 @@ jobs:
             -v "$PWD/repo:/repo" \
             -w /repo \
             archlinux:base \
-            bash -lc 'repo-add --nocolor y900.db.tar.gz *.pkg.tar.zst'
+            bash -lc 'repo-add --nocolor y900.db.tar.gz *.pkg.tar.*'
           cp -L repo/y900.db y900.db
           sha256sum y900.db
 

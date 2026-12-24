@@ -137,14 +137,16 @@ jobs:
             mkdir -p "bundle/$arch"
             shopt -s nullglob
             packages=()
-            for pkg in "$dir"/*-"$arch".pkg.tar.zst; do
-              [[ $pkg == *-debug-* ]] && continue
+            for pkg in "$dir"/*.pkg.tar.*; do
+              [[ $pkg == *-debug-* || $pkg == *.sig ]] && continue
               packages+=("$pkg")
             done
-            [[ ${#packages[@]} == 1 ]]
-            mv "${packages[0]}" "bundle/$arch/"
+            [[ ${#packages[@]} -gt 0 ]] || { echo "no packages in $dir" >&2; exit 1; }
+            for pkg in "${packages[@]}"; do
+              mv "$pkg" "bundle/$arch/"
+            done
           done
-          (cd bundle && sha256sum stack.json */*.pkg.tar.zst > SHA256SUMS)
+          (cd bundle && { printf '%s\n' stack.json; find . -maxdepth 2 -type f -name '*.pkg.tar.*' ! -name '*.sig' ! -name '*-debug-*' -printf '%P\n' | sort; } | xargs sha256sum > SHA256SUMS)
           tar -czf "desktop-stack-$ARCH.tar.gz" -C bundle .
       - name: Upload bundle
         uses: actions/upload-artifact@v4
@@ -183,7 +185,7 @@ jobs:
             -v "$PWD/staged/aarch64:/repo" \
             -w /repo \
             archlinux:base \
-            bash -lc 'repo-add --nocolor y900.db.tar.gz *.pkg.tar.zst'
+            bash -lc 'repo-add --nocolor y900.db.tar.gz *.pkg.tar.*'
           cp -L staged/aarch64/y900.db staged/y900.db
 
       - name: Publish GitHub release
@@ -198,7 +200,10 @@ jobs:
           fi
           shopt -s nullglob
           files=(staged/stack.json staged/SHA256SUMS staged/y900.db)
-          files+=(staged/aarch64/*.pkg.tar.zst staged/x86_64/*.pkg.tar.zst)
+          for pkg in staged/aarch64/*.pkg.tar.* staged/x86_64/*.pkg.tar.*; do
+            [[ $pkg == *.sig || $pkg == *-debug-* ]] && continue
+            files+=("$pkg")
+          done
           [[ ${#files[@]} -gt 0 ]] || { echo "nothing to upload" >&2; exit 1; }
           gh release upload "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \

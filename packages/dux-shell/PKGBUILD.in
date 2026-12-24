@@ -1,7 +1,7 @@
 # Maintainer: KIDult2226
 pkgname=dux-shell
 pkgver=0.0.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Dux Shell for Wayland compositors'
 arch=(x86_64 aarch64)
 url='https://github.com/duxlabs-dev/dux-shell'
@@ -94,7 +94,24 @@ package() {
   fi
   install -Dm0644 -t "$pkgdir/usr/share/doc/$pkgname/" README.md
   install -Dm0644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE
-  install -Dm0644 assets/systemd/dms.service "$pkgdir/usr/lib/systemd/user/dms.service"
+
+  # dms.service entrypoint: ignore a stale DMS_SHELL_DIR left in an old
+  # ~/.config/systemd/user/dms.service.d/ drop-in so the packaged embedded UI
+  # is not shadowed by an ancient QML checkout. Opt back in explicitly when
+  # developing against an external tree.
+  install -d "$pkgdir/usr/libexec/dux-shell"
+  cat > "$pkgdir/usr/libexec/dux-shell/dms-service" <<'EOF'
+#!/bin/sh
+if [ "${DMS_ALLOW_SHELL_OVERRIDE:-0}" != 1 ] && [ -n "${DMS_SHELL_DIR:-}" ]; then
+    printf 'dms-service: ignoring stale DMS_SHELL_DIR=%s (set DMS_ALLOW_SHELL_OVERRIDE=1 to use it)\n' "$DMS_SHELL_DIR" >&2
+    unset DMS_SHELL_DIR
+fi
+exec /usr/bin/dms "$@"
+EOF
+  chmod 0755 "$pkgdir/usr/libexec/dux-shell/dms-service"
+  sed 's|^ExecStart=/usr/bin/dms |ExecStart=/usr/libexec/dux-shell/dms-service |' \
+    assets/systemd/dms.service > "$pkgdir/usr/lib/systemd/user/dms.service"
+  chmod 0644 "$pkgdir/usr/lib/systemd/user/dms.service"
   install -Dm0644 assets/dms-open.desktop "$pkgdir/usr/share/applications/dms-open.desktop"
   install -Dm0644 assets/dev.duxlabs.shell.desktop "$pkgdir/usr/share/applications/dev.duxlabs.shell.desktop"
   install -Dm0644 assets/dev.duxlabs.shell.notepad.desktop "$pkgdir/usr/share/applications/dev.duxlabs.shell.notepad.desktop"
