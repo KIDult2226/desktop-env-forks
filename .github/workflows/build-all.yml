@@ -108,6 +108,17 @@ jobs:
             -w /work \
             "$image" \
             bash /work/build/makepkg-in-arch.sh
+          # actions/upload-artifact rejects ':' in filenames. Strip the epoch
+          # prefix from archive filenames only; epoch stays in .PKGINFO so
+          # pacman still treats e.g. dux-shell-touch as epoch 1.
+          shopt -s nullglob
+          for f in out/*.pkg.tar.zst; do
+            base=${f##*/}
+            clean=$(printf '%s\n' "$base" | sed -E 's/^([^:]+)-[0-9]+:/\1-/')
+            if [ "$clean" != "$base" ]; then
+              mv -f "$f" "out/$clean"
+            fi
+          done
 
       - name: Upload ${{ matrix.package }} ${{ matrix.arch }}
         uses: actions/upload-artifact@v4
