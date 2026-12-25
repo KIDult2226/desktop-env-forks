@@ -11,7 +11,7 @@
     "niri": {
       "repo": "KIDult2226/niri",
       "ref": "main",
-      "commit": "56eec22ec922bc2ffd1ae5f22e1dd444c77f7ee7",
+      "commit": "bbadd71d9f6f1a9775ca725f6c8e72664f4d0674",
       "package": "niri"
     },
     "dux-shell": {
