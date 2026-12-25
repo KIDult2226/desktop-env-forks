@@ -70,9 +70,9 @@
 | `KIDult2226/niri` | `main` | `04c58655` | 触屏手势固定表、实时预览、边缘橡皮筋、HDR 状态同步；libdisplay-info 0.4 兼容 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
 | `KIDult2226/DankMaterialShell` | `main` | `cae001ca7`（release `desktop-2026.12.25.1` pin；此前 `433abc6a`） | Dock、触控、转屏与启动器集成；自动亮度/注视不息屏快控、锁屏空白门控、触控双击熄屏与竖屏时钟；dms.service wrapper 忽略旧 `DMS_SHELL_DIR` |
-| `KIDult2226/dux-files` | `main` | `4fd25caf` | 基于上游 `v2.2.1` 的触控文件浏览器；保留长按、拖动与多选补丁 |
+| `KIDult2226/dux-files` | `main` | `e98b15ae`（`2.2.2`） | 基于上游 `cc5f8ec` 的触控文件浏览器；按需加载对话框/菜单/排序、选择栏上下文菜单、长按/拖动/多选；主机冷启动基准映射中位 670.8→572.8 ms |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
-| `KIDult2226/dux-qml-common` | `main` | `bcbf9733` | 基于上游 `v2.2.1` 的 FileBrowser 触控与鼠标一致性补丁 |
+| `KIDult2226/dux-qml-common` | `main` | `a04d0ec2` | 基于上游 `bf6906c` 的 FileBrowser 触控/鼠标一致性与按需排序下拉；Qt 6 qmllint 干净 |
 | `KIDult2226/dux-qml-common` | `pr/touch-scroll` | `2d14b9c` | PR #81 原分支 |
 | `KIDult2226/dux-qt-runtime` | `main` | `9de26830` | 基于上游 `v0.4.88`；`libdux-qt-runtime.so`；icon provider 线程安全修复 |
 | `quickshell-mirror/quickshell` | `master` | `9b0f339b` | stack 实际使用 |

@@ -23,13 +23,13 @@
     "dux-qml-common": {
       "repo": "KIDult2226/dux-qml-common",
       "ref": "main",
-      "commit": "bcbf9733a5cb50c85578ef4df6903cbcdf06e511",
+      "commit": "a04d0ec2003d53651c6d104ec978fa544ac9878f",
       "package": null
     },
     "dux-files": {
       "repo": "KIDult2226/dux-files",
       "ref": "main",
-      "commit": "4fd25cafa23c7e1b7dde706359436de899689635",
+      "commit": "e98b15aec8bb6c0e04c1bb0aa83700fccb5c23ad",
       "package": "dux-files"
     },
     "dux-qt-runtime": {
