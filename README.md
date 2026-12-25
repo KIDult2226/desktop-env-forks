@@ -4,9 +4,11 @@
 > **通用 / Universal**
 > - Desktop stack manifest (`stacks/desktop.json`), PKGBUILD templates, dual-architecture (aarch64 + x86_64) GitHub Actions build, AUR recipes, `stack.json`/`SHA256SUMS` release tooling and integration/PR status documentation.
 > - Builds the touch desktop stack: niri, Dux Shell, Dux Files, dux-qml-common, dux-qt-runtime, Quickshell, Dux Zones and Dux Virtual Keyboard.
+> - Host-verified performance/animation pass (2026-12-26): Dux system-monitor lazy page/row/item-index fixes, niri blur ROI narrowing, xdg/IME popup geometry animation and focus-ring transitions. No Y900 hardware validation is implied until the dual-architecture release is installed and measured.
 >
 > **Y900 / 8E (SM8750) 专用 / specific**
 > - Publishes the `[y900]` pacman repository (`y900.db`) and packages validated for the Y900 3x tablet desktop; historical package names (`niri-dux-touch`, `dux-shell-touch`, `dux-files-touch`) are retained for compatibility.
+> - Pending-board: verify UX7 (`120 Hz`, 8.33 ms budget) and UX6 cold-open/frame-interval after pinning and building the 2026-12-26 host candidates.
 >
 > **Branches**: `main` and `release/tablet-ux-20261223`. **Release**: latest on [Releases](https://github.com/KIDult2226/desktop-env-forks/releases) (currently `desktop-2026.12.25.1`; version/tag may change — `[y900]` always follows `releases/latest/download`) — 7 aarch64 + 7 x86_64 packages, `stack.json`, `y900.db` and `SHA256SUMS` (superseded dated desktop releases and legacy bundles have been cleaned up). The release `dux-shell-touch` package ships a `dms.service` wrapper that ignores stale user `DMS_SHELL_DIR` drop-ins unless `DMS_ALLOW_SHELL_OVERRIDE=1`, and keeps `epoch=1` in `.PKGINFO` (epoch colon is stripped from archive filenames for artifact storage). Release builds run on GitHub-hosted runners (`build-all.yml` with optional `changelog`), never on Y900.
 >
@@ -110,6 +112,8 @@ Fork：<https://github.com/KIDult2226/niri>
 
 `545cd9ec`：方向改变时，窗口、顶栏和软键盘沿同一个矩形旋转，默认 380 ms。回转从当前画面接续，不再缩进第二层画框。鼠标按下、触摸或落笔会立即结束所在屏的过渡。其余屏不跟着转。
 
+`main`（2026-12-26）：`9076f9b5` 实时模糊中间层 ROI 收窄；`65c7ab88` xdg/输入法弹窗几何补间（`animations { popup }`，只变换 surface tree，不触发客户端 resize）与焦点边框/焦点环颜色过渡。主机 `cargo test -p niri --lib` 611 passed / 5 ignored、`cargo test -p niri-config` 55 passed，`niri validate` 通过 Dux 生成的含 `popup` 配置片段；待双架构打包与 Y900 UX7/UX6 复验。
+
 `niri-local`（`fc306534`，2026-11-06）：
 
 - 原生窗口最小化：`b61ac603`，测试与文档 `164707c2`、`f8a0413c`。
@@ -162,6 +166,8 @@ Fork：<https://github.com/KIDult2226/niri>
 ### 已实现
 
 `main` / release `desktop-2026.12.25.1` pin `cae001ca7`（含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD；恢复控制中心触摸选块/调尺寸、锁屏空白门控、桌面/锁屏双击熄屏与竖屏时钟）：
+
+- `020444034`（2026-12-26）：系统监视器四页延迟建页、进程行按需加载按钮/提示、`ProcessListMetrics` 事件驱动索引、首次打开预热滚动边缘 shader；`CompositorAnimations` 增加 `window-minimize` 与 `popup` 并同步内嵌 `niri-animations.kdl`；内嵌 QML 解压迁移到 XDG cache。配套 `dux-qt-runtime` `8c96c38` 把 QML cache 恢复改为单次 open/write/futimens/close，并跳过空闲帧定时；`make lint-qml`、`make test-qml`（qt 36、lock 46、logic 全部）通过，待打包上板复验。
 
 - `8a15b083` 提供 `niri-gesture`、内屏自动旋转脚本与可选用户服务；`e12843f9` 从 niri 转发编辑状态，锁屏或连接中断时清除。公共 QML 子模块改为公开 URL。
 - `881ee46b` 合并 100 ms 内的连续方向变化，忽略未变化的方向。开启“减少动态效果”时，支持 `screen-rotation` 的 niri 直接切换方向，旧版不写未知配置。启用条件见 [构建与安装](BUILD-ARM64.md#产物)。
