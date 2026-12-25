@@ -10,7 +10,7 @@
 > - Publishes the `[y900]` pacman repository (`y900.db`) and packages validated for the Y900 3x tablet desktop; historical package names (`niri-dux-touch`, `dux-shell-touch`, `dux-files-touch`) are retained for compatibility.
 > - Pending-board: verify UX7 (`120 Hz`, 8.33 ms budget) and UX6 cold-open/frame-interval after pinning and building the 2026-12-26 host candidates.
 >
-> **Branches**: `main` and `release/tablet-ux-20261223`. **Release**: latest on [Releases](https://github.com/KIDult2226/desktop-env-forks/releases) (currently `desktop-2026.12.25.1`; version/tag may change — `[y900]` always follows `releases/latest/download`) — 7 aarch64 + 7 x86_64 packages, `stack.json`, `y900.db` and `SHA256SUMS` (superseded dated desktop releases and legacy bundles have been cleaned up). The release `dux-shell-touch` package ships a `dms.service` wrapper that ignores stale user `DMS_SHELL_DIR` drop-ins unless `DMS_ALLOW_SHELL_OVERRIDE=1`, and keeps `epoch=1` in `.PKGINFO` (epoch colon is stripped from archive filenames for artifact storage). Release builds run on GitHub-hosted runners (`build-all.yml` with optional `changelog`), never on Y900.
+> **Branches**: `main` and `release/tablet-ux-20261223`. **Release**: latest on [Releases](https://github.com/KIDult2226/desktop-env-forks/releases) (version/tag may change — `[y900]` always follows `releases/latest/download`) — 7 aarch64 + 7 x86_64 packages, `stack.json`, `y900.db` and `SHA256SUMS` (superseded dated desktop releases and legacy bundles have been cleaned up). The release `dux-shell-touch` package ships a `dms.service` wrapper that ignores stale user `DMS_SHELL_DIR` drop-ins unless `DMS_ALLOW_SHELL_OVERRIDE=1`, and keeps `epoch=1` in `.PKGINFO` (epoch colon is stripped from archive filenames for artifact storage). Release builds run on GitHub-hosted runners (`build-all.yml` with optional `changelog`), never on Y900.
 >
 > **Packaging & build standard (2026-12-25):** Y900 NEVER compiles. Builds run on GitHub-hosted Actions (preferred for releases) or on the maintainer workstation (for small test builds installed on Y900 to test and capture logs). New Y900 application landings and local recipes follow `KIDult2226/y900-local-pkgs` (`STANDARD.md`), which now publishes prebuilt `.pkg.tar.zst` releases built on GitHub-hosted runners; Y900 syncs prebuilt packages via `scripts/sync_release_repo.py`.
 
@@ -69,14 +69,14 @@
 | 仓库 | 分支 | 提交 | 说明 |
 | --- | --- | --- | --- |
 | `KIDult2226/smithay` | `main` | `9d669a11` | 修正矩形嵌套输出的触点纵坐标，保留 HDR 与截图修复；允许 libdisplay-info 0.4 |
-| `KIDult2226/niri` | `main` | `04c58655` | 触屏手势固定表、实时预览、边缘橡皮筋、HDR 状态同步；libdisplay-info 0.4 兼容 |
+| `KIDult2226/niri` | `main` | `65c7ab88`（`stacks/desktop.json` pin；含 2026-12-26 模糊 ROI 收窄与 popup/focus-ring 动画） | 触屏手势固定表、实时预览、边缘橡皮筋、HDR 状态同步；libdisplay-info 0.4 兼容 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
-| `KIDult2226/DankMaterialShell` | `main` | `cae001ca7`（release `desktop-2026.12.25.1` pin；此前 `433abc6a`） | Dock、触控、转屏与启动器集成；自动亮度/注视不息屏快控、锁屏空白门控、触控双击熄屏与竖屏时钟；dms.service wrapper 忽略旧 `DMS_SHELL_DIR` |
+| `KIDult2226/DankMaterialShell` | `main` | `020444034c`（`stacks/desktop.json` 当前 pin；含系统监视器延迟建页、window-minimize/popup 动效；此前 `cae001ca7`） | Dock、触控、转屏与启动器集成；自动亮度/注视不息屏快控、锁屏空白门控、触控双击熄屏与竖屏时钟；dms.service wrapper 忽略旧 `DMS_SHELL_DIR` |
 | `KIDult2226/dux-files` | `main` | `e98b15ae`（`2.2.2`） | 基于上游 `cc5f8ec` 的触控文件浏览器；按需加载对话框/菜单/排序、选择栏上下文菜单、长按/拖动/多选；主机冷启动基准映射中位 670.8→572.8 ms |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
 | `KIDult2226/dux-qml-common` | `main` | `a04d0ec2` | 基于上游 `bf6906c` 的 FileBrowser 触控/鼠标一致性与按需排序下拉；Qt 6 qmllint 干净 |
 | `KIDult2226/dux-qml-common` | `pr/touch-scroll` | `2d14b9c` | PR #81 原分支 |
-| `KIDult2226/dux-qt-runtime` | `main` | `9de26830` | 基于上游 `v0.4.88`；`libdux-qt-runtime.so`；icon provider 线程安全修复 |
+| `KIDult2226/dux-qt-runtime` | `main` | `8c96c388`（含 QML cache restore 与空闲帧计时优化；此前 `9de26830`） | 基于上游 `v0.4.88`；`libdux-qt-runtime.so`；icon provider 线程安全修复 |
 | `quickshell-mirror/quickshell` | `master` | `9b0f339b` | stack 实际使用 |
 | `KIDult2226/quickshell` | `dms-preview-local` | `d74f6a5` | legacy ClavisShell 1.x，不参与构建 |
 | `KIDult2226/DankMaterialShell` | `icc-per-output` | `a1919760` | ICC PR |
@@ -165,7 +165,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
-`main` / release `desktop-2026.12.25.1` pin `cae001ca7`（含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD；恢复控制中心触摸选块/调尺寸、锁屏空白门控、桌面/锁屏双击熄屏与竖屏时钟）：
+`main` 当前 `020444034c`（此前 `cae001ca7`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD；恢复控制中心触摸选块/调尺寸、锁屏空白门控、桌面/锁屏双击熄屏与竖屏时钟）：
 
 - `020444034`（2026-12-26）：系统监视器四页延迟建页、进程行按需加载按钮/提示、`ProcessListMetrics` 事件驱动索引、首次打开预热滚动边缘 shader；`CompositorAnimations` 增加 `window-minimize` 与 `popup` 并同步内嵌 `niri-animations.kdl`；内嵌 QML 解压迁移到 XDG cache。配套 `dux-qt-runtime` `8c96c38` 把 QML cache 恢复改为单次 open/write/futimens/close，并跳过空闲帧定时；`make lint-qml`、`make test-qml`（qt 36、lock 46、logic 全部）通过，待打包上板复验。
 
