@@ -71,7 +71,7 @@
 | `KIDult2226/smithay` | `main` | `9d669a11` | 修正矩形嵌套输出的触点纵坐标，保留 HDR 与截图修复；允许 libdisplay-info 0.4 |
 | `KIDult2226/niri` | `main` | `1edef727`（`stacks/desktop.json` pin；含 2026-12-26 半分辨率 live blur ROI 映射修复、模糊 ROI 收窄、capture blit 仅写模糊源 ROI、blur-region effect geometry 收缩到 subregion bbox 与 popup/focus-ring 动画） | 触屏手势固定表、实时预览、边缘橡皮筋、HDR 状态同步；libdisplay-info 0.4 兼容 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
-| `KIDult2226/DankMaterialShell` | `main` | `020444034c`（`stacks/desktop.json` 当前 pin；含系统监视器延迟建页、window-minimize/popup 动效；此前 `cae001ca7`） | Dock、触控、转屏与启动器集成；自动亮度/注视不息屏快控、锁屏空白门控、触控双击熄屏与竖屏时钟；dms.service wrapper 忽略旧 `DMS_SHELL_DIR` |
+| `KIDult2226/DankMaterialShell` | `main` | `1bd3f2366b`（`stacks/desktop.json` 当前 pin；含多显示器抽屉/弹窗先聚焦触发输出、系统监视器延迟建页、window-minimize/popup 动效；此前 `020444034c`、`cae001ca7`） | Dock、触控、转屏与启动器集成；自动亮度/注视不息屏快控、锁屏空白门控、触控双击熄屏与竖屏时钟；dms.service wrapper 忽略旧 `DMS_SHELL_DIR` |
 | `KIDult2226/dux-files` | `main` | `e98b15ae`（`2.2.2`） | 基于上游 `cc5f8ec` 的触控文件浏览器；按需加载对话框/菜单/排序、选择栏上下文菜单、长按/拖动/多选；主机冷启动基准映射中位 670.8→572.8 ms |
 | `KIDult2226/dux-files` | `pr/touch-scroll` | `deb063a` | PR #150 原分支 |
 | `KIDult2226/dux-qml-common` | `main` | `a04d0ec2` | 基于上游 `bf6906c` 的 FileBrowser 触控/鼠标一致性与按需排序下拉；Qt 6 qmllint 干净 |
@@ -82,7 +82,7 @@
 | `KIDult2226/DankMaterialShell` | `icc-per-output` | `a1919760` | ICC PR |
 | `KIDult2226/Network-Indicator` | `main` | `874f572f` | 上传、下载分别预留宽度；独立安装 |
 | `KIDult2226/dux-zones` | `main` | `8c16a423` | DMS 插件 `duxZones`；仅指针进入布局条时接管，区域外保持 niri 原生拖拽 |
-| `KIDult2226/dux-virtualkeyboard` | `main` | `915693f2` | 分离数字行、重触唤起、拖动落点与切换动效、磁吸键盘识别 |
+| `KIDult2226/dux-virtualkeyboard` | `main` | `6284c072` | 分离数字行、重触唤起、拖动落点与切换动效、磁吸键盘识别、空格滑动移动光标 |
 
 当前 stack 以 [`stacks/desktop.json`](stacks/desktop.json) 为准；上游对齐记录见 [INTEGRATION.md](INTEGRATION.md)。
 
@@ -165,8 +165,9 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ### 已实现
 
-`main` 当前 `020444034c`（此前 `cae001ca7`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD；恢复控制中心触摸选块/调尺寸、锁屏空白门控、桌面/锁屏双击熄屏与竖屏时钟）：
+`main` 当前 `1bd3f236`（此前 `020444034`、`cae001ca7`；含连续 Dock peek、SSD 样式、IPC 转发、重复处理器检测；默认不为 kitty 强制 SSD；恢复控制中心触摸选块/调尺寸、锁屏空白门控、桌面/锁屏双击熄屏与竖屏时钟）：
 
+- `1bd3f236`（2026-12-26）：多显示器下在打开应用抽屉/共享 Island/`DPopoutHost` 前先让触发显示器成为 niri active output，修复在副屏点击抽屉时键盘焦点仍留在主屏、无法直接键入的问题；新增 `keyboard-focus-screen.test.mjs`，完整 Node 套件 727/727 通过、`make lint-qml` 通过。此前 `43c6f6051` 已让抽屉落在触发显示器，`6db03f5a9` 修正 Dock 启动原点为屏幕局部坐标。
 - `020444034`（2026-12-26）：系统监视器四页延迟建页、进程行按需加载按钮/提示、`ProcessListMetrics` 事件驱动索引、首次打开预热滚动边缘 shader；`CompositorAnimations` 增加 `window-minimize` 与 `popup` 并同步内嵌 `niri-animations.kdl`；内嵌 QML 解压迁移到 XDG cache。配套 `dux-qt-runtime` `8c96c38` 把 QML cache 恢复改为单次 open/write/futimens/close，并跳过空闲帧定时；`make lint-qml`、`make test-qml`（qt 36、lock 46、logic 全部）通过，待打包上板复验。
 
 - `8a15b083` 提供 `niri-gesture`、内屏自动旋转脚本与可选用户服务；`e12843f9` 从 niri 转发编辑状态，锁屏或连接中断时清除。公共 QML 子模块改为公开 URL。
@@ -210,7 +211,7 @@ Fork：<https://github.com/KIDult2226/niri>
 
 ## 软键盘与分区
 
-- [virtualKeyboard](https://github.com/KIDult2226/dux-virtualkeyboard/tree/main)：分离模式左右各有五个数字键。停靠时在常显 Dock 上方预留空间，向上拖手柄可脱离停靠，悬浮时能移动和调整大小。手动收起后，重复的输入法请求不会弹回；重新点同一编辑框可以再次唤起。连接实体键盘只抑制自动弹出，不禁用手动呼出。
+- [virtualKeyboard](https://github.com/KIDult2226/dux-virtualkeyboard/tree/main)：分离模式左右各有五个数字键。停靠时在常显 Dock 上方预留空间，向上拖手柄可脱离停靠，悬浮时能移动和调整大小。手动收起后，重复的输入法请求不会弹回；重新点同一编辑框可以再次唤起。连接实体键盘只抑制自动弹出，不禁用手动呼出。按住空格滑动可按 20 px 步进发送方向键移动光标，松手不提交空格（`6284c072`）。
 - 自动弹出需要应用支持 text-input-v3、输入法就绪和设备探测完成。接入实体键盘会收起自动弹出的面板；拔出不会立即弹出。悬浮时键盘外的点击仍交给应用。
 - Y900 的磁吸键盘拔掉后仍有输入节点。[配置 niri 开关事件](https://github.com/KIDult2226/dux-virtualkeyboard/tree/main#notes)后，支持 `keyboard_online` 的驱动能区分仅接入保护套和已通信的键盘。旧驱动只报告供电状态，不能可靠区分。USB 和蓝牙键盘仍独立计数。
 - 想保留手动悬浮，又不让自动弹出的键盘挡住输入框，可同时开启“默认悬浮”和“自动弹出时停靠底部”。WeTypeX 用户还可开启“用 Shift 切换中英文”，点候选栏的 `a` / `中` 切换；普通 Shift 仍用于大写。
