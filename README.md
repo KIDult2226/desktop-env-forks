@@ -69,7 +69,7 @@
 | 仓库 | 分支 | 提交 | 说明 |
 | --- | --- | --- | --- |
 | `KIDult2226/smithay` | `main` | `9d669a11` | 修正矩形嵌套输出的触点纵坐标，保留 HDR 与截图修复；允许 libdisplay-info 0.4 |
-| `KIDult2226/niri` | `main` | `1edef727`（`stacks/desktop.json` pin；含 2026-12-26 半分辨率 live blur ROI 映射修复、模糊 ROI 收窄、capture blit 仅写模糊源 ROI、blur-region effect geometry 收缩到 subregion bbox 与 popup/focus-ring 动画） | 触屏手势固定表、实时预览、边缘橡皮筋、HDR 状态同步；libdisplay-info 0.4 兼容 |
+| `KIDult2226/niri` | `main` | `28a0d5a7`（`stacks/desktop.json` pin；新增非 shell Wayland/X11 拖拽源自动通知中转站 `dragBegin/dragEnd`；含半分辨率 live blur ROI 映射、模糊 ROI 收窄、blur-region effect geometry 收缩与 popup/focus-ring 动画） | 触屏手势固定表、实时预览、边缘橡皮筋、HDR 状态同步；libdisplay-info 0.4 兼容 |
 | `KIDult2226/niri` | `touch-rebase` | `33077419` | 旧 touch 分支 |
 | `KIDult2226/DankMaterialShell` | `main` | `1bd3f2366b`（`stacks/desktop.json` 当前 pin；含多显示器抽屉/弹窗先聚焦触发输出、系统监视器延迟建页、window-minimize/popup 动效；此前 `020444034c`、`cae001ca7`） | Dock、触控、转屏与启动器集成；自动亮度/注视不息屏快控、锁屏空白门控、触控双击熄屏与竖屏时钟；dms.service wrapper 忽略旧 `DMS_SHELL_DIR` |
 | `KIDult2226/dux-files` | `main` | `e98b15ae`（`2.2.2`） | 基于上游 `cc5f8ec` 的触控文件浏览器；按需加载对话框/菜单/排序、选择栏上下文菜单、长按/拖动/多选；主机冷启动基准映射中位 670.8→572.8 ms |
@@ -111,6 +111,8 @@ Fork：<https://github.com/KIDult2226/niri>
 `4e8da863`：高分屏可选用[半分辨率实时模糊](BUILD-ARM64.md#实时模糊)。只降低模糊中间图的分辨率，不降低应用分辨率，也不把窗口下的内容替换成壁纸。Smithay `07f9b19d` 防止截图后读取旧帧，`4d8e9d9a` 避免线性放大时从另一侧取色。
 
 `545cd9ec`：方向改变时，窗口、顶栏和软键盘沿同一个矩形旋转，默认 380 ms。回转从当前画面接续，不再缩进第二层画框。鼠标按下、触摸或落笔会立即结束所在屏的过渡。其余屏不跟着转。
+
+`main`（2026-12-28）：`28a0d5a7` 在 `WaylandDndGrabHandler::dnd_requested` 对非 Dux Shell 的拖拽源异步调用 `dms ipc call transferShelf dragBegin`，在 `DndGrabHandler::dropped`/`cancelled` 调用 `dragEnd`，覆盖 Chromium/Thorium、Electron、Flutter/GTK 及 `xwayland-satellite` 转发的 X11 拖拽；Dux Shell 自身拖拽不重复通知。
 
 `main`（2026-12-26）：`9076f9b5` 实时模糊中间层 ROI 收窄；`65c7ab88` xdg/输入法弹窗几何补间（`animations { popup }`，只变换 surface tree，不触发客户端 resize）与焦点边框/焦点环颜色过渡；`ca5551d8` 修复 `NIRI_HALF_RES_LIVE_BLUR=1` 时 `capture_roi` 因纹理尺寸减半恒返回 `None` 导致局部模糊失效的问题（接受全尺寸/精确半尺寸纹理并按实际纹理尺寸映射 ROI，补单测）；`e8b64357` 进一步把 `capture_framebuffer` 的整屏 `glBlitFramebuffer` 收窄到首级模糊 down pass 所需的 source ROI（补单测），用于消除全屏透明层（如原生键盘）残余的 ~6 ms/帧捕获开销；`1edef727` 在客户端 blur region 且不裁剪几何时把 effect geometry 收缩到 subregion 物理向上对齐 bbox（补 `layer_blur_region_shrinks_effect_geometry` 单测），避免下方 damage 把 effect 扩成全屏 3840×2559。主机 `cargo test -p niri --lib` 611 passed / 5 ignored、`cargo test -p niri-config` 55 passed、`niri validate` 通过；已上板确认前序修复未改善键盘抽屉帧率，`1edef727` 待双架构打包与 Y900 复测。
 
