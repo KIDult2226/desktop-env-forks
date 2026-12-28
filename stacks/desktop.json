@@ -17,7 +17,7 @@
     "dux-shell": {
       "repo": "KIDult2226/DankMaterialShell",
       "ref": "main",
-      "commit": "1bd3f2366b578edc8f3efc6241f45f6a1552f46e",
+      "commit": "4ebf886e6873f6a561bacb1d61aed58b82e08b04",
       "package": "dux-shell"
     },
     "dux-qml-common": {
@@ -53,7 +53,7 @@
     "dux-plugin-virtualkeyboard": {
       "repo": "KIDult2226/dux-virtualkeyboard",
       "ref": "main",
-      "commit": "6284c07220df73a4a03dfae6428fbf9078939c27",
+      "commit": "fc0356f3d4d24d3598d5b2c0eeb1376724292fa0",
       "package": "dux-plugin-virtualkeyboard"
     }
   }
