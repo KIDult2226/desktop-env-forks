@@ -1,0 +1,36 @@
+{
+  "name": "b1",
+  "description": "Y900 Phase 1 candidate: combined desktop test only, no stable release",
+  "components": {
+    "smithay": {
+      "repo": "KIDult2226/smithay",
+      "ref": "candidate/b1-phase1",
+      "commit": "38142a036b825a4d9d241259fb8933afcba0da40",
+      "package": null
+    },
+    "niri": {
+      "repo": "KIDult2226/niri",
+      "ref": "candidate/b1-phase1",
+      "commit": "f5b0b02d87e6b50bc32b103472285daec8022315",
+      "package": "niri"
+    },
+    "dux-qt-runtime": {
+      "repo": "KIDult2226/dux-qt-runtime",
+      "ref": "candidate/b1-phase1",
+      "commit": "d207ffa8adca70dc221da34f6d651a6aeb329a78",
+      "package": "dux-qt-runtime"
+    },
+    "dux-qml-common": {
+      "repo": "KIDult2226/dux-qml-common",
+      "ref": "candidate/b1-phase1",
+      "commit": "55ecbea95b18ee193b6450f4577975ab3e28a053",
+      "package": null
+    },
+    "dux-shell": {
+      "repo": "KIDult2226/DankMaterialShell",
+      "ref": "candidate/b1-phase1",
+      "commit": "ab3ed6a6409de11650152c5530a1f8e65f1f97c3",
+      "package": "dux-shell"
+    }
+  }
+}
