@@ -11,25 +11,25 @@
     "niri": {
       "repo": "KIDult2226/niri",
       "ref": "main",
-      "commit": "72c39ac9af81c2b6c50ec9513cb982cc1417ce1f",
+      "commit": "b2011d497b3895dc5a3c291e1690822e90cd0686",
       "package": "niri"
     },
     "dux-shell": {
       "repo": "KIDult2226/DankMaterialShell",
       "ref": "main",
-      "commit": "be9f0b3a34cc1a7ff70c0b1636828858fd2f633d",
+      "commit": "634e3596f359d27fdd3c34f279a0db49781c0d26",
       "package": "dux-shell"
     },
     "dux-qml-common": {
       "repo": "KIDult2226/dux-qml-common",
       "ref": "main",
-      "commit": "18eab1d072fe6cbe87f5cb72fcd938026601ee96",
+      "commit": "8ce0ac1601f2b6ac65c86f91e83db9fd708ef191",
       "package": null
     },
     "dux-files": {
       "repo": "KIDult2226/dux-files",
       "ref": "main",
-      "commit": "57645df410d61a9b9e9008e257d8456670a17643",
+      "commit": "305119aa85dfd55315e9ad50322030ea31b0e558",
       "package": "dux-files"
     },
     "dux-qt-runtime": {
