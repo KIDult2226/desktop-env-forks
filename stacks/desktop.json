@@ -5,25 +5,25 @@
     "smithay": {
       "repo": "KIDult2226/smithay",
       "ref": "main",
-      "commit": "9d669a11d4850b741a3a77e7f8e634791b9503b5",
+      "commit": "54dd5a2903beda379909663c7bed5db22e11ba13",
       "package": null
     },
     "niri": {
       "repo": "KIDult2226/niri",
       "ref": "main",
-      "commit": "f4fafb41f47127f48314d4877384a185f8b33d8f",
+      "commit": "72c39ac9af81c2b6c50ec9513cb982cc1417ce1f",
       "package": "niri"
     },
     "dux-shell": {
       "repo": "KIDult2226/DankMaterialShell",
       "ref": "main",
-      "commit": "ff1e89768b9713d1f35d06490591a107017ace82",
+      "commit": "49f5f0c20b9f5919fd587c45a6329f15aa804140",
       "package": "dux-shell"
     },
     "dux-qml-common": {
       "repo": "KIDult2226/dux-qml-common",
       "ref": "main",
-      "commit": "a04d0ec2003d53651c6d104ec978fa544ac9878f",
+      "commit": "9526abe9b0639cc7f1410848435e0d6c44995f5c",
       "package": null
     },
     "dux-files": {
@@ -35,7 +35,7 @@
     "dux-qt-runtime": {
       "repo": "KIDult2226/dux-qt-runtime",
       "ref": "main",
-      "commit": "8c96c388eb54b2f05fb539b9c38c18af62000726",
+      "commit": "2075c2b171eabac0e9337174216ba4c371eb3827",
       "package": "dux-qt-runtime"
     },
     "quickshell": {
@@ -53,7 +53,7 @@
     "dux-plugin-virtualkeyboard": {
       "repo": "KIDult2226/dux-virtualkeyboard",
       "ref": "main",
-      "commit": "fc0356f3d4d24d3598d5b2c0eeb1376724292fa0",
+      "commit": "b4a8e78bc5a7f927f7ebcca8b983e5b900ea15c6",
       "package": "dux-plugin-virtualkeyboard"
     }
   }
