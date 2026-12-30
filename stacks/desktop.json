@@ -17,19 +17,19 @@
     "dux-shell": {
       "repo": "KIDult2226/DankMaterialShell",
       "ref": "main",
-      "commit": "49f5f0c20b9f5919fd587c45a6329f15aa804140",
+      "commit": "be9f0b3a34cc1a7ff70c0b1636828858fd2f633d",
       "package": "dux-shell"
     },
     "dux-qml-common": {
       "repo": "KIDult2226/dux-qml-common",
       "ref": "main",
-      "commit": "9526abe9b0639cc7f1410848435e0d6c44995f5c",
+      "commit": "18eab1d072fe6cbe87f5cb72fcd938026601ee96",
       "package": null
     },
     "dux-files": {
       "repo": "KIDult2226/dux-files",
       "ref": "main",
-      "commit": "e98b15aec8bb6c0e04c1bb0aa83700fccb5c23ad",
+      "commit": "19aa1d0d761caf041a1451f4b7d23d5beca7069d",
       "package": "dux-files"
     },
     "dux-qt-runtime": {
