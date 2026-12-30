@@ -2,7 +2,7 @@
 # Give the integrated fork its own identity so pacman cannot upgrade it to stock niri.
 pkgname=niri
 pkgver=0.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Scrollable tiling Wayland compositor'
 arch=(x86_64 aarch64)
 url='https://github.com/niri-wm/niri'
@@ -29,12 +29,8 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$srcdir/niri"
-  if [[ $pkgname == niri-dux-touch ]]; then
-    printf '26.04.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=8 HEAD)"
-    return
-  fi
   local v
-  v="$(git describe --long --tags --abbrev=8 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')" || true
+  v="$(git describe --long --tags --abbrev=8 --match='v*' 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')" || true
   if [ -n "$v" ]; then
     printf '%s' "$v"
   else
