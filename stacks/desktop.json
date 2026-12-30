@@ -29,7 +29,7 @@
     "dux-files": {
       "repo": "KIDult2226/dux-files",
       "ref": "main",
-      "commit": "19aa1d0d761caf041a1451f4b7d23d5beca7069d",
+      "commit": "57645df410d61a9b9e9008e257d8456670a17643",
       "package": "dux-files"
     },
     "dux-qt-runtime": {
