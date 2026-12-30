@@ -7,6 +7,8 @@ arch=(x86_64 aarch64)
 url='https://github.com/KIDult2226/dux-virtualkeyboard'
 license=(GPL-3.0-only)
 depends=(dms-shell systemd fcitx5 python-gobject at-spi2-core python-evdev)
+provides=(dux-imefocus)
+conflicts=(dux-imefocus)
 optdepends=('ydotool: Key injection on shells without the virtualkeyboard capability'
             'dux-handwriting: Local Zinnia Chinese handwriting recognizer')
 makedepends=(git gcc pkgconf fcitx5)
