@@ -20,25 +20,33 @@ architecture matched the tablet inventory.
 | `dux-shell-touch` | `1:2.3.beta.r222.g5ec468ef-1` | `7463d030bd2649c0f2074d5cf7e4b684200dacc0994b30941e5ef635c062f506` |
 | `quickshell-git` | `0.3.2.r11.g9b0f339b-1` | `a92112f36d579639bb512cfd1f0f86aaefba8aff1b2c3820204c14086df1b415` |
 
-**Blocker:** installed `niri-dux-touch` is `26.12.r58.g3f91eb83-1`; the public
-stable asset is `26.12.r58.g92b29e3e-1` (SHA-256
+**Exact build requested:** installed `niri-dux-touch` is
+`26.12.r58.g3f91eb83-1`; the public stable asset is
+`26.12.r58.g92b29e3e-1` (SHA-256
 `4da7be8b7114c0a606cfb041cfe8d10c6d924e9f3a498f0e82fc4fca4b427a40`). There
-is no exact `g3f91eb83` archive in the inspected tablet cache, workstation
-caches, or public release assets. Do not substitute the public `g92b29e3e`
-archive, even though the two source commits have the same parent and identical
-Git tree `75c004776e196b940bc4b3ea1608732b0ae9331e`: package version/build
-metadata and artifact hash still differ. The exact source commit is
+The initial read-only search found no exact `g3f91eb83` archive in the inspected
+tablet cache, workstation caches, or public release assets. Do not substitute
+the public `g92b29e3e` archive, even though the two source commits have the same
+parent and identical Git tree `75c004776e196b940bc4b3ea1608732b0ae9331e`:
+package version/build metadata and artifact hash still differ. The exact source
+commit is
 `3f91eb83859401bf145509e4304e0f4ff8183b05` on
 `candidate/ux13-1230-niri-8`; the public package is built from
-`92b29e3e0e1d817f19ce9c6a43adb6a097659eef` on `main`.
+`92b29e3e0e1d817f19ce9c6a43adb6a097659eef` on `main`. The isolated branch's
+stack manifest and package recipe now pin the frozen source and `pkgrel=1`.
+The existing single-component `build-all.yml` ARM64 path uses the repository's
+normal `makepkg --nodeps --noconfirm --cleanbuild --nocheck` method inside an
+Arch Linux ARM rootfs. The package metadata reports `validation=none`; no
+package signature is created by this workflow.
 
 Smithay `54dd5a2903beda379909663c7bed5db22e11ba13` is a Cargo dependency baked
 into niri, not a separate package. The rest of the source pins are recorded in
-the public release notes and the private evidence bundle. No source recipe or
-stack manifest was changed to imply that the missing niri artifact exists. The
-`aur/niri-dux-touch` source recipe and `.SRCINFO` now pin the exact frozen niri
-commit/version; this makes the source selection explicit, but does not recreate
-or certify the original package bytes.
+the public release notes and the private evidence bundle. The `aur/niri-dux-touch`
+source recipe and `.SRCINFO`, as well as the
+desktop build manifest and package recipe, pin the exact frozen source and
+version. The native ARM64 artifact is compared with the tablet's installed
+`.MTREE` digests and file hashes; it is not represented as bit-for-bit identical
+to the unavailable historical archive.
 
 The active Y900 `y900-lpm-bias.service` companion is supplied by
 `y900-porting-services 1.0.0-26`, public asset SHA-256

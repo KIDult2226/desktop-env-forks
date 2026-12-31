@@ -2,7 +2,7 @@
 # Give the integrated fork its own identity so pacman cannot upgrade it to stock niri.
 pkgname=niri
 pkgver=0.0.0
-pkgrel=2
+pkgrel=1
 pkgdesc='Scrollable tiling Wayland compositor'
 arch=(x86_64 aarch64)
 url='https://github.com/niri-wm/niri'
