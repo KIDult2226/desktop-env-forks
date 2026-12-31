@@ -10,13 +10,18 @@
 > - Publishes the `[y900]` pacman repository (`y900.db`) and packages validated for the Y900 3x tablet desktop; historical package names (`niri-dux-touch`, `dux-shell-touch`, `dux-files-touch`) are retained for compatibility.
 > - Pending-board: verify UX7 (`120 Hz`, 8.33 ms budget) and UX6 cold-open/frame-interval after pinning and building the 2026-12-26 host candidates.
 >
-> **Branches**: `main` only (retired `release/tablet-ux-*` and temporary branches removed). **Release**: latest on [Releases](https://github.com/KIDult2226/desktop-env-forks/releases) (version/tag may change — `[y900]` always follows `releases/latest/download`) — 7 aarch64 + 7 x86_64 packages, `stack.json`, `y900.db` and `SHA256SUMS` (superseded dated desktop releases and legacy bundles have been cleaned up). The release `dux-shell-touch` package ships a `dms.service` wrapper that ignores stale user `DMS_SHELL_DIR` drop-ins unless `DMS_ALLOW_SHELL_OVERRIDE=1`, and keeps `epoch=1` in `.PKGINFO` (epoch colon is stripped from archive filenames for artifact storage). Release builds run on GitHub-hosted runners (`build-all.yml` with optional `changelog`), never on Y900.
+> **Branches**: `main` is the integration branch; isolated milestone branches are review-only, not release channels. **Release**: latest on [Releases](https://github.com/KIDult2226/desktop-env-forks/releases) (version/tag may change — `[y900]` always follows `releases/latest/download`) — 7 aarch64 + 7 x86_64 packages, `stack.json`, `y900.db` and `SHA256SUMS` (superseded dated desktop releases and legacy bundles have been cleaned up). The release `dux-shell-touch` package ships a `dms.service` wrapper that ignores stale user `DMS_SHELL_DIR` drop-ins unless `DMS_ALLOW_SHELL_OVERRIDE=1`, and keeps `epoch=1` in `.PKGINFO` (epoch colon is stripped from archive filenames for artifact storage). Release builds run on GitHub-hosted runners (`build-all.yml` with optional `changelog`), never on Y900.
 >
 > **Packaging & build standard (2026-12-25):** Y900 NEVER compiles. Builds run on GitHub-hosted Actions (preferred for releases) or on the maintainer workstation (for small test builds installed on Y900 to test and capture logs). New Y900 application landings and local recipes follow `KIDult2226/y900-local-pkgs` (`STANDARD.md`), which now publishes prebuilt `.pkg.tar.zst` releases built on GitHub-hosted runners; Y900 syncs prebuilt packages via `scripts/sync_release_repo.py`.
 
 ---
 
 ## 总览 / Overview
+
+Frozen tablet package and public-release reconciliation (2027-01-01):
+[docs/FROZEN-DESKTOP-2027-01-01.md](docs/FROZEN-DESKTOP-2027-01-01.md). The
+staged ARM64 evidence archive is deliberately partial and must not be installed
+or published until the exact frozen niri package is verified.
 
 ![Y900 Dux 桌面栈实机（Dux Files + Dux Edit + Dock）](docs/assets/y900/overview.png)
 

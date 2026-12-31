@@ -1,7 +1,8 @@
 # Maintainer: KIDult2226 <KIDult2226 at users dot noreply dot github dot com>
-# Y900 / AUR Linux ARM64 fork. Builds the continuous main branch.
+# Frozen 2027-01-01 Y900 source pin. This is a source recipe, not the original
+# package artifact; a rebuild is not bit-for-bit reproduction or install approval.
 pkgname=niri-dux-touch
-pkgver=26.04.r3178.g56eec22e
+pkgver=26.12.r58.g3f91eb83
 pkgrel=1
 epoch=1
 pkgdesc='Niri with Dux touch gestures, HDR and rotation transitions'
@@ -19,7 +20,7 @@ optdepends=('pipewire: screen casting'
 provides=(niri)
 conflicts=(niri niri-git niri-bin niri-shorin-fork-git niri-edge-git niri-edge-touch-git)
 options=(!debug !lto !strip)
-source=("niri::git+https://github.com/KIDult2226/niri.git#branch=main")
+source=("niri::git+https://github.com/KIDult2226/niri.git#commit=3f91eb83859401bf145509e4304e0f4ff8183b05")
 sha256sums=('SKIP')
 
 pkgver() {
