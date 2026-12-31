@@ -53,7 +53,7 @@
     "dux-plugin-virtualkeyboard": {
       "repo": "KIDult2226/dux-virtualkeyboard",
       "ref": "main",
-      "commit": "1e66696a24611dcb86d695f3b9f4c0c54af94e47",
+      "commit": "e4ce5d1c81830209b9cd4981ac74d0c3bfbaa5b0",
       "package": "dux-plugin-virtualkeyboard"
     }
   }
