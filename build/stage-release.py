@@ -131,7 +131,7 @@ def sign_repository(assets, packages, key):
         files = [assets / path.name for path, _ in group.values()]
         for path in files:
             sign(path)
-        repo = f'dux-desktop-{arch}'
+        repo = f'dux-{arch}'
         subprocess.run(['repo-add', '--quiet', assets / f'{repo}.db.tar.gz', *files], check=True)
         # GitHub Release assets must be real files, not repo-add's symlinks.
         for ext in ('db', 'files'):

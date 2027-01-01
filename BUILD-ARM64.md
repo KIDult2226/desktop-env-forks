@@ -156,12 +156,12 @@ python3 build/stage-release.py bundle release --version "$VERSION" --key "$SIGNI
 
 只在发布主机上使用受保护的包签名私钥。`--key` 传完整指纹，省略它不会生成 pacman 数据库。脚本只生成本地文件，不创建 tag、不推送、不发布。确认批准发布后才把 `release/assets/` 里的普通文件作为同一个稳定 GitHub Release 的附件，tag 必须为 `desktop-$VERSION`。保留旧版，禁止覆盖同版本；重编并替换同一提交的二进制时还应递增 Arch 包版本或 pkgrel。正式发布需保留对应源码及许可声明。
 
-**pacman 渠道（推荐）**：先从独立可信渠道核对 `desktop-signing-key.asc` 完整指纹，确认后用 `pacman-key --add` 和 `pacman-key --lsign-key` 本地信任。发布并确认数据库可下载后，在 `/etc/pacman.conf` 追加下列段落。x86 机器把节名改成 `[dux-desktop-x86_64]`。不要关闭验签。
+**pacman 渠道（推荐，迁移准备中）**：先从独立可信渠道核对签名公钥完整指纹，确认后用 `pacman-key --add` 和 `pacman-key --lsign-key` 本地信任。正式计划发布到 [`KIDult2226/dux-kidult226-pacman`](https://github.com/KIDult2226/dux-kidult226-pacman)（通用仓库，按架构为 `[dux-aarch64]` 或 `[dux-x86_64]`）；该仓库与迁移工具正式上线前继续使用现有 `[y900]` 源，不要手工切换。不要关闭验签。
 
 ```ini
-[dux-desktop-aarch64]
+[dux-aarch64]
 SigLevel = Required TrustedOnly
-Server = https://github.com/KIDult2226/desktop-env-forks/releases/latest/download
+Server = https://github.com/KIDult2226/dux-kidult226-pacman/releases/latest/download
 ```
 
 `sudo pacman -Syu` 会按包版本更新已安装的同名定制包，不需要在平板上重新编译。首次从仓库安装时显式指定 `niri-dux-touch dux-shell-touch dux-files-touch dux-qt-runtime-git quickshell-git dux-plugin-zones dux-plugin-virtualkeyboard`。这只管理桌面，不提供平板内核、刷机或固件更新功能。

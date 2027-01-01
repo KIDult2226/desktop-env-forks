@@ -189,7 +189,7 @@ jobs:
           name: desktop-stack-bundle
           path: bundle-download
 
-      - name: Stage packages and build pacman repo database
+      - name: Stage packages and build legacy y900.db when ARM64 assets exist
         env:
           ARCH: ${{ inputs.arch }}
         run: |
@@ -197,12 +197,16 @@ jobs:
           mkdir -p staged
           tar -xzf "bundle-download/desktop-stack-$ARCH.tar.gz" -C staged
           find staged -maxdepth 2 -type f -printf '%p %s bytes\n' | sort
-          docker run --rm \
-            -v "$PWD/staged/aarch64:/repo" \
-            -w /repo \
-            archlinux:base \
-            bash -lc 'repo-add --nocolor y900.db.tar.gz *.pkg.tar.*'
-          cp -L staged/aarch64/y900.db staged/y900.db
+          if compgen -G "staged/aarch64/*.pkg.tar.*" >/dev/null; then
+            docker run --rm \
+              -v "$PWD/staged/aarch64:/repo" \
+              -w /repo \
+              archlinux:base \
+              bash -lc 'repo-add --nocolor y900.db.tar.gz *.pkg.tar.*'
+            cp -L staged/aarch64/y900.db staged/y900.db
+          else
+            echo "No aarch64 packages in this release; skipping legacy y900.db" >&2
+          fi
 
       - name: Publish GitHub release
         env:
@@ -228,14 +232,26 @@ jobs:
           lines += ['', 'Built by GitHub-hosted Actions (`ubuntu-24.04` / `ubuntu-24.04-arm`) for x86_64 and aarch64.']
           Path('release-notes.md').write_text('\n'.join(lines) + '\n')
           PY
-          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          # Create the release as a draft, upload every asset, then publish.
+          # publish-pacman-repo.yml listens to release published and must see
+          # the complete asset set before it rebuilds y900.db.
+          release_state=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft' 2>/dev/null || true)
+          release_was_draft=false
+          if [[ -z "$release_state" ]]; then
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
-              --title "$TAG" --notes-file release-notes.md
+              --title "$TAG" --notes-file release-notes.md --draft
+            release_was_draft=true
           else
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file release-notes.md
+            if [[ "$release_state" == "true" ]]; then
+              release_was_draft=true
+            fi
           fi
           shopt -s nullglob
-          files=(staged/stack.json staged/SHA256SUMS staged/y900.db)
+          files=(staged/stack.json staged/SHA256SUMS)
+          if [[ -f staged/y900.db ]]; then
+            files+=(staged/y900.db)
+          fi
           for pkg in staged/aarch64/*.pkg.tar.* staged/x86_64/*.pkg.tar.*; do
             [[ $pkg == *.sig || $pkg == *-debug-* ]] && continue
             files+=("$pkg")
@@ -253,5 +269,8 @@ jobs:
             done
             [[ $uploaded == 1 ]] || { echo "failed to upload $f" >&2; exit 1; }
           done
+          if [[ "$release_was_draft" == "true" ]]; then
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
+          fi
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \
             --json tagName,assets --jq '{tag:.tagName,assets:[.assets[].name]}'

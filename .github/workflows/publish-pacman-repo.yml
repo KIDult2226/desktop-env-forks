@@ -47,7 +47,7 @@ jobs:
           [[ ${#packages[@]} -gt 0 ]] || { echo "no aarch64 packages found" >&2; exit 1; }
           ls -lh "${packages[@]}"
 
-      - name: Build y900.db in Arch container
+      - name: Build and verify y900.db in Arch container
         run: |
           set -euo pipefail
           docker run --rm \
@@ -56,6 +56,13 @@ jobs:
             archlinux:base \
             bash -lc 'repo-add --nocolor y900.db.tar.gz *.pkg.tar.*'
           cp -L repo/y900.db y900.db
+          expected=$(printf '%s\n' repo/*-aarch64.pkg.tar.* | wc -l)
+          indexed=$(tar -tzf repo/y900.db.tar.gz | grep '/desc$' | wc -l)
+          if [[ "$indexed" -ne "$expected" ]]; then
+            echo "y900.db contains $indexed packages, expected $expected" >&2
+            exit 1
+          fi
+          echo "verified y900.db entries: $indexed"
           sha256sum y900.db
 
       - name: Upload y900.db to release
