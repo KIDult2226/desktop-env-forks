@@ -11,13 +11,13 @@
     "niri": {
       "repo": "KIDult2226/niri",
       "ref": "main",
-      "commit": "c4a5aca9c3ce4b1f0af7c5d7ef9cfb1e835c7dca",
+      "commit": "b8ef760ea2d75b051a29ae2a50aa8339e9fa3324",
       "package": "niri"
     },
     "dux-shell": {
       "repo": "KIDult2226/DankMaterialShell",
       "ref": "main",
-      "commit": "21e7637d1d2feb95bb6b9ff8a7d61fcef1031bf8",
+      "commit": "e0038bd55d3a8b86b182aee95f2c62193112dda7",
       "package": "dux-shell"
     },
     "dux-qml-common": {
@@ -35,7 +35,7 @@
     "dux-qt-runtime": {
       "repo": "KIDult2226/dux-qt-runtime",
       "ref": "main",
-      "commit": "2075c2b171eabac0e9337174216ba4c371eb3827",
+      "commit": "0c0aee318eb937410a93d2c0924dff3c8475a1a1",
       "package": "dux-qt-runtime"
     },
     "quickshell": {
@@ -47,7 +47,7 @@
     "dux-plugin-zones": {
       "repo": "KIDult2226/dux-zones",
       "ref": "main",
-      "commit": "8c16a42388e9444463f651dce6e23a405f7f8c6e",
+      "commit": "c5ebe8994921fe619cb7879a55f08c805e89527e",
       "package": "dux-plugin-zones"
     },
     "dux-plugin-virtualkeyboard": {
